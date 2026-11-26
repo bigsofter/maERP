@@ -163,7 +163,10 @@ for line in lines:
         continue
     if rights is not None:
         found = re.findall(r'<object>\s*<name>' + re.escape(obj) + r'</name>(.*?)</object>', rights, re.S)
-        if not any(re.search(r'<name>View</name>\s*<value>true</value>', body) for body in found):
+        # Роль с правами на новые объекты (setForNewObjects, например Руководитель): объект, не перечисленный в
+        # её правах, ей доступен целиком.
+        granted_new = not found and '<setForNewObjects>true</setForNewObjects>' in rights
+        if not granted_new and not any(re.search(r'<name>View</name>\s*<value>true</value>', body) for body in found):
             continue
     extra = parts[3].strip() if len(parts) > 3 else ''
     separate = extra == 'отдельно'
