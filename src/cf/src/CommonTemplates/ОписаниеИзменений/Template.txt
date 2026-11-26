@@ -10,6 +10,59 @@
 Макет ведётся от последней публикации CF: секции всех сборок релиза лежат здесь
 одновременно, окно «Что нового» показывает их целиком (docs/RELEASING.md).
 
+## 2.0.18.6
+### ru
+- Нумерация документов настраивается: «Настройка» - «Параметры» - «Нумерация документов». Для каждого вида документа задаются префикс, шаблон номера и разделитель; в строке видно, как будет выглядеть номер.
+- По умолчанию номер имеет вид «префикс + две цифры года + семь цифр счётчика»: продажа - BL260000001, налоговая накладная - F260000001, поступление - BR260000001, налоговая накладная покупки - AC260000001. У остальных документов - свои префиксы.
+- В шаблоне можно использовать год четырьмя цифрами, месяц, неделю, день года, разделитель и префикс организации; число цифр счётчика задаётся числом букв N.
+- После обновления новые документы получают номера по настройке, счёт начинается с 1. Номера уже записанных документов не меняются и печатаются как раньше.
+- В печатных формах номер нового вида выводится целиком, как в документе.
+- Номер документа вмещает до 15 знаков у всех документов, в том числе у налоговых накладных.
+- У платёжных документов банка (списание и поступление безналичных) номер - префикс и до шести цифр: эти цифры уходят в банк, поэтому смена префикса не начинает счёт заново.
+- Удалены поля «Префикс» и «Добавлять к префиксу месяц отгрузки» в карточке контрагента: номер продажи от контрагента больше не зависит.
+- Число цифр счётчика можно менять посреди года: новая длина начинает свою серию с 1, а при возврате к прежней длине нумерация продолжает прежнюю серию.
+- Если в этом году уже есть документы, номер которых начинается с префикса по умолчанию, обновление ставит запасной префикс (например, ACX вместо AC); его можно сменить в настройке.
+- Номера зарплатных документов, установок цен и плановых показателей после обновления показываются как раньше, без ведущих нулей.
+
+### fr
+- La numérotation des documents se paramètre : « Paramètres » - « Options » - « Numérotation des documents ». Pour chaque type de document, on définit le préfixe, le modèle de numéro et le séparateur ; la ligne montre à quoi ressemblera le numéro.
+- Par défaut, le numéro a la forme « préfixe + deux chiffres de l'année + sept chiffres de compteur » : vente - BL260000001, facture - F260000001, réception - BR260000001, facture d'achat - AC260000001. Les autres documents ont leurs propres préfixes.
+- Le modèle peut contenir l'année sur quatre chiffres, le mois, la semaine, le jour de l'année, un séparateur et le préfixe de l'organisation ; le nombre de chiffres du compteur est donné par le nombre de lettres N.
+- Après la mise à jour, les nouveaux documents sont numérotés selon le paramétrage, à partir de 1. Les numéros des documents déjà enregistrés ne changent pas et s'impriment comme avant.
+- Dans les formulaires imprimés, le numéro de nouvelle forme s'affiche en entier, comme dans le document.
+- Le numéro de document admet jusqu'à 15 caractères pour tous les documents, y compris les factures.
+- Pour les documents de paiement bancaires (décaissement et encaissement par banque), le numéro est un préfixe et jusqu'à six chiffres : ces chiffres partent à la banque, le changement de préfixe ne recommence donc pas le compteur.
+- Les champs « Préfixe » et « Ajouter le mois d'expédition au préfixe » ont été retirés de la fiche du tiers : le numéro de la vente ne dépend plus du tiers.
+- Le nombre de chiffres du compteur peut changer en cours d'année : la nouvelle longueur démarre sa propre série à 1, et le retour à l'ancienne longueur poursuit l'ancienne série.
+- Si des documents de l'année ont déjà un numéro commençant par le préfixe par défaut, la mise à jour met un préfixe de secours (par exemple ACX au lieu de AC) ; il se change dans le paramétrage.
+- Les numéros des documents de paie, des fixations de prix et des indicateurs planifiés s'affichent comme avant, sans zéros en tête.
+
+### en
+- Document numbering is now configurable: "Settings" - "Options" - "Document numbering". For each document type you set the prefix, the number template and the separator; the row shows what the number will look like.
+- By default the number is "prefix + two digits of the year + seven counter digits": sale - BL260000001, tax invoice - F260000001, goods receipt - BR260000001, purchase tax invoice - AC260000001. Other documents have their own prefixes.
+- The template may use the four-digit year, month, week, day of the year, a separator and the company prefix; the number of counter digits is set by the number of N letters.
+- After the update, new documents are numbered by the settings starting from 1. Numbers of documents already saved do not change and print as before.
+- Print forms show a new-style number in full, as in the document.
+- The document number holds up to 15 characters for all documents, including tax invoices.
+- Bank payment documents (bank payment and bank receipt) use a prefix and up to six digits: these digits go to the bank, so changing the prefix does not restart the counter.
+- The "Prefix" and "Add shipment month to prefix" fields were removed from the counterparty card: the sale number no longer depends on the counterparty.
+- The number of counter digits can change mid-year: the new length starts its own series from 1, and going back to the previous length continues the previous series.
+- If documents of this year already have numbers starting with the default prefix, the update sets a fallback prefix (for example ACX instead of AC); it can be changed in the settings.
+- Numbers of payroll documents, price settings and planned indicators are shown as before, without leading zeros.
+
+### es
+- La numeración de documentos se configura: «Configuración» - «Parámetros» - «Numeración de documentos». Para cada tipo de documento se definen el prefijo, la plantilla del número y el separador; la fila muestra cómo será el número.
+- Por defecto el número tiene la forma «prefijo + dos dígitos del año + siete dígitos de contador»: venta - BL260000001, factura - F260000001, recepción - BR260000001, factura de compra - AC260000001. Los demás documentos tienen sus propios prefijos.
+- La plantilla puede usar el año con cuatro dígitos, el mes, la semana, el día del año, un separador y el prefijo de la organización; el número de dígitos del contador se indica con el número de letras N.
+- Tras la actualización, los documentos nuevos se numeran según la configuración desde 1. Los números de los documentos ya guardados no cambian y se imprimen como antes.
+- En los formularios impresos el número de nueva forma se muestra completo, como en el documento.
+- El número de documento admite hasta 15 caracteres en todos los documentos, incluidas las facturas.
+- Los documentos de pago bancarios (pago y cobro por banco) usan un prefijo y hasta seis dígitos: estos dígitos van al banco, por eso cambiar el prefijo no reinicia el contador.
+- Se quitaron los campos «Prefijo» y «Añadir el mes de envío al prefijo» de la ficha del tercero: el número de la venta ya no depende del tercero.
+- El número de dígitos del contador puede cambiar a mitad de año: la nueva longitud empieza su propia serie desde 1, y al volver a la longitud anterior la numeración continúa la serie anterior.
+- Si ya hay documentos de este año cuyo número empieza por el prefijo predeterminado, la actualización pone un prefijo de reserva (por ejemplo ACX en lugar de AC); se puede cambiar en la configuración.
+- Los números de los documentos de nómina, de fijación de precios y de indicadores planificados se muestran como antes, sin ceros a la izquierda.
+
 ## 2.0.18.5
 ### ru
 - Доступ к заказам поставщику вынесен в две отдельные роли, которые выдаются в дополнение к основной: «Чтение заказа поставщику» (просмотр) и «Изменение заказа поставщику» (ввод, изменение, проведение).

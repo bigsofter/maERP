@@ -2610,6 +2610,51 @@
 		|es = 'El acceso a los pedidos a proveedor pasó a roles separados. Los usuarios con el rol de operador de
 		|producción recibieron el rol «Lectura del pedido a proveedor»: ven lo mismo que antes.'");
 
+	// Настраиваемая нумерация документов (docs/plans/doc-numbering.md, Э6): строка настройки на каждый вид документа.
+	Для Каждого НоваяБаза Из СтрРазделить("Да,Нет", ",") Цикл
+		Обработчик = Обработчики.Добавить();
+		Обработчик.Версия = "2.0.18.6";
+		Обработчик.РежимВыполнения = РежимОперативно;
+		Обработчик.НачальноеЗаполнение = (НоваяБаза = "Да");
+		Обработчик.Процедура = "ОбновлениеПрограммыОбработчики.ЗаполнитьНастройкиНумерации";
+		Обработчик.Комментарий = НСтр("ru = 'Заполнена настройка нумерации документов: префикс и шаблон номера по видам документов.
+			|Новые документы нумеруются по ней с номера 1, номера записанных документов не меняются.';
+			|fr = 'Paramétrage de la numérotation des documents rempli : préfixe et modèle de numéro par type de document.
+			|Les nouveaux documents sont numérotés à partir de 1, les numéros des documents existants ne changent pas.';
+			|en = 'Document numbering settings filled: prefix and number template per document type.
+			|New documents are numbered from 1, numbers of existing documents do not change.';
+			|es = 'Configuración de numeración de documentos rellenada: prefijo y plantilla de número por tipo de documento.
+			|Los nuevos documentos se numeran desde 1, los números de los documentos existentes no cambian.'");
+	КонецЦикла;
+
+	// Номер девяти видов документов был числом, стал строкой: платформа дописала к нему ведущие нули (Э3 плана).
+	Обработчик = Обработчики.Добавить();
+	Обработчик.Версия = "2.0.18.6";
+	Обработчик.РежимВыполнения = РежимОперативно;
+	Обработчик.Процедура = "ОбновлениеПрограммыОбработчики.УбратьВедущиеНулиНомеров";
+	Обработчик.Комментарий = НСтр("ru = 'Номера зарплатных документов, установок цен и плановых показателей показываются,
+		|как раньше: без ведущих нулей.';
+		|fr = 'Les numéros des documents de paie, des fixations de prix et des indicateurs planifiés s''affichent
+		|comme avant : sans zéros en tête.';
+		|en = 'Numbers of payroll documents, price settings and planned indicators are shown as before:
+		|without leading zeros.';
+		|es = 'Los números de los documentos de nómina, de fijación de precios y de indicadores planificados se muestran
+		|como antes: sin ceros a la izquierda.'");
+
+КонецПроцедуры
+
+// Строка настройки нумерации на каждый вид документа: умолчание, при занятом префиксе - запасной
+// (docs/plans/doc-numbering.md, Э6). Вид со строкой пропускается - повтор после сбоя ничего не меняет.
+//
+Процедура ЗаполнитьНастройкиНумерации() Экспорт
+	НумерацияДокументов.ЗаполнитьНастройкиПоУмолчанию();
+КонецПроцедуры
+
+// Снимает ведущие нули, которые платформа дописала к номерам прежнего числового типа при смене типа на строку
+// (docs/plans/doc-numbering.md, Э3). Повтор ничего не меняет.
+//
+Процедура УбратьВедущиеНулиНомеров() Экспорт
+	НумерацияДокументов.УбратьВедущиеНулиПрежнихЧисловыхНомеров();
 КонецПроцедуры
 
 // Выпуск, требования-накладные, передачи в переработку и поступления из переработки входят в последовательность
