@@ -7,7 +7,7 @@
 # Общую папку Tart (virtiofs) для кода не используем: ВМ видела правку хоста с опозданием и однажды исполнила скрипт,
 # прочитанный наполовину (2026-11-25).
 #
-# Использование: scripts/vm-gate.sh            гейт целиком
+# Использование: scripts/vm-gate.sh            гейт (GATE_MODE=full - полный, перед релизом обязателен)
 #                scripts/vm-gate.sh -- <cmd>    любая команда в корне проекта ВМ в окружении 1С (прогоны под ролями:
 #                                               scripts/vm-gate.sh -- bash scripts/roles-run.sh <журнал> "<наборы>")
 # Подготовка ВМ (один раз): docs/TESTING.md, раздел «Прогоны в ВМ».
@@ -73,7 +73,7 @@ bash "$ROOT/scripts/xmlsum.sh" > "$XML_OUT/.xmlsum"
 to_vm "$XML_OUT/" "$HOST:$VM_ROOT/build/xml/" || { echo "Копирование выгрузки в ВМ не прошло" >&2; exit 1; }
 
 echo "== Гейт в ВМ (база $VM_ROOT/build/ib-gate) =="
-vmssh /bin/bash "$VM_ROOT/scripts/vm-run.sh" "$VM_ROOT/build/vm/gate.log" env IB_SYNC_XML_READY=1 bash "$VM_ROOT/scripts/gate.sh"
+vmssh /bin/bash "$VM_ROOT/scripts/vm-run.sh" "$VM_ROOT/build/vm/gate.log" env IB_SYNC_XML_READY=1 GATE_MODE="${GATE_MODE:-auto}" GATE_BASE="${GATE_BASE:-HEAD}" bash "$VM_ROOT/scripts/gate.sh"
 RC=$?
 from_vm
 grep -h "^==\|^ИТОГ\|^ПРОВАЛ" "$BUILD/vm/gate.log" | tail -15

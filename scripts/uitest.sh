@@ -20,6 +20,13 @@ WORK="$BUILD/uitest"
 REPORT="$BUILD/uitest-report.txt"
 PORT="${UITEST_PORT:-1548}"
 TIMEOUT="${UITEST_TIMEOUT:-2700}"
+# Сторож зависшего сеанса: без явного UITEST_TIMEOUT предел сеанса - по числу строк его списка (5 мин + 1 мин на
+# строку, не больше 2700 с): зависший сеанс выборочного прогона не ждёт 45 минут (решение владельца 2026-11-28).
+session_timeout() {
+	if [ -n "${UITEST_TIMEOUT:-}" ]; then echo "$UITEST_TIMEOUT"; return; fi
+	local n; n=$(grep -c . "$1" 2>/dev/null || echo 40)
+	local t=$((300 + 60 * n)); [ "$t" -gt 2700 ] && t=2700; echo "$t"
+}
 ALL_ROLES="${UITEST_ALL_ROLES:-Администратор ОператорПроизводства+ИзменениеЗаказаПоставщику ОператорПроизводства Кладовщик МенеджерПоПродажам МенеджерПоЗакупкам Казначей Оператор ОператорПроизводства+ЧтениеЗаказаПоставщику ОператорПроизводства+СкладскиеОрдера ОператорПроизводства+СкладскиеОрдера+ЧтениеЗаказаПоставщику Руководитель PDV ПросмотрОтчетов ОператорПроизводства+ТолькоСвойСклад ОператорПроизводства+ПотребностиТорговыхТочек+ТолькоСвойСклад}"
 # Набор с изменением заказа поставщику идёт раньше оператора: его сценарий записывает заказ поставщику, на который
 # опирается сценарий отказа прямого поступления у оператора (tests/ui/role-scenarios.txt).
@@ -202,6 +209,7 @@ PY
 		"$V8C" ENTERPRISE /F "$IB" /N "$SMOKE_USER" /P "$SMOKE_PWD" /TESTMANAGER /Execute "$WORK/ТестыИнтерфейса.epf" \
 			/C "$ROLE_REP|$PORT|$ROLE|$SESSION" /Out "$WORK/tm-$ROLE.log" &
 		[ -n "${UITEST_SHOT:-}" ] && shoot "$ROLE_REP.ready" "$UITEST_SHOT" &
+		TIMEOUT="$(session_timeout "$SESSION")"
 		if wait_mark "$ROLE_REP" "$TIMEOUT"; then
 			sed -e 's/^\xEF\xBB\xBF//' "$ROLE_REP" | grep -v '^СТАРТ;' >> "$REPORT"; echo >> "$REPORT"
 			GOT=$(grep -a 'ИТОГ;' "$ROLE_REP" | sed -n 's/.*ФормОбойдено=\([0-9]*\).*/\1/p')

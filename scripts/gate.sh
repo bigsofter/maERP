@@ -1,7 +1,14 @@
 #!/usr/bin/env bash
 # Гейт базы одной командой: src/cf -> отдельная база гейта -> CheckConfig, смок, тесты документов -> штамп.
-# Использование: scripts/gate.sh            полный прогон
+# Использование: scripts/gate.sh            прогон (GATE_MODE=auto: тесты интерфейса по составу правки)
+#                GATE_MODE=full scripts/gate.sh   полный прогон - перед релизом обязателен
 #                scripts/gate.sh --check    только ответить, есть ли штамп PASS на текущее дерево src/cf
+#                scripts/gate.sh --check-full   то же, но штамп должен быть полного прогона (релиз)
+#
+# Выборочный гейт (решение владельца 2026-11-28): CheckConfig, смок и тесты документов - всегда полностью (быстрые);
+# тесты интерфейса - строки tests/ui по объектам, которые задевает правка относительно GATE_BASE (по умолчанию HEAD),
+# см. scripts/impact.py. Правка ядра (общие формы, роли, подсистемы, ПВХ, интерфейс конфигурации, тест-клиент,
+# общий модуль с широким кругом вызывающих) - полный прогон. Штамп выборочного прогона помечен «выборочно: ...».
 #
 # Зачем (разбор качества 2026-11-21): из 204 финальных проверок 185 шли без тестов на базе - build/ib
 # обновляет из EDT владелец, и она занята IDE. Сборки уходили на тест со статикой и вердиктом
@@ -25,10 +32,14 @@ mkdir -p "$LOG_DIR"
 
 version() { sed -n 's:.*<version>\(.*\)</version>.*:\1:p' "$SRC_CF/src/Configuration/Configuration.mdo" | head -1; }
 
-if [ "${1:-}" = "--check" ]; then
+if [ "${1:-}" = "--check" ] || [ "${1:-}" = "--check-full" ]; then
 	TREE="$("$SCRIPTS/srchash.sh")"
 	# Действует последняя строка по дереву: PASS, за которым на том же дереве пришёл FAIL, штампом не считается.
 	LAST="$(grep -E "^[A-Z]+ $TREE " "$STAMPS" 2>/dev/null | tail -1)"
+	if [ "${1:-}" = "--check-full" ] && [[ "$LAST" == *"выборочно"* ]]; then
+		echo "Штамп на дерево $TREE - выборочного прогона; для релиза нужен GATE_MODE=full scripts/gate.sh"
+		exit 1
+	fi
 	if [[ "$LAST" == "PASS $TREE "* ]]; then
 		echo "$LAST"
 		exit 0
@@ -71,6 +82,16 @@ echo "== Гейт базы: версия $VERSION, дерево $TREE_BEFORE, б
 
 RESULT=PASS
 NOTE=""
+# Выбор тестов интерфейса по составу правки (scripts/impact.py); GATE_MODE=full - полный прогон.
+UI_SELECTED=""
+if [ "${GATE_MODE:-auto}" != full ]; then
+	IMPACT="$(python3 "$SCRIPTS/impact.py" "$LOG_DIR/ui-selected.txt" 2>&1)"
+	echo "$IMPACT" | cut -c1-300
+	if [[ "$IMPACT" == *"РЕЖИМ;ВЫБОРОЧНО"* ]]; then
+		UI_SELECTED="$LOG_DIR/ui-selected.txt"
+		UI_COUNT="$(echo "$IMPACT" | sed -n 's/^СТРОК;\(.*\)$/\1/p')"
+	fi
+fi
 fail() { RESULT=FAIL; NOTE="${NOTE:+$NOTE; }$1"; echo "ПРОВАЛ: $1"; }
 
 # Выгрузка EDT иногда падает на гонке (память edt-export-race) - один повтор.
@@ -112,9 +133,20 @@ if [ "$RESULT" = PASS ]; then
 	# Уровень 4: формы на клиенте (обход закладок, команды сортировки и обновления) и сценарии ввода - под
 	# администратором. Окна тест-клиента на время шага появляются на экране.
 	echo "== Тесты интерфейса на клиенте =="
-	UITEST_GATE=1 SMOKE_FLOOR=1 bash "$SCRIPTS/uitest.sh" "$GATE_IB" > "$LOG_DIR/uitest.log" 2>&1; RC=$?
-	grep -a '^ИТОГ;Ролей\|^ОШИБКА;\|ТЕСТЫ\|ПОРОГ' "$LOG_DIR/uitest.log" | cut -c1-400 | tail -30
-	[ "$RC" -eq 0 ] || fail "тесты интерфейса (отчёт $BUILD/uitest-report.txt)"
+	if [ -n "$UI_SELECTED" ] && [ ! -s "$UI_SELECTED" ]; then
+		echo "Правка не задевает формы тестов интерфейса - шаг пропущен (выборочный гейт)"
+		NOTE="${NOTE:+$NOTE; }выборочно: интерфейс 0 из ${UI_COUNT#* из }"
+	elif [ -n "$UI_SELECTED" ]; then
+		# Выборочно: свой список, без порога числа форм (порог - для полного прогона).
+		UITEST_GATE=1 UITEST_FORMS="$UI_SELECTED" bash "$SCRIPTS/uitest.sh" "$GATE_IB" > "$LOG_DIR/uitest.log" 2>&1; RC=$?
+		grep -a '^ИТОГ;Ролей\|^ОШИБКА;\|ТЕСТЫ\|ПОРОГ' "$LOG_DIR/uitest.log" | cut -c1-400 | tail -30
+		[ "$RC" -eq 0 ] || fail "тесты интерфейса (отчёт $BUILD/uitest-report.txt)"
+		NOTE="${NOTE:+$NOTE; }выборочно: интерфейс $UI_COUNT"
+	else
+		UITEST_GATE=1 SMOKE_FLOOR=1 bash "$SCRIPTS/uitest.sh" "$GATE_IB" > "$LOG_DIR/uitest.log" 2>&1; RC=$?
+		grep -a '^ИТОГ;Ролей\|^ОШИБКА;\|ТЕСТЫ\|ПОРОГ' "$LOG_DIR/uitest.log" | cut -c1-400 | tail -30
+		[ "$RC" -eq 0 ] || fail "тесты интерфейса (отчёт $BUILD/uitest-report.txt)"
+	fi
 fi
 
 TREE_AFTER="$("$SCRIPTS/srchash.sh")"
