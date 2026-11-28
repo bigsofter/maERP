@@ -34,7 +34,9 @@ answer_security() {
 T=0
 until [ -f "$REP" ] && grep -q 'ИТОГ;' "$REP"; do
 	sleep 2; T=$((T + 2)); [ "$T" -gt 900 ] && { echo "Таймаут: отчёт не дописан"; exit 2; }
-	[ ! -f "$REP" ] && [ $((T % 20)) -eq 18 ] && answer_security
+	# Только по запросу (RUNBSL_ANSWER_SECURITY=1): без диалога нажатия уходят в главное окно и открывают в нём другие
+	# окна - сеанс зависает (2026-11-27, выбор начальной страницы).
+	[ -n "${RUNBSL_ANSWER_SECURITY:-}" ] && [ ! -f "$REP" ] && [ $((T % 20)) -eq 18 ] && answer_security
 done
 sleep 3
 while pgrep -f "1cv8c ENTERPRISE /F $IB " >/dev/null; do sleep 2; done

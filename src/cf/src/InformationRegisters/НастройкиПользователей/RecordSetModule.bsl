@@ -20,6 +20,14 @@
 			|en = 'Only the administrator can change user rights (the ""Access settings"" group).';
 			|es = 'Solo el administrador puede cambiar los derechos de los usuarios (grupo «Configuración de acceso»).'"));
 	КонецЕсли;
+	Если Не Отказ И Не Менеджер.ЭтоАдминистраторНастроек() И Менеджер.ИзменяетсяСкладОграниченногоПользователя(ЭтотОбъект, Замещение) Тогда
+		Отказ = Истина;
+		ОбщегоНазначенияКлиентСервер.СообщитьПользователю(НСтр(
+			"ru = 'Склад пользователя, работающего только со своим складом, меняет только администратор.';
+			|fr = 'Seul l''administrateur modifie l''entrepôt d''un utilisateur limité à son entrepôt.';
+			|en = 'Only the administrator can change the warehouse of a user limited to their own warehouse.';
+			|es = 'Solo el administrador puede cambiar el almacén de un usuario limitado a su almacén.'"));
+	КонецЕсли;
 
 КонецПроцедуры
 // BSLLS:DataExchangeLoading-on

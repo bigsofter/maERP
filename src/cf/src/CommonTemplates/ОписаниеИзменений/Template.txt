@@ -10,6 +10,59 @@
 Макет ведётся от последней публикации CF: секции всех сборок релиза лежат здесь
 одновременно, окно «Что нового» показывает их целиком (docs/RELEASING.md).
 
+## 2.0.18.7
+### ru
+- Рабочее место кассира работает в двух режимах. В «Настройка» - «Параметры» - «Настройка рабочего места кассира» для каждого рабочего места выбирается режим: «Кассир» пробивает чеки, «Продавец» только набирает чеки покупателям и откладывает их, «Кассир и продавец» - всё вместе.
+- Продавец кнопкой «Отложить» сохраняет чек и сразу начинает следующий; в списке «Мои отложенные чеки» видит свои чеки и открывает любой, текущий при этом откладывается сам. Продавцу не нужна открытая смена, кнопок оплаты и денежных операций у него нет.
+- Кассир в списке «Отложенные чеки» видит чеки всех продавцов своего склада, открывает нужный и пробивает его; пробитый чек из списка уходит.
+- В той же настройке флажками включается и выключается каждая кнопка рабочего места кассира; рабочее место кассира, открытое в том же окне программы, применяет настройку сразу после записи; в других окнах программы и на других компьютерах - при следующем открытии рабочего места кассира.
+- Новая роль «Только свой склад»: пользователь видит в списках реализаций, возвратов от покупателей и перемещений только документы своего склада, не может записать документ чужого склада и сам не меняет свой склад. Кассиры с ролью PDV ограничены так же, как раньше.
+- В списке перемещений у пользователя со складом в настройках есть переключатель «Получено моим складом / Отправлено моим складом / Все». Отдельная форма перемещений кассира больше не нужна.
+- Новая роль «Просмотр отчётов»: открывает все отчёты программы и просмотр документов и справочников без права что-либо изменять. Назначьте её руководителям, которым нужны отчёты. На начальной странице у неё - дашборд.
+- Исправлено: кнопка «Добавить доход» на рабочем месте кассира открывает приходный кассовый ордер; при открытии отложенного чека сохраняется его договор с покупателем.
+- Кассир (роль PDV) после входа сразу видит рабочее место кассира на начальной странице, как до перехода на эту программу; настройку рабочего места кассира можно задать и для отдельного пользователя - она важнее настройки рабочего места. Ограничение своим складом действует и в списке потребностей торговых точек.
+- При переходе со старой редакции кассиры получают режим «Кассир и продавец» - те же кнопки, что были у них раньше; руководители продаж вместо полных прав руководителя получают роль «Просмотр отчётов».
+- Исправлено: пользователь без права проведения (кассир, «Просмотр отчётов») открывает заказ покупателя и бухгалтерскую операцию без сообщения об ошибке.
+
+### fr
+- Le poste de caisse fonctionne en deux modes. Dans « Paramètres » - « Options » - « Paramètres du poste de caisse », on choisit pour chaque poste : « Caissier » encaisse les tickets, « Vendeur » prépare seulement les tickets des clients et les met en attente, « Caissier et vendeur » - les deux.
+- Le vendeur enregistre le ticket avec « Mettre en attente » et commence aussitôt le suivant ; dans la liste « Mes tickets en attente », il voit ses tickets et en ouvre un, le ticket courant est alors mis en attente automatiquement. Le vendeur n'a pas besoin de session ouverte, il n'a ni boutons de paiement ni opérations de caisse.
+- Le caissier voit dans la liste « Tickets en attente » les tickets de tous les vendeurs de son entrepôt, ouvre celui qu'il faut et l'encaisse ; le ticket encaissé quitte la liste.
+- Dans le même paramétrage, chaque bouton du poste de caisse s'active ou se désactive par une case à cocher ; le poste de caisse ouvert dans la même fenêtre du programme applique le paramétrage dès l'enregistrement ; dans les autres fenêtres du programme et sur les autres ordinateurs - à la prochaine ouverture du poste de caisse.
+- Nouveau rôle « Seulement mon entrepôt » : l'utilisateur ne voit dans les listes de ventes, de retours clients et de transferts que les documents de son entrepôt, ne peut pas enregistrer un document d'un autre entrepôt et ne change pas lui-même son entrepôt. Les caissiers avec le rôle PDV sont limités comme avant.
+- Dans la liste des transferts, l'utilisateur ayant un entrepôt dans ses paramètres dispose du sélecteur « Reçu par mon entrepôt / Expédié par mon entrepôt / Tous ». Le formulaire séparé des transferts du caissier n'est plus nécessaire.
+- Nouveau rôle « Consultation des rapports » : ouvre tous les rapports du programme et la consultation des documents et des référentiels sans droit de modification. Attribuez-le aux responsables qui ont besoin des rapports. Sur la page d'accueil, il affiche le tableau de bord.
+- Corrigé : le bouton « Ajouter une recette » du poste de caisse ouvre l'encaissement ; à l'ouverture d'un ticket en attente, son contrat client est conservé.
+- Le caissier (rôle PDV) voit le poste de caisse sur la page d'accueil dès la connexion, comme avant le passage à ce programme ; le paramétrage du poste de caisse peut aussi être défini pour un utilisateur - il prime sur celui du poste. La limitation à son entrepôt s'applique aussi à la liste des besoins des points de vente.
+- Lors du passage depuis l'ancienne édition, les caissiers reçoivent le mode « Caissier et vendeur » - les mêmes boutons qu'avant ; les responsables des ventes reçoivent le rôle « Consultation des rapports » au lieu des droits complets de direction.
+- Corrigé : un utilisateur sans droit de validation (caissier, « Consultation des rapports ») ouvre la commande client et l'opération comptable sans message d'erreur.
+
+### en
+- The cashier workplace has two modes. In "Settings" - "Options" - "Cashier workplace settings" you choose the mode for each workplace: "Cashier" rings up receipts, "Seller" only prepares receipts for customers and defers them, "Cashier and seller" does both.
+- The seller saves the receipt with "Defer" and starts the next one at once; the "My deferred receipts" list shows their receipts, and opening one defers the current receipt automatically. The seller needs no open shift and has no payment or cash buttons.
+- The cashier sees the receipts of all sellers of their warehouse in the "Deferred receipts" list, opens the right one and rings it up; a rung-up receipt leaves the list.
+- In the same settings, each button of the cashier workplace is switched on or off with a check box; a cashier workplace open in the same program window applies the settings as soon as they are saved; in other program windows and on other computers - the next time the cashier workplace is opened.
+- New role "Own warehouse only": the user sees only documents of their own warehouse in the lists of sales, customer returns and transfers, cannot save a document of another warehouse and cannot change their own warehouse. Cashiers with the PDV role are restricted as before.
+- In the transfer list, a user with a warehouse in their settings has the switch "Received by my warehouse / Sent by my warehouse / All". The separate cashier transfer form is no longer needed.
+- New role "View reports": opens all reports of the program and lets you view documents and catalogs without changing anything. Assign it to managers who need the reports. Its home page shows the dashboard.
+- Fixed: the "Add income" button of the cashier workplace opens the cash receipt; opening a deferred receipt keeps its customer contract.
+- The cashier (PDV role) sees the cashier workplace on the home page right after logging in, as before switching to this program; the cashier workplace settings can also be set for a single user - they take precedence over the workplace settings. The own-warehouse restriction also applies to the store needs list.
+- When switching from the old edition, cashiers get the "Cashier and seller" mode - the same buttons as before; sales managers get the "View reports" role instead of full manager rights.
+- Fixed: a user without posting rights (cashier, "View reports") opens a customer order and an accounting operation without an error message.
+
+### es
+- El puesto de caja funciona en dos modos. En «Configuración» - «Parámetros» - «Configuración del puesto de caja» se elige el modo de cada puesto: «Cajero» cobra los tickets, «Vendedor» solo prepara los tickets de los clientes y los deja pendientes, «Cajero y vendedor» hace ambas cosas.
+- El vendedor guarda el ticket con «Dejar pendiente» y empieza enseguida el siguiente; en la lista «Mis tickets pendientes» ve sus tickets y abre cualquiera, y el ticket actual se deja pendiente solo. El vendedor no necesita turno abierto y no tiene botones de pago ni operaciones de caja.
+- El cajero ve en la lista «Tickets pendientes» los tickets de todos los vendedores de su almacén, abre el que necesita y lo cobra; el ticket cobrado sale de la lista.
+- En la misma configuración, cada botón del puesto de caja se activa o desactiva con una casilla; el puesto de caja abierto en la misma ventana del programa aplica la configuración en cuanto se guarda; en otras ventanas del programa y en otros ordenadores, la próxima vez que se abra el puesto de caja.
+- Nuevo rol «Solo mi almacén»: el usuario ve en las listas de ventas, devoluciones de clientes y traslados solo los documentos de su almacén, no puede guardar un documento de otro almacén y no cambia su almacén. Los cajeros con el rol PDV quedan limitados como antes.
+- En la lista de traslados, el usuario con almacén en su configuración tiene el selector «Recibido por mi almacén / Enviado por mi almacén / Todos». El formulario aparte de traslados del cajero ya no hace falta.
+- Nuevo rol «Consulta de informes»: abre todos los informes del programa y la consulta de documentos y catálogos sin poder cambiar nada. Asígnelo a los responsables que necesitan los informes. En su página de inicio se muestra el panel.
+- Corregido: el botón «Añadir ingreso» del puesto de caja abre el cobro en caja; al abrir un ticket pendiente se conserva su contrato con el cliente.
+- El cajero (rol PDV) ve el puesto de caja en la página de inicio nada más entrar, como antes del cambio a este programa; la configuración del puesto de caja también puede definirse para un usuario concreto, con prioridad sobre la del puesto. La limitación a su almacén también se aplica a la lista de necesidades de los puntos de venta.
+- Al pasar desde la edición anterior, los cajeros reciben el modo «Cajero y vendedor», con los mismos botones que antes; los responsables de ventas reciben el rol «Consulta de informes» en lugar de los derechos completos de dirección.
+- Corregido: un usuario sin derecho de contabilización (cajero, «Consulta de informes») abre el pedido de cliente y la operación contable sin mensaje de error.
+
 ## 2.0.18.6
 ### ru
 - Нумерация документов настраивается: «Настройка» - «Параметры» - «Нумерация документов». Для каждого вида документа задаются префикс, шаблон номера и разделитель; в строке видно, как будет выглядеть номер.
