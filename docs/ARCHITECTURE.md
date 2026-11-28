@@ -16,7 +16,7 @@
 | Журналы документов | `DocumentJournals` | 2 | 1 | 130 |
 | Перечисления | `Enums` | 100 | 8 | 117 |
 | Отчёты | `Reports` | 70 | 89 | 19766 |
-| Обработки | `DataProcessors` | 28 | 121 | 109024 |
+| Обработки | `DataProcessors` | 28 | 121 | 109068 |
 | Регистры накопления | `AccumulationRegisters` | 22 | 22 | 13917 |
 | Регистры сведений | `InformationRegisters` | 67 | 67 | 5183 |
 | Регистры бухгалтерии | `AccountingRegisters` | 1 | 4 | 465 |
@@ -44,7 +44,7 @@
 | Роли | `Roles` | 30 | 0 | 0 |
 | Элементы стиля | `StyleItems` | 16 | 0 | 0 |
 | Стили | `Styles` | 1 | 0 | 0 |
-| **Всего** |  | **934** | **911** | **343525** |
+| **Всего** |  | **934** | **911** | **343569** |
 
 ## Подсистемы верхнего уровня
 
@@ -240,7 +240,7 @@
 
 | № | Строк | Файл |
 |---:|---:|---|
-| 1 | 44353 | `src/cf/src/DataProcessors/ТестыДокументов/ManagerModule.bsl` |
+| 1 | 44394 | `src/cf/src/DataProcessors/ТестыДокументов/ManagerModule.bsl` |
 | 2 | 13498 | `src/cf/src/DataProcessors/АРМПроизводство/ManagerModule.bsl` |
 | 3 | 6145 | `src/cf/src/CommonModules/МенеджерОборудованияКлиент/Module.bsl` |
 | 4 | 5529 | `src/cf/src/DataProcessors/АРМЗакупки/ManagerModule.bsl` |
@@ -260,7 +260,7 @@
 | 18 | 3274 | `src/cf/src/CommonModules/ПодключаемоеОборудованиеУниверсальныйДрайверАсинхронноКлиент/Module.bsl` |
 | 19 | 3041 | `src/cf/src/CommonModules/ПодключаемоеОборудованиеУниверсальныйДрайверКлиент/Module.bsl` |
 | 20 | 2889 | `src/cf/src/DataProcessors/АРМЗакупки/Forms/Форма/Module.bsl` |
-| 21 | 2756 | `src/cf/src/DataProcessors/VentesEnDetail/Forms/Form/Module.bsl` |
+| 21 | 2759 | `src/cf/src/DataProcessors/VentesEnDetail/Forms/Form/Module.bsl` |
 | 22 | 2742 | `src/cf/src/AccumulationRegisters/СебестоимостьПродаж/ManagerModule.bsl` |
 | 23 | 2722 | `src/cf/src/CommonModules/ЗагрузкаИзФайла/Module.bsl` |
 | 24 | 2581 | `src/cf/src/CommonModules/ТребованияНакладные/Module.bsl` |
@@ -418,7 +418,7 @@ Read или View равно true. RLS и права на реквизиты не
 |---|---|---:|---:|---|
 | `ECommerce` | Электронная торговля | 33 | 34 | — |
 | `MobileClient` | Мобильный клиент | 158 | 198 | — |
-| `PDV` | PDV | 215 | 222 | — |
+| `PDV` | PDV | 216 | 223 | — |
 | `Администратор` | Администратор | 0 | 79 | да |
 | `БухгалтерПоЗарплате` | Бухгалтер по зарплате | 118 | 124 | — |
 | `ИзменениеЗаказаПоставщику` | Изменение заказа поставщику | 17 | 17 | — |
@@ -454,7 +454,7 @@ Read или View равно true. RLS и права на реквизиты не
 
 | Обработка | Синоним | Форма | Модуль | Form.form |
 |---|---|---|---:|---:|
-| `VentesEnDetail` | Рабочее место кассира (РМК) | `Form` | 2756 | 7537 |
+| `VentesEnDetail` | Рабочее место кассира (РМК) | `Form` | 2759 | 7534 |
 | `VentesEnDetail` | Рабочее место кассира (РМК) | `FormRemise` | 10 | 245 |
 | `VentesEnDetail` | Рабочее место кассира (РМК) | `ФормаВводаЧисла` | 433 | 3269 |
 | `VentesEnDetail` | Рабочее место кассира (РМК) | `ФормаИзбранного` | 335 | 129 |
