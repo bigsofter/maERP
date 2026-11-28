@@ -16,7 +16,7 @@
 | Журналы документов | `DocumentJournals` | 2 | 1 | 130 |
 | Перечисления | `Enums` | 100 | 8 | 117 |
 | Отчёты | `Reports` | 70 | 89 | 19766 |
-| Обработки | `DataProcessors` | 28 | 121 | 108980 |
+| Обработки | `DataProcessors` | 28 | 121 | 109024 |
 | Регистры накопления | `AccumulationRegisters` | 22 | 22 | 13917 |
 | Регистры сведений | `InformationRegisters` | 67 | 67 | 5183 |
 | Регистры бухгалтерии | `AccountingRegisters` | 1 | 4 | 465 |
@@ -44,7 +44,7 @@
 | Роли | `Roles` | 30 | 0 | 0 |
 | Элементы стиля | `StyleItems` | 16 | 0 | 0 |
 | Стили | `Styles` | 1 | 0 | 0 |
-| **Всего** |  | **934** | **911** | **343481** |
+| **Всего** |  | **934** | **911** | **343525** |
 
 ## Подсистемы верхнего уровня
 
@@ -240,7 +240,7 @@
 
 | № | Строк | Файл |
 |---:|---:|---|
-| 1 | 44309 | `src/cf/src/DataProcessors/ТестыДокументов/ManagerModule.bsl` |
+| 1 | 44353 | `src/cf/src/DataProcessors/ТестыДокументов/ManagerModule.bsl` |
 | 2 | 13498 | `src/cf/src/DataProcessors/АРМПроизводство/ManagerModule.bsl` |
 | 3 | 6145 | `src/cf/src/CommonModules/МенеджерОборудованияКлиент/Module.bsl` |
 | 4 | 5529 | `src/cf/src/DataProcessors/АРМЗакупки/ManagerModule.bsl` |
