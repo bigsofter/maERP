@@ -10,6 +10,36 @@
 Макет ведётся от последней публикации CF: секции всех сборок релиза лежат здесь
 одновременно, окно «Что нового» показывает их целиком (docs/RELEASING.md).
 
+## 2.0.18.11
+
+### ru
+- Поступление товаров теперь запоминает закупочную цену: в шапке появился «Вид цен закупки» (заполняется от поставщика, по умолчанию «Prix d'achat»), и при проведении цена каждой позиции записывается в цены номенклатуры этого вида. При обновлении закупочные цены записаны и по всем прежним поступлениям.
+- В карточке поставщика можно указать «Вид цен закупки» — он подставится в его поступления.
+- Вид цен «Prix d'achat» (закупочная) в КП, заказе покупателя, реализации и налоговой накладной ставит последнюю закупочную цену товара.
+- Если у товара нет цены выбранного вида, строка остаётся без цены и программа сообщает об этом. Раньше в таком случае молча подставлялась розничная цена и вид цен строки менялся на «Prix de vente» (розничную).
+- Если товар перевели в другую товарную группу, берётся самая последняя его цена, а не цена прежней группы.
+
+### fr
+- La réception de marchandises mémorise désormais le prix d'achat : l'en-tête comporte le « Type de prix d'achat » (rempli depuis le fournisseur, par défaut « Prix d'achat »), et à la validation le prix de chaque article est enregistré dans les prix des articles de ce type. Lors de la mise à jour, les prix d'achat ont aussi été enregistrés pour toutes les réceptions précédentes.
+- Dans la fiche du fournisseur, on peut indiquer le « Type de prix d'achat » : il sera repris dans ses réceptions.
+- Le type de prix « Prix d'achat » dans le devis, la commande client, la vente et la facture fiscale donne le dernier prix d'achat de l'article.
+- Si l'article n'a pas de prix du type choisi, la ligne reste sans prix et le programme le signale. Auparavant, le prix de détail était mis sans rien dire et le type de prix de la ligne passait à « Prix de vente ».
+- Si l'article a changé de groupe de produits, c'est son prix le plus récent qui est pris, et non celui de l'ancien groupe.
+
+### en
+- Goods receipts now remember the purchase price: the header has a "Purchase price type" (filled from the supplier, "Prix d'achat" by default), and on posting the price of each item is recorded in the item prices of that type. During the update, purchase prices were also recorded for all earlier receipts.
+- The supplier card can specify a "Purchase price type", which is used in that supplier's receipts.
+- The "Prix d'achat" (purchase) price type in quotes, customer orders, sales and tax invoices sets the item's last purchase price.
+- If an item has no price of the selected type, the line stays without a price and the program says so. Previously the retail price was silently used and the line's price type switched to "Prix de vente" (retail).
+- If an item was moved to another product group, its most recent price is used, not the price of the old group.
+
+### es
+- La recepción de mercancías ahora guarda el precio de compra: en la cabecera hay un «Tipo de precio de compra» (se rellena desde el proveedor, por defecto «Prix d'achat»), y al contabilizar el precio de cada artículo se registra en los precios de artículos de ese tipo. En la actualización se registraron también los precios de compra de todas las recepciones anteriores.
+- En la ficha del proveedor se puede indicar el «Tipo de precio de compra», que se usará en sus recepciones.
+- El tipo de precio «Prix d'achat» (compra) en el presupuesto, el pedido de cliente, la venta y la factura fiscal pone el último precio de compra del artículo.
+- Si el artículo no tiene precio del tipo elegido, la línea queda sin precio y el programa lo indica. Antes se ponía sin aviso el precio minorista y el tipo de precio de la línea cambiaba a «Prix de vente» (minorista).
+- Si el artículo se pasó a otro grupo de productos, se toma su precio más reciente y no el del grupo anterior.
+
 ## 2.0.18.10
 
 ### ru
