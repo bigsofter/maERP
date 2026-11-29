@@ -621,6 +621,28 @@
 	РегистрНакопления.СебестоимостьПродаж.Обороты(, , Авто, ) КАК Обороты</query>
 	</dataSet>
 	<calculatedField>
+		<dataPath>ЦенаПродажи</dataPath>
+		<expression>Выбор Когда Количество = 0 Тогда 0 Иначе Окр(Выручка / Количество, 2) Конец</expression>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Цена продажи</v8:content>
+			</v8:item>
+			<v8:item>
+				<v8:lang>fr</v8:lang>
+				<v8:content>Prix de vente</v8:content>
+			</v8:item>
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Sale price</v8:content>
+			</v8:item>
+			<v8:item>
+				<v8:lang>es</v8:lang>
+				<v8:content>Precio de venta</v8:content>
+			</v8:item>
+		</title>
+	</calculatedField>
+	<calculatedField>
 		<dataPath>Рентабельность</dataPath>
 		<expression>Выбор Когда Выручка = 0 Тогда 0 Иначе ВаловаяПрибыль / Выручка * 100 Конец</expression>
 		<title xsi:type="v8:LocalStringType">
@@ -715,6 +737,10 @@
 	<totalField>
 		<dataPath>НаценкаБезНДС</dataPath>
 		<expression>Выбор Когда Сумма(СебестоимостьФактическая) = 0 Тогда 0 Иначе Сумма(ЧистаяПрибыль) / Сумма(СебестоимостьФактическая) * 100 Конец</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ЦенаПродажи</dataPath>
+		<expression>Выбор Когда Сумма(Количество) = 0 Тогда 0 Иначе Окр(Сумма(Выручка) / Сумма(Количество), 2) Конец</expression>
 	</totalField>
 	<totalField>
 		<dataPath>Рентабельность</dataPath>
