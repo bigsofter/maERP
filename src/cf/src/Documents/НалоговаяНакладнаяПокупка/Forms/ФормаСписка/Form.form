@@ -2569,7 +2569,6 @@
 	ДокументПоступлениеТоваровУслуг.СуммаБезНДС КАК СуммаБезНДС,
 	ДокументПоступлениеТоваровУслуг.ХозяйственнаяОперация КАК ХозяйственнаяОперация,
 	ДокументПоступлениеТоваровУслуг.ЦенаВключаетНДС КАК ЦенаВключаетНДС,
-	ДокументПоступлениеТоваровУслуг.ТипЦеныПоТипуЦен КАК ТипЦеныПоТипуЦен,
 	ДокументПоступлениеТоваровУслуг.ТЧТовары.(
 		Ссылка КАК Ссылка,
 		НомерСтроки КАК НомерСтроки,
@@ -2588,10 +2587,7 @@
 		Сумма КАК Сумма,
 		СуммаСНДС КАК СуммаСНДС,
 		СтавкаНДС КАК СтавкаНДС,
-		СуммаНДС КАК СуммаНДС,
-		ЦенаМинимальная КАК ЦенаМинимальная,
-		ЦенаРозничная КАК ЦенаРозничная,
-		ЦенаПоТипуЦен КАК ЦенаПоТипуЦен
+		СуммаНДС КАК СуммаНДС
 	) КАК ТЧТовары,
 	ДокументПоступлениеТоваровУслуг.ТЧСерии.(
 		Ссылка КАК Ссылка,
@@ -2727,10 +2723,6 @@
         <field>Договор</field>
       </fields>
       <fields xsi:type="schema:DataCompositionSchemaDataSetField">
-        <dataPath>ТЧТовары.ЦенаПоТипуЦен</dataPath>
-        <field>ТЧТовары.ЦенаПоТипуЦен</field>
-      </fields>
-      <fields xsi:type="schema:DataCompositionSchemaDataSetField">
         <dataPath>МестоХранения</dataPath>
         <field>МестоХранения</field>
       </fields>
@@ -2769,10 +2761,6 @@
       <fields xsi:type="schema:DataCompositionSchemaDataSetField">
         <dataPath>ЦенаВключаетНДС</dataPath>
         <field>ЦенаВключаетНДС</field>
-      </fields>
-      <fields xsi:type="schema:DataCompositionSchemaDataSetField">
-        <dataPath>ТипЦеныПоТипуЦен</dataPath>
-        <field>ТипЦеныПоТипуЦен</field>
       </fields>
       <fields xsi:type="schema:DataCompositionSchemaDataSetField">
         <dataPath>ТЧТовары.Ссылка</dataPath>
@@ -2835,10 +2823,6 @@
         <field>ТЧТовары.Серия</field>
       </fields>
       <fields xsi:type="schema:DataCompositionSchemaDataSetField">
-        <dataPath>ТЧТовары.ЦенаРозничная</dataPath>
-        <field>ТЧТовары.ЦенаРозничная</field>
-      </fields>
-      <fields xsi:type="schema:DataCompositionSchemaDataSetField">
         <dataPath>ТЧСерии.КодСтроки</dataPath>
         <field>ТЧСерии.КодСтроки</field>
       </fields>
@@ -2853,10 +2837,6 @@
       <fields xsi:type="schema:DataCompositionSchemaDataSetField">
         <dataPath>ТЧТовары.СтавкаНДС</dataPath>
         <field>ТЧТовары.СтавкаНДС</field>
-      </fields>
-      <fields xsi:type="schema:DataCompositionSchemaDataSetField">
-        <dataPath>ТЧТовары.ЦенаМинимальная</dataPath>
-        <field>ТЧТовары.ЦенаМинимальная</field>
       </fields>
       <fields xsi:type="schema:DataCompositionSchemaDataSetField">
         <dataPath>ТЧСерии.НомерСтроки</dataPath>
