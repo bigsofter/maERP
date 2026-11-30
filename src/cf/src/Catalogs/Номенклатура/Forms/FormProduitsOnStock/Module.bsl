@@ -20,10 +20,11 @@ EndProcedure
 
 &AtServer
 Procedure LoadProducts()
-	If FilterProductGroup = "__Tous1__" Then 
+	If FilterProductGroup = "__Tous1__" Or IsBlankString(FilterProductGroup) Then 
 		ProductFilter = Catalogs.Номенклатура.EmptyRef();
 	Else 
-		ProductFilter = Catalogs.Номенклатура.FindByCode(FilterProductGroup);
+		// Значение пункта - идентификатор группы: по коду пустые и совпадающие коды групп теряли группы (тикет 2606780).
+		ProductFilter = Catalogs.Номенклатура.ПолучитьСсылку(Новый УникальныйИдентификатор(FilterProductGroup));
 	EndIf;
 	
 	VT.Параметры.SetParameterValue("МестоХранения", СкладПодбора);
@@ -81,31 +82,28 @@ Procedure Choisir(Command)
 	EndIf;
 EndProcedure
 
+// Переключатель групп: «Tous» и все группы верхнего уровня по наименованию (тикет 2606780). Значение пункта -
+// идентификатор группы.
 &AtServer
 Procedure CreateButtons()
 	Items.FilterProductGroup.ChoiceList.Clear();
-	
 	Items.FilterProductGroup.ChoiceList.Add("__Tous1__", "Tous");
-	
-	Query = New Query;
-	Query.Text =
-	"ВЫБРАТЬ РАЗЛИЧНЫЕ
-	|	СпрНоменклатура.Ссылка КАК Produit
+	Запрос = Новый Запрос("ВЫБРАТЬ
+	|	Н.Ссылка КАК Ссылка,
+	|	Н.Наименование КАК Наименование
 	|ИЗ
-	|	Справочник.Номенклатура КАК СпрНоменклатура
+	|	Справочник.Номенклатура КАК Н
 	|ГДЕ
-	|	СпрНоменклатура.ЭтоГруппа
+	|	Н.ЭтоГруппа
+	|	И Н.Родитель = ЗНАЧЕНИЕ(Справочник.Номенклатура.ПустаяСсылка)
+	|	И НЕ Н.ПометкаУдаления
 	|
-	|СГРУППИРОВАТЬ ПО
-	|	СпрНоменклатура.Ссылка
-	|ИТОГИ ПО
-	|	Produit ТОЛЬКО ИЕРАРХИЯ";
-	
-	Result = Query.Execute().Select(ОбходРезультатаЗапроса.ПоГруппировкамСИерархией);	
-	
-	While Result.Next() Do
-		Items.FilterProductGroup.ChoiceList.Add(Result.Produit.Code, Result.Produit);  
-	КонецЦикла;	
+	|УПОРЯДОЧИТЬ ПО
+	|	Наименование");
+	Выборка = Запрос.Выполнить().Выбрать();
+	Пока Выборка.Следующий() Цикл
+		Items.FilterProductGroup.ChoiceList.Add(Строка(Выборка.Ссылка.УникальныйИдентификатор()), Выборка.Наименование);
+	КонецЦикла;
 EndProcedure
 
 &AtClient
