@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:InformationRegister xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="f51a2214-2459-459d-b3fd-150ecf4695d1">
+  <producedTypes>
+    <selectionType typeId="3ca7c52b-fb07-4b82-a849-1efa9739b6d8" valueTypeId="a7aef266-2989-460c-bbba-da0ecb938994"/>
+    <listType typeId="4609f222-5d28-4631-81ba-4e8c8d0b56b8" valueTypeId="2a7d4f02-ca1e-47f1-90d8-a3b5d29908cd"/>
+    <managerType typeId="f0cfc62e-45d2-4135-b6f8-3107cfe3c8f3" valueTypeId="0f2c07f4-8031-45d8-8bd5-81dbb2892c6f"/>
+    <recordSetType typeId="98ea94d4-c7b7-422b-b98d-354d05ec7f0f" valueTypeId="d2e5fce7-ccfb-4443-8579-25ab00376412"/>
+    <recordKeyType typeId="d640ba0d-a2e3-4b8f-9855-0a8616dade52" valueTypeId="5f220aa4-45bf-426c-9408-7021d4413e8c"/>
+    <recordType typeId="d3c59f00-1897-492a-8981-c19b1758dd02" valueTypeId="7205dbb2-6ed4-4e28-bbd6-98cc81c79f1a"/>
+    <recordManagerType typeId="775fa02b-9052-46cc-b7ff-b6cd2803c0cf" valueTypeId="152e26cb-8cf8-4614-b224-e4761ce74d3c"/>
+  </producedTypes>
+  <name>НумерацияДокументов</name>
+  <synonym>
+    <key>ru</key>
+    <value>Нумерация документов</value>
+  </synonym>
+  <synonym>
+    <key>fr</key>
+    <value>Numérotation des documents</value>
+  </synonym>
+  <synonym>
+    <key>en</key>
+    <value>Document numbering</value>
+  </synonym>
+  <synonym>
+    <key>es</key>
+    <value>Numeración de documentos</value>
+  </synonym>
+  <comment>Настройка номера по видам документов (docs/plans/doc-numbering.md, Э1); нет строки - умолчание модуля НумерацияДокументов</comment>
+  <useStandardCommands>true</useStandardCommands>
+  <editType>InDialog</editType>
+  <standardAttributes>
+    <dataHistory>Use</dataHistory>
+    <name>Active</name>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+  </standardAttributes>
+  <standardAttributes>
+    <dataHistory>Use</dataHistory>
+    <name>LineNumber</name>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+  </standardAttributes>
+  <standardAttributes>
+    <dataHistory>Use</dataHistory>
+    <name>Recorder</name>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+  </standardAttributes>
+  <standardAttributes>
+    <dataHistory>Use</dataHistory>
+    <name>Period</name>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fillChecking>ShowError</fillChecking>
+    <fullTextSearch>Use</fullTextSearch>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+  </standardAttributes>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <recordPresentation>
+    <key>ru</key>
+    <value>Нумерация документа</value>
+  </recordPresentation>
+  <recordPresentation>
+    <key>fr</key>
+    <value>Numérotation du document</value>
+  </recordPresentation>
+  <recordPresentation>
+    <key>en</key>
+    <value>Document numbering</value>
+  </recordPresentation>
+  <recordPresentation>
+    <key>es</key>
+    <value>Numeración del documento</value>
+  </recordPresentation>
+  <listPresentation>
+    <key>ru</key>
+    <value>Нумерация документов</value>
+  </listPresentation>
+  <listPresentation>
+    <key>fr</key>
+    <value>Numérotation des documents</value>
+  </listPresentation>
+  <listPresentation>
+    <key>en</key>
+    <value>Document numbering</value>
+  </listPresentation>
+  <listPresentation>
+    <key>es</key>
+    <value>Numeración de documentos</value>
+  </listPresentation>
+  <resources uuid="4ab16c97-fb72-459e-a85d-07602f075227">
+    <name>Префикс</name>
+    <synonym>
+      <key>ru</key>
+      <value>Префикс</value>
+    </synonym>
+    <synonym>
+      <key>fr</key>
+      <value>Préfixe</value>
+    </synonym>
+    <synonym>
+      <key>en</key>
+      <value>Prefix</value>
+    </synonym>
+    <synonym>
+      <key>es</key>
+      <value>Prefijo</value>
+    </synonym>
+    <comment>Префикс вида документа (элемент PP шаблона)</comment>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>5</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="e9d0670a-cbb8-44d3-a025-69b907cbc164">
+    <name>Шаблон</name>
+    <synonym>
+      <key>ru</key>
+      <value>Шаблон номера</value>
+    </synonym>
+    <synonym>
+      <key>fr</key>
+      <value>Modèle de numéro</value>
+    </synonym>
+    <synonym>
+      <key>en</key>
+      <value>Number template</value>
+    </synonym>
+    <synonym>
+      <key>es</key>
+      <value>Plantilla de número</value>
+    </synonym>
+    <comment>Шаблон номера: PP, CC, YY, YYYY, MM, WW, DDD, R, серия N</comment>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>40</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="ed87026c-6572-4ac6-8885-d7516e7cce53">
+    <name>Разделитель</name>
+    <synonym>
+      <key>ru</key>
+      <value>Разделитель</value>
+    </synonym>
+    <synonym>
+      <key>fr</key>
+      <value>Séparateur</value>
+    </synonym>
+    <synonym>
+      <key>en</key>
+      <value>Separator</value>
+    </synonym>
+    <synonym>
+      <key>es</key>
+      <value>Separador</value>
+    </synonym>
+    <comment>Символ элемента R шаблона: -, / или .</comment>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>1</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <dimensions uuid="b4f75898-bf08-4d85-8988-abeeb36ad6ff">
+    <name>ИмяДокумента</name>
+    <synonym>
+      <key>ru</key>
+      <value>Документ</value>
+    </synonym>
+    <synonym>
+      <key>fr</key>
+      <value>Document</value>
+    </synonym>
+    <synonym>
+      <key>en</key>
+      <value>Document</value>
+    </synonym>
+    <synonym>
+      <key>es</key>
+      <value>Documento</value>
+    </synonym>
+    <comment>Имя объекта метаданных документа</comment>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>80</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillChecking>ShowError</fillChecking>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <mainFilter>true</mainFilter>
+  </dimensions>
+</mdclass:InformationRegister>

@@ -14,6 +14,13 @@ source "$(dirname "${BASH_SOURCE[0]}")/env.sh"
 VERSION="${1:?Укажи версию поставки, например 1.0.2}"
 shift || true
 
+# Релиз собирается только с дерева, прошедшего ПОЛНЫЙ гейт: выборочный штамп сборки (тесты интерфейса по составу
+# правки) для поставки клиентам не годится (решение владельца 2026-11-28). Обход - GATE_OVERRIDE по решению владельца.
+if [ -z "${GATE_OVERRIDE:-}" ] && ! bash "$(dirname "${BASH_SOURCE[0]}")/gate.sh" --check-full; then
+	echo "Поставка $VERSION не собрана: нужен полный гейт (GATE_MODE=full scripts/vm-gate.sh)." >&2
+	exit 1
+fi
+
 IB="${DIST_IB:-$IB_BUILD}"
 LOG="$BUILD/dist-build.log"
 mkdir -p "$DIST"

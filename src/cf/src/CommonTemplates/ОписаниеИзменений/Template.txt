@@ -10,9 +10,474 @@
 Макет ведётся от последней публикации CF: секции всех сборок релиза лежат здесь
 одновременно, окно «Что нового» показывает их целиком (docs/RELEASING.md).
 
-## 2.0.18.1
-(первая сборка после публикации CF 2.0.17.48: пункты добавляются при передаче на тест)
+## 2.0.18.17
+
 ### ru
+- Исправлено: пользователь, у которого только роль кладовщика, оператора, менеджера по продажам, логиста или бухгалтера по зарплате, не мог войти в программу — при запуске появлялось «Нарушение прав доступа». Теперь программа открывается под любой рабочей ролью.
+
 ### fr
+- Corrigé : un utilisateur n'ayant que le rôle de magasinier, d'opérateur, de commercial, de logisticien ou de comptable paie ne pouvait pas entrer dans le programme — « Violation des droits d'accès » s'affichait au démarrage. Le programme s'ouvre désormais avec n'importe quel rôle de travail.
+
 ### en
+- Fixed: a user with only the storekeeper, operator, sales manager, logistician or payroll accountant role could not sign in — "Access rights violation" appeared at startup. The program now opens under any working role.
+
 ### es
+- Corregido: un usuario con solo el rol de almacenero, operador, gerente de ventas, logístico o contable de nóminas no podía entrar en el programa: al iniciar aparecía «Violación de derechos de acceso». Ahora el programa se abre con cualquier rol de trabajo.
+
+## 2.0.18.15
+
+### ru
+- В поступлении и налоговой накладной покупки осталась одна цена — закупочная: колонок розничной, минимальной цены и «Цена по типу цен» и настройки «Выводить в закупке тип цен» больше нет, розничную цену товара новое поступление само не меняет — цена пишется под видом, выбранным в поле «Вид цен закупки». Цены продажи задаются документом «Установка цен», маржа видна в отчёте «Маржинальность партий». В прежних поступлениях введённые цены продажи видны для просмотра и при перепроведении сохраняются.
+- Для тех, у кого есть свои обработки и расширения: поля цен продажи поступления и налоговой накладной покупки и настройка типа цен переименованы с префиксом «удалить_» — проверьте обращения к ним.
+
+### fr
+- La réception et la facture fiscale d'achat n'ont plus qu'un seul prix, celui d'achat : les colonnes du prix de détail, du prix minimal et du prix par type ainsi que le réglage du type de prix dans l'achat sont supprimés, une nouvelle réception ne modifie plus d'elle-même le prix de détail : le prix est enregistré sous le type choisi dans « Type de prix d'achat ». Les prix de vente se fixent par le document de fixation des prix, la marge se voit dans le rapport « Marge des lots ». Dans les anciennes réceptions, les prix de vente saisis restent visibles en lecture et sont conservés à la revalidation.
+- Pour les intégrateurs : les champs des prix de vente de la réception et de la facture fiscale d'achat ainsi que le réglage du type de prix portent désormais le préfixe « удалить_ » ; vérifiez vos traitements externes et extensions qui les utilisent.
+
+### en
+- A receipt and a purchase tax invoice now have a single price, the purchase one: the retail, minimum and price-by-type columns and the purchase price-type setting are gone, and a new receipt no longer changes the retail price by itself: the price is recorded under the type chosen in "Purchase price type". Sales prices are set by the price setting document, the margin is shown in the "Batch margin" report. In earlier receipts the entered sales prices stay visible read-only and are kept when reposted.
+- For integrators: the sales price fields of the receipt and the purchase tax invoice and the price-type setting now have the "удалить_" prefix; check your external data processors and extensions that use them.
+
+### es
+- La recepción y la factura fiscal de compra tienen un solo precio, el de compra: desaparecen las columnas de precio minorista, mínimo y por tipo y el ajuste del tipo de precio en la compra, y una recepción nueva ya no cambia por sí sola el precio minorista: el precio se registra con el tipo elegido en «Tipo de precio de compra». Los precios de venta se fijan con el documento de fijación de precios y el margen se ve en el informe «Margen de lotes». En las recepciones anteriores los precios de venta introducidos quedan visibles en lectura y se conservan al recontabilizar.
+- Para integradores: los campos de precios de venta de la recepción y de la factura fiscal de compra y el ajuste del tipo de precio llevan ahora el prefijo «удалить_»; revise sus procesamientos externos y extensiones que los usen.
+
+## 2.0.18.14
+
+### ru
+- В карточке товара появились ссылки «Цены продажи» и «Цены закупки»: индивидуальные цены покупателей на этот товар и прайс поставщиков открываются прямо из карточки, новую цену можно добавить там же — товар подставляется сам. Такие же ссылки — в карточке контрагента.
+
+### fr
+- La fiche de l'article comporte les liens « Prix de vente » et « Prix d'achat » : les prix individuels des clients pour cet article et le tarif des fournisseurs s'ouvrent directement depuis la fiche, et un nouveau prix s'y ajoute avec l'article déjà rempli. Les mêmes liens figurent dans la fiche du tiers.
+
+### en
+- The item card now has "Sales prices" and "Purchase prices" links: individual customer prices for this item and supplier price lists open right from the card, and a new price can be added there with the item filled in automatically. The same links are in the counterparty card.
+
+### es
+- La ficha del artículo tiene los enlaces «Precios de venta» y «Precios de compra»: los precios individuales de clientes para este artículo y la tarifa de proveedores se abren desde la ficha, y allí se puede añadir un nuevo precio con el artículo ya rellenado. Los mismos enlaces están en la ficha del tercero.
+
+## 2.0.18.13
+
+### ru
+- Касса: если принтер чеков недоступен, продажа больше не прерывается ошибкой — чек уже пробит, программа сообщает, что принтер недоступен, и открывает чек на экране, откуда его можно напечатать на другом принтере. Так же ведёт себя печать чека на принтер из документов.
+- Касса, окно выбора товаров: слева показаны все группы товаров верхнего уровня по алфавиту, без пустых пунктов; список товаров прокручивается внутри окна, а не всё окно целиком.
+- Менеджер по закупкам открывает рабочее место кассира без ошибки прав.
+
+### fr
+- Caisse : si l'imprimante de tickets est indisponible, la vente n'est plus interrompue par une erreur — le ticket est déjà enregistré, le programme signale l'imprimante indisponible et ouvre le ticket à l'écran pour l'imprimer sur une autre imprimante. L'impression du ticket depuis les documents se comporte de même.
+- Caisse, fenêtre de choix des produits : tous les groupes de produits de premier niveau sont affichés à gauche par ordre alphabétique, sans entrée vide ; la liste des produits défile dans la fenêtre, et non la fenêtre entière.
+- Le responsable des achats ouvre le poste de caisse sans erreur de droits.
+
+### en
+- Cash desk: if the receipt printer is unavailable, the sale is no longer interrupted by an error — the receipt is already registered, the program reports that the printer is unavailable and opens the receipt on screen so it can be printed on another printer. Printing a receipt from documents behaves the same way.
+- Cash desk, product selection window: all top-level product groups are shown on the left in alphabetical order, with no empty entries; the product list scrolls inside the window instead of the whole window.
+- The purchasing manager opens the cashier workplace without a rights error.
+
+### es
+- Caja: si la impresora de tickets no está disponible, la venta ya no se interrumpe con un error — el ticket ya está registrado, el programa avisa de que la impresora no está disponible y abre el ticket en pantalla para imprimirlo en otra impresora. La impresión del ticket desde los documentos funciona igual.
+- Caja, ventana de selección de productos: se muestran a la izquierda todos los grupos de productos de primer nivel por orden alfabético, sin entradas vacías; la lista de productos se desplaza dentro de la ventana, no la ventana entera.
+- El responsable de compras abre el puesto de caja sin error de permisos.
+
+## 2.0.18.12
+
+### ru
+- Новый отчёт «Маржинальность партий» (раздел «Закупки»): по каждой партии поступления — себестоимость с дополнительными расходами, цена выбранного вида, плановая выручка и маржа, сколько продано и выручено (с учётом скидок и возвратов), остаток, сколько осталось выручить и прогноз маржи. Вид цены, дату отчёта и режим «по остаткам» можно менять.
+- В поступлении и в списке поступлений — кнопка «Маржинальность»: открывает отчёт по выбранным поступлениям сразу сформированным.
+- Партии ордерных складов, складов с подчинённым складом, проданные комплектом или покрытые налоговым документом на основаниях отчёт пока не рассчитывает — показывает их строкой «Расчёт не поддержан».
+
+### fr
+- Nouveau rapport « Marge des lots » (section « Achats ») : pour chaque lot de réception — coût avec frais annexes, prix du type choisi, chiffre d'affaires et marge prévus, quantité vendue et encaissée (remises et retours compris), stock, reste à encaisser et prévision de marge. Le type de prix, la date du rapport et le mode « par stock » sont modifiables.
+- Dans la réception et la liste des réceptions — bouton « Marge » : ouvre le rapport des réceptions choisies, déjà généré.
+- Les lots des entrepôts à bons, des entrepôts avec entrepôt subordonné, vendus en kit ou couverts par un document fiscal sur bases ne sont pas encore calculés : le rapport les affiche avec « Calcul non pris en charge ».
+
+### en
+- New "Batch margin" report (Purchases section): for each receipt batch — cost with additional costs, price of the selected type, planned revenue and margin, quantity sold and revenue earned (with discounts and returns), stock, revenue left and margin forecast. The price type, report date and "by stock" mode can be changed.
+- In the receipt and the receipt list — a "Margin" button: opens the report for the selected receipts, already generated.
+- Batches of warehouses with orders, warehouses with a subordinate warehouse, sold as kits or covered by a tax document on bases are not calculated yet: the report shows them as "Calculation not supported".
+
+### es
+- Nuevo informe «Margen de lotes» (sección «Compras»): por cada lote de recepción — coste con gastos adicionales, precio del tipo elegido, ingresos y margen previstos, cantidad vendida e ingresada (con descuentos y devoluciones), existencias, pendiente de ingresar y previsión de margen. Se pueden cambiar el tipo de precio, la fecha del informe y el modo «por existencias».
+- En la recepción y en la lista de recepciones — botón «Margen»: abre el informe de las recepciones elegidas, ya generado.
+- Los lotes de almacenes con órdenes, de almacenes con almacén subordinado, vendidos como kit o cubiertos por un documento fiscal sobre bases aún no se calculan: el informe los muestra como «Cálculo no admitido».
+
+## 2.0.18.11
+
+### ru
+- Поступление товаров теперь запоминает закупочную цену: в шапке появился «Вид цен закупки» (заполняется от поставщика, по умолчанию «Prix d'achat»), и при проведении цена каждой позиции записывается в цены номенклатуры этого вида. При обновлении закупочные цены записаны и по всем прежним поступлениям.
+- В карточке поставщика можно указать «Вид цен закупки» — он подставится в его поступления.
+- Вид цен «Prix d'achat» (закупочная) в КП, заказе покупателя, реализации и налоговой накладной ставит последнюю закупочную цену товара.
+- Если у товара нет цены выбранного вида, строка остаётся без цены и программа сообщает об этом. Раньше в таком случае молча подставлялась розничная цена и вид цен строки менялся на «Prix de vente» (розничную).
+- Если товар перевели в другую товарную группу, берётся самая последняя его цена, а не цена прежней группы.
+
+### fr
+- La réception de marchandises mémorise désormais le prix d'achat : l'en-tête comporte le « Type de prix d'achat » (rempli depuis le fournisseur, par défaut « Prix d'achat »), et à la validation le prix de chaque article est enregistré dans les prix des articles de ce type. Lors de la mise à jour, les prix d'achat ont aussi été enregistrés pour toutes les réceptions précédentes.
+- Dans la fiche du fournisseur, on peut indiquer le « Type de prix d'achat » : il sera repris dans ses réceptions.
+- Le type de prix « Prix d'achat » dans le devis, la commande client, la vente et la facture fiscale donne le dernier prix d'achat de l'article.
+- Si l'article n'a pas de prix du type choisi, la ligne reste sans prix et le programme le signale. Auparavant, le prix de détail était mis sans rien dire et le type de prix de la ligne passait à « Prix de vente ».
+- Si l'article a changé de groupe de produits, c'est son prix le plus récent qui est pris, et non celui de l'ancien groupe.
+
+### en
+- Goods receipts now remember the purchase price: the header has a "Purchase price type" (filled from the supplier, "Prix d'achat" by default), and on posting the price of each item is recorded in the item prices of that type. During the update, purchase prices were also recorded for all earlier receipts.
+- The supplier card can specify a "Purchase price type", which is used in that supplier's receipts.
+- The "Prix d'achat" (purchase) price type in quotes, customer orders, sales and tax invoices sets the item's last purchase price.
+- If an item has no price of the selected type, the line stays without a price and the program says so. Previously the retail price was silently used and the line's price type switched to "Prix de vente" (retail).
+- If an item was moved to another product group, its most recent price is used, not the price of the old group.
+
+### es
+- La recepción de mercancías ahora guarda el precio de compra: en la cabecera hay un «Tipo de precio de compra» (se rellena desde el proveedor, por defecto «Prix d'achat»), y al contabilizar el precio de cada artículo se registra en los precios de artículos de ese tipo. En la actualización se registraron también los precios de compra de todas las recepciones anteriores.
+- En la ficha del proveedor se puede indicar el «Tipo de precio de compra», que se usará en sus recepciones.
+- El tipo de precio «Prix d'achat» (compra) en el presupuesto, el pedido de cliente, la venta y la factura fiscal pone el último precio de compra del artículo.
+- Si el artículo no tiene precio del tipo elegido, la línea queda sin precio y el programa lo indica. Antes se ponía sin aviso el precio minorista y el tipo de precio de la línea cambiaba a «Prix de vente» (minorista).
+- Si el artículo se pasó a otro grupo de productos, se toma su precio más reciente y no el del grupo anterior.
+
+## 2.0.18.10
+
+### ru
+- В отчёте «Ведомость по продажам» появилось поле «Цена продажи» — средняя цена, по которой продали: выручка, делённая на количество. В итогах групп — средняя по группе. Поле добавляется в настройках отчёта, привычный вид отчёта не меняется.
+
+### fr
+- Le rapport « État des ventes » propose le champ « Prix de vente » : le prix moyen réellement obtenu, chiffre d'affaires divisé par la quantité. Dans les totaux des groupes, c'est la moyenne du groupe. Le champ s'ajoute dans les paramètres du rapport, la présentation habituelle ne change pas.
+
+### en
+- The "Sales status" report now offers a "Sale price" field: the average price actually obtained, revenue divided by quantity. In group totals it is the group average. Add the field in the report settings; the usual report layout does not change.
+
+### es
+- El informe «Estado de ventas» ofrece el campo «Precio de venta»: el precio medio realmente obtenido, ingresos divididos por la cantidad. En los totales de los grupos es la media del grupo. El campo se añade en la configuración del informe; el aspecto habitual no cambia.
+
+## 2.0.18.9
+
+### ru
+- В рабочем месте кассира у таблицы товаров больше нет флажков отметки строк. Кнопка удаления строки «Supprimer» всегда стоит на верхней панели рядом с остальными кнопками и удаляет текущую строку, пока продажу или возврат можно менять. Возврат по-прежнему идёт по колонке «Отметка», которая появляется после выбора документа для возврата.
+- Исправлено: кассир (роль PDV) проводит продажу через рабочее место кассира без сообщения о недостатке прав на налоговые накладные покупки.
+
+### fr
+- Dans le poste de caisse, le tableau des articles n'a plus de cases de sélection des lignes. Le bouton de suppression de ligne « Supprimer » est toujours sur le panneau du haut avec les autres boutons et supprime la ligne courante tant que la vente ou le retour peut être modifié. Le retour se fait toujours par la colonne « Marque », qui apparaît après le choix du document à retourner.
+- Corrigé : le caissier (rôle PDV) valide la vente au poste de caisse sans message de droits insuffisants sur les factures fiscales d'achat.
+
+### en
+- In the cashier workplace, the goods table no longer has row selection check boxes. The "Supprimer" row delete button is always on the top panel next to the other buttons and deletes the current row while the sale or return can still be changed. Returns still use the "Mark" column, which appears after choosing the document to return.
+- Fixed: the cashier (PDV role) posts a sale from the cashier workplace without an insufficient rights message about purchase tax invoices.
+
+### es
+- En el puesto de caja, la tabla de artículos ya no tiene casillas para marcar filas. El botón de eliminar fila «Supprimer» está siempre en el panel superior junto a los demás botones y elimina la fila actual mientras la venta o la devolución se pueda modificar. La devolución sigue haciéndose por la columna «Marca», que aparece tras elegir el documento a devolver.
+- Corregido: el cajero (rol PDV) registra la venta en el puesto de caja sin el mensaje de derechos insuficientes sobre las facturas fiscales de compra.
+
+## 2.0.18.8
+
+### ru
+- В строках оприходования, перемещения, списания, пересчёта, уценки, возврата от покупателя, потребности торговой точки, акта разбора и пересортицы теперь можно выбрать не только товар, но и продукцию, полуфабрикат и сырьё. Услуги в эти строки по-прежнему не подбираются.
+
+### fr
+- Dans les lignes d'entrée en stock, de transfert, de sortie, d'inventaire, de démarque, de retour client, de besoin de point de vente, d'acte de démontage et de reclassement, on peut désormais choisir non seulement une marchandise, mais aussi un produit fini, un semi-fini ou une matière première. Les services ne s'y sélectionnent toujours pas.
+
+### en
+- In the lines of stock receipts, transfers, write-offs, stock counts, markdowns, customer returns, store needs, disassembly acts and regrading, you can now select not only goods but also finished products, semi-finished products and raw materials. Services still cannot be selected there.
+
+### es
+- En las líneas de entradas de stock, traslados, bajas, recuentos, rebajas, devoluciones de clientes, necesidades de puntos de venta, actas de desmontaje y reclasificaciones ahora se puede elegir no solo una mercancía, sino también un producto terminado, un semielaborado o una materia prima. Los servicios siguen sin poder elegirse en ellas.
+
+## 2.0.18.7
+### ru
+- Рабочее место кассира работает в двух режимах. В «Настройка» - «Параметры» - «Настройка рабочего места кассира» для каждого рабочего места выбирается режим: «Кассир» пробивает чеки, «Продавец» только набирает чеки покупателям и откладывает их, «Кассир и продавец» - всё вместе.
+- Продавец кнопкой «Отложить» сохраняет чек и сразу начинает следующий; в списке «Мои отложенные чеки» видит свои чеки и открывает любой, текущий при этом откладывается сам. Продавцу не нужна открытая смена, кнопок оплаты и денежных операций у него нет.
+- Кассир в списке «Отложенные чеки» видит чеки всех продавцов своего склада, открывает нужный и пробивает его; пробитый чек из списка уходит.
+- В той же настройке флажками включается и выключается каждая кнопка рабочего места кассира; рабочее место кассира, открытое в том же окне программы, применяет настройку сразу после записи; в других окнах программы и на других компьютерах - при следующем открытии рабочего места кассира.
+- Новая роль «Только свой склад»: пользователь видит в списках реализаций, возвратов от покупателей и перемещений только документы своего склада, не может записать документ чужого склада и сам не меняет свой склад. Кассиры с ролью PDV ограничены так же, как раньше.
+- В списке перемещений у пользователя со складом в настройках есть переключатель «Получено моим складом / Отправлено моим складом / Все». Отдельная форма перемещений кассира больше не нужна.
+- Новая роль «Просмотр отчётов»: открывает все отчёты программы и просмотр документов и справочников без права что-либо изменять. Назначьте её руководителям, которым нужны отчёты. На начальной странице у неё - дашборд.
+- Исправлено: кнопка «Добавить доход» на рабочем месте кассира открывает приходный кассовый ордер; при открытии отложенного чека сохраняется его договор с покупателем.
+- Кассир (роль PDV) после входа сразу видит рабочее место кассира на начальной странице, как до перехода на эту программу; настройку рабочего места кассира можно задать и для отдельного пользователя - она важнее настройки рабочего места. Ограничение своим складом действует и в списке потребностей торговых точек.
+- При переходе со старой редакции кассиры получают режим «Кассир и продавец» - те же кнопки, что были у них раньше; руководители продаж вместо полных прав руководителя получают роль «Просмотр отчётов».
+- Исправлено: пользователь без права проведения (кассир, «Просмотр отчётов») открывает заказ покупателя и бухгалтерскую операцию без сообщения об ошибке.
+
+### fr
+- Le poste de caisse fonctionne en deux modes. Dans « Paramètres » - « Options » - « Paramètres du poste de caisse », on choisit pour chaque poste : « Caissier » encaisse les tickets, « Vendeur » prépare seulement les tickets des clients et les met en attente, « Caissier et vendeur » - les deux.
+- Le vendeur enregistre le ticket avec « Mettre en attente » et commence aussitôt le suivant ; dans la liste « Mes tickets en attente », il voit ses tickets et en ouvre un, le ticket courant est alors mis en attente automatiquement. Le vendeur n'a pas besoin de session ouverte, il n'a ni boutons de paiement ni opérations de caisse.
+- Le caissier voit dans la liste « Tickets en attente » les tickets de tous les vendeurs de son entrepôt, ouvre celui qu'il faut et l'encaisse ; le ticket encaissé quitte la liste.
+- Dans le même paramétrage, chaque bouton du poste de caisse s'active ou se désactive par une case à cocher ; le poste de caisse ouvert dans la même fenêtre du programme applique le paramétrage dès l'enregistrement ; dans les autres fenêtres du programme et sur les autres ordinateurs - à la prochaine ouverture du poste de caisse.
+- Nouveau rôle « Seulement mon entrepôt » : l'utilisateur ne voit dans les listes de ventes, de retours clients et de transferts que les documents de son entrepôt, ne peut pas enregistrer un document d'un autre entrepôt et ne change pas lui-même son entrepôt. Les caissiers avec le rôle PDV sont limités comme avant.
+- Dans la liste des transferts, l'utilisateur ayant un entrepôt dans ses paramètres dispose du sélecteur « Reçu par mon entrepôt / Expédié par mon entrepôt / Tous ». Le formulaire séparé des transferts du caissier n'est plus nécessaire.
+- Nouveau rôle « Consultation des rapports » : ouvre tous les rapports du programme et la consultation des documents et des référentiels sans droit de modification. Attribuez-le aux responsables qui ont besoin des rapports. Sur la page d'accueil, il affiche le tableau de bord.
+- Corrigé : le bouton « Ajouter une recette » du poste de caisse ouvre l'encaissement ; à l'ouverture d'un ticket en attente, son contrat client est conservé.
+- Le caissier (rôle PDV) voit le poste de caisse sur la page d'accueil dès la connexion, comme avant le passage à ce programme ; le paramétrage du poste de caisse peut aussi être défini pour un utilisateur - il prime sur celui du poste. La limitation à son entrepôt s'applique aussi à la liste des besoins des points de vente.
+- Lors du passage depuis l'ancienne édition, les caissiers reçoivent le mode « Caissier et vendeur » - les mêmes boutons qu'avant ; les responsables des ventes reçoivent le rôle « Consultation des rapports » au lieu des droits complets de direction.
+- Corrigé : un utilisateur sans droit de validation (caissier, « Consultation des rapports ») ouvre la commande client et l'opération comptable sans message d'erreur.
+
+### en
+- The cashier workplace has two modes. In "Settings" - "Options" - "Cashier workplace settings" you choose the mode for each workplace: "Cashier" rings up receipts, "Seller" only prepares receipts for customers and defers them, "Cashier and seller" does both.
+- The seller saves the receipt with "Defer" and starts the next one at once; the "My deferred receipts" list shows their receipts, and opening one defers the current receipt automatically. The seller needs no open shift and has no payment or cash buttons.
+- The cashier sees the receipts of all sellers of their warehouse in the "Deferred receipts" list, opens the right one and rings it up; a rung-up receipt leaves the list.
+- In the same settings, each button of the cashier workplace is switched on or off with a check box; a cashier workplace open in the same program window applies the settings as soon as they are saved; in other program windows and on other computers - the next time the cashier workplace is opened.
+- New role "Own warehouse only": the user sees only documents of their own warehouse in the lists of sales, customer returns and transfers, cannot save a document of another warehouse and cannot change their own warehouse. Cashiers with the PDV role are restricted as before.
+- In the transfer list, a user with a warehouse in their settings has the switch "Received by my warehouse / Sent by my warehouse / All". The separate cashier transfer form is no longer needed.
+- New role "View reports": opens all reports of the program and lets you view documents and catalogs without changing anything. Assign it to managers who need the reports. Its home page shows the dashboard.
+- Fixed: the "Add income" button of the cashier workplace opens the cash receipt; opening a deferred receipt keeps its customer contract.
+- The cashier (PDV role) sees the cashier workplace on the home page right after logging in, as before switching to this program; the cashier workplace settings can also be set for a single user - they take precedence over the workplace settings. The own-warehouse restriction also applies to the store needs list.
+- When switching from the old edition, cashiers get the "Cashier and seller" mode - the same buttons as before; sales managers get the "View reports" role instead of full manager rights.
+- Fixed: a user without posting rights (cashier, "View reports") opens a customer order and an accounting operation without an error message.
+
+### es
+- El puesto de caja funciona en dos modos. En «Configuración» - «Parámetros» - «Configuración del puesto de caja» se elige el modo de cada puesto: «Cajero» cobra los tickets, «Vendedor» solo prepara los tickets de los clientes y los deja pendientes, «Cajero y vendedor» hace ambas cosas.
+- El vendedor guarda el ticket con «Dejar pendiente» y empieza enseguida el siguiente; en la lista «Mis tickets pendientes» ve sus tickets y abre cualquiera, y el ticket actual se deja pendiente solo. El vendedor no necesita turno abierto y no tiene botones de pago ni operaciones de caja.
+- El cajero ve en la lista «Tickets pendientes» los tickets de todos los vendedores de su almacén, abre el que necesita y lo cobra; el ticket cobrado sale de la lista.
+- En la misma configuración, cada botón del puesto de caja se activa o desactiva con una casilla; el puesto de caja abierto en la misma ventana del programa aplica la configuración en cuanto se guarda; en otras ventanas del programa y en otros ordenadores, la próxima vez que se abra el puesto de caja.
+- Nuevo rol «Solo mi almacén»: el usuario ve en las listas de ventas, devoluciones de clientes y traslados solo los documentos de su almacén, no puede guardar un documento de otro almacén y no cambia su almacén. Los cajeros con el rol PDV quedan limitados como antes.
+- En la lista de traslados, el usuario con almacén en su configuración tiene el selector «Recibido por mi almacén / Enviado por mi almacén / Todos». El formulario aparte de traslados del cajero ya no hace falta.
+- Nuevo rol «Consulta de informes»: abre todos los informes del programa y la consulta de documentos y catálogos sin poder cambiar nada. Asígnelo a los responsables que necesitan los informes. En su página de inicio se muestra el panel.
+- Corregido: el botón «Añadir ingreso» del puesto de caja abre el cobro en caja; al abrir un ticket pendiente se conserva su contrato con el cliente.
+- El cajero (rol PDV) ve el puesto de caja en la página de inicio nada más entrar, como antes del cambio a este programa; la configuración del puesto de caja también puede definirse para un usuario concreto, con prioridad sobre la del puesto. La limitación a su almacén también se aplica a la lista de necesidades de los puntos de venta.
+- Al pasar desde la edición anterior, los cajeros reciben el modo «Cajero y vendedor», con los mismos botones que antes; los responsables de ventas reciben el rol «Consulta de informes» en lugar de los derechos completos de dirección.
+- Corregido: un usuario sin derecho de contabilización (cajero, «Consulta de informes») abre el pedido de cliente y la operación contable sin mensaje de error.
+
+## 2.0.18.6
+### ru
+- Нумерация документов настраивается: «Настройка» - «Параметры» - «Нумерация документов». Для каждого вида документа задаются префикс, шаблон номера и разделитель; в строке видно, как будет выглядеть номер.
+- По умолчанию номер имеет вид «префикс + две цифры года + семь цифр счётчика»: продажа - BL260000001, налоговая накладная - F260000001, поступление - BR260000001, налоговая накладная покупки - AC260000001. У остальных документов - свои префиксы.
+- В шаблоне можно использовать год четырьмя цифрами, месяц, неделю, день года, разделитель и префикс организации; число цифр счётчика задаётся числом букв N.
+- После обновления новые документы получают номера по настройке, счёт начинается с 1. Номера уже записанных документов не меняются и печатаются как раньше.
+- В печатных формах номер нового вида выводится целиком, как в документе.
+- Номер документа вмещает до 15 знаков у всех документов, в том числе у налоговых накладных.
+- У платёжных документов банка (списание и поступление безналичных) номер - префикс и до шести цифр: эти цифры уходят в банк, поэтому смена префикса не начинает счёт заново.
+- Удалены поля «Префикс» и «Добавлять к префиксу месяц отгрузки» в карточке контрагента: номер продажи от контрагента больше не зависит.
+- Число цифр счётчика можно менять посреди года: новая длина начинает свою серию с 1, а при возврате к прежней длине нумерация продолжает прежнюю серию.
+- Если в этом году уже есть документы, номер которых начинается с префикса по умолчанию, обновление ставит запасной префикс (например, ACX вместо AC); его можно сменить в настройке.
+- Номера зарплатных документов, установок цен и плановых показателей после обновления показываются как раньше, без ведущих нулей.
+
+### fr
+- La numérotation des documents se paramètre : « Paramètres » - « Options » - « Numérotation des documents ». Pour chaque type de document, on définit le préfixe, le modèle de numéro et le séparateur ; la ligne montre à quoi ressemblera le numéro.
+- Par défaut, le numéro a la forme « préfixe + deux chiffres de l'année + sept chiffres de compteur » : vente - BL260000001, facture - F260000001, réception - BR260000001, facture d'achat - AC260000001. Les autres documents ont leurs propres préfixes.
+- Le modèle peut contenir l'année sur quatre chiffres, le mois, la semaine, le jour de l'année, un séparateur et le préfixe de l'organisation ; le nombre de chiffres du compteur est donné par le nombre de lettres N.
+- Après la mise à jour, les nouveaux documents sont numérotés selon le paramétrage, à partir de 1. Les numéros des documents déjà enregistrés ne changent pas et s'impriment comme avant.
+- Dans les formulaires imprimés, le numéro de nouvelle forme s'affiche en entier, comme dans le document.
+- Le numéro de document admet jusqu'à 15 caractères pour tous les documents, y compris les factures.
+- Pour les documents de paiement bancaires (décaissement et encaissement par banque), le numéro est un préfixe et jusqu'à six chiffres : ces chiffres partent à la banque, le changement de préfixe ne recommence donc pas le compteur.
+- Les champs « Préfixe » et « Ajouter le mois d'expédition au préfixe » ont été retirés de la fiche du tiers : le numéro de la vente ne dépend plus du tiers.
+- Le nombre de chiffres du compteur peut changer en cours d'année : la nouvelle longueur démarre sa propre série à 1, et le retour à l'ancienne longueur poursuit l'ancienne série.
+- Si des documents de l'année ont déjà un numéro commençant par le préfixe par défaut, la mise à jour met un préfixe de secours (par exemple ACX au lieu de AC) ; il se change dans le paramétrage.
+- Les numéros des documents de paie, des fixations de prix et des indicateurs planifiés s'affichent comme avant, sans zéros en tête.
+
+### en
+- Document numbering is now configurable: "Settings" - "Options" - "Document numbering". For each document type you set the prefix, the number template and the separator; the row shows what the number will look like.
+- By default the number is "prefix + two digits of the year + seven counter digits": sale - BL260000001, tax invoice - F260000001, goods receipt - BR260000001, purchase tax invoice - AC260000001. Other documents have their own prefixes.
+- The template may use the four-digit year, month, week, day of the year, a separator and the company prefix; the number of counter digits is set by the number of N letters.
+- After the update, new documents are numbered by the settings starting from 1. Numbers of documents already saved do not change and print as before.
+- Print forms show a new-style number in full, as in the document.
+- The document number holds up to 15 characters for all documents, including tax invoices.
+- Bank payment documents (bank payment and bank receipt) use a prefix and up to six digits: these digits go to the bank, so changing the prefix does not restart the counter.
+- The "Prefix" and "Add shipment month to prefix" fields were removed from the counterparty card: the sale number no longer depends on the counterparty.
+- The number of counter digits can change mid-year: the new length starts its own series from 1, and going back to the previous length continues the previous series.
+- If documents of this year already have numbers starting with the default prefix, the update sets a fallback prefix (for example ACX instead of AC); it can be changed in the settings.
+- Numbers of payroll documents, price settings and planned indicators are shown as before, without leading zeros.
+
+### es
+- La numeración de documentos se configura: «Configuración» - «Parámetros» - «Numeración de documentos». Para cada tipo de documento se definen el prefijo, la plantilla del número y el separador; la fila muestra cómo será el número.
+- Por defecto el número tiene la forma «prefijo + dos dígitos del año + siete dígitos de contador»: venta - BL260000001, factura - F260000001, recepción - BR260000001, factura de compra - AC260000001. Los demás documentos tienen sus propios prefijos.
+- La plantilla puede usar el año con cuatro dígitos, el mes, la semana, el día del año, un separador y el prefijo de la organización; el número de dígitos del contador se indica con el número de letras N.
+- Tras la actualización, los documentos nuevos se numeran según la configuración desde 1. Los números de los documentos ya guardados no cambian y se imprimen como antes.
+- En los formularios impresos el número de nueva forma se muestra completo, como en el documento.
+- El número de documento admite hasta 15 caracteres en todos los documentos, incluidas las facturas.
+- Los documentos de pago bancarios (pago y cobro por banco) usan un prefijo y hasta seis dígitos: estos dígitos van al banco, por eso cambiar el prefijo no reinicia el contador.
+- Se quitaron los campos «Prefijo» y «Añadir el mes de envío al prefijo» de la ficha del tercero: el número de la venta ya no depende del tercero.
+- El número de dígitos del contador puede cambiar a mitad de año: la nueva longitud empieza su propia serie desde 1, y al volver a la longitud anterior la numeración continúa la serie anterior.
+- Si ya hay documentos de este año cuyo número empieza por el prefijo predeterminado, la actualización pone un prefijo de reserva (por ejemplo ACX en lugar de AC); se puede cambiar en la configuración.
+- Los números de los documentos de nómina, de fijación de precios y de indicadores planificados se muestran como antes, sin ceros a la izquierda.
+
+## 2.0.18.5
+### ru
+- Доступ к заказам поставщику вынесен в две отдельные роли, которые выдаются в дополнение к основной: «Чтение заказа поставщику» (просмотр) и «Изменение заказа поставщику» (ввод, изменение, проведение).
+- Роль оператора производства больше не включает заказы поставщику. Пользователям с этой ролью при обновлении автоматически выдана роль «Чтение заказа поставщику»: рабочее место производства у них работает как раньше, дополнительно им доступны раздел «Закупки» со списком заказов поставщику, просмотр и печать заказа; новому сотруднику производства эту роль можно не давать.
+- Рабочее место производства для пользователя без доступа к заказам поставщику: закладки «Заказы поставщику» и колонки заказа поставщику в поступлениях нет, строки на остальных закладках вводятся как обычно. Поступления, введённые по заказу поставщику, такой пользователь в рабочем месте видит, но не меняет.
+- Прямое поступление материала, на который есть открытый заказ поставщику, пользователю без доступа к заказам поставщику не записывается: программа сообщает, что его вводит сотрудник с доступом к заказам.
+- Рабочее место закупок и поступление по приходному ордеру, введённому по заказу поставщику, пользователю без доступа к заказам поставщику недоступны: программа называет причину. Сотруднику со складскими ордерами для приёмки по заказам нужна роль «Чтение заказа поставщику».
+- Исправлено: оператор производства не мог дописать строку в уже проведённое поступление или отгрузку - запись отказывала с сообщением о нехватке прав на налоговую накладную.
+- Исправлено: рабочее место закупок в режиме приёмки не открывалось у сотрудника со складскими ордерами без доступа к оплатам поставщикам.
+- Исправлено: рабочее место закупок открывается на той закладке, на которой его закрыли, - раньше всегда открывалось на «Потребности».
+- Рабочее место закупок в режиме приёмки: на закладке «Поступившие товары» приёмщик вводит строку прямо в таблице - она создаёт приходный ордер без цен. На складе без ордеров программа отказывает и называет причину.
+- Отчёт «Товары в переработке»: вместо дат начала и окончания - один параметр «Период» со стандартными периодами (этот месяц, квартал, произвольный). Сохранённые настройки отчёта со старыми датами нужно выбрать заново.
+- Оформление «Античный» теперь у всех отчётов: добавлено в «Остатки на складах», «Прослеживаемость партий», «Историю товара» и в варианты «Отчёт по списанию», «Заказы под риском», «По объектам расчётов».
+- Исправлено: оператор производства не мог открыть список заказов клиентов - список отказывал с сообщением о нехватке прав на налоговую накладную. Индикатора оплаты и отбора по оплате у пользователя без доступа к налоговым накладным в списке нет.
+- Исправлено: рабочее место закупок в режиме приёмки выдавало ошибку на закладке «Поступления», когда ордерные склады в программе не включены.
+- Оформление «Античный» получили и отчёты «Движения документа» и «Зарплата сотрудника».
+- Исправлено: приходный ордер, введённый по заказу поставщику, не печатался у пользователя без доступа к заказам поставщику - печать отказывала с сообщением о нехватке прав.
+- Вход через браузер (веб-клиент) разрешён всем рабочим ролям: оператор, оператор производства, кладовщик, логист, казначей, менеджер по продажам, бухгалтер по зарплате, кассир.
+### fr
+- L'accès aux commandes fournisseur passe dans deux rôles séparés, attribués en complément du rôle principal : « Lecture de la commande fournisseur » (consultation) et « Modification de la commande fournisseur » (saisie, modification, validation).
+- Le rôle d'opérateur de production n'inclut plus les commandes fournisseur. Les utilisateurs ayant ce rôle reçoivent automatiquement, à la mise à jour, le rôle « Lecture de la commande fournisseur » : leur poste de production fonctionne comme avant, ils accèdent en plus à la section « Achats » avec la liste des commandes fournisseur, à leur consultation et à leur impression ; un nouvel employé de production peut ne pas le recevoir.
+- Poste de production pour un utilisateur sans accès aux commandes fournisseur : l'onglet « Commandes fournisseur » et la colonne de commande fournisseur des réceptions sont absents, les lignes des autres onglets se saisissent normalement. Les réceptions saisies sur commande fournisseur sont visibles dans le poste mais n'y sont pas modifiables.
+- La réception directe d'une matière ayant une commande fournisseur ouverte n'est pas enregistrée pour un utilisateur sans accès aux commandes fournisseur : le programme indique qu'elle est saisie par un employé ayant cet accès.
+- Le poste achats et la réception d'après un bon d'entrée saisi sur commande fournisseur ne sont pas disponibles pour un utilisateur sans accès aux commandes fournisseur : le programme en indique la raison. Un employé avec les bons de magasin a besoin du rôle « Lecture de la commande fournisseur » pour réceptionner les commandes.
+- Corrigé : l'opérateur de production ne pouvait pas ajouter une ligne à une réception ou une expédition déjà validée - l'enregistrement était refusé pour droits insuffisants sur la facture fiscale.
+- Corrigé : le poste achats en mode réception ne s'ouvrait pas pour un employé avec les bons de magasin sans accès aux paiements fournisseurs.
+- Corrigé : le poste achats s'ouvre sur l'onglet où il a été fermé - auparavant il s'ouvrait toujours sur « Besoin ».
+- Poste achats en mode réception : dans l'onglet « Articles reçus », le réceptionnaire saisit une ligne directement dans le tableau - elle crée un bon d'entrée sans prix. Sur un entrepôt sans bons, le programme refuse et en indique la raison.
+- État « Produits en sous-traitance » : au lieu des dates de début et de fin, un seul paramètre « Période » avec les périodes standard (ce mois, trimestre, libre). Les paramètres enregistrés avec les anciennes dates sont à choisir de nouveau.
+- La présentation « Antique » s'applique désormais à tous les états : ajoutée aux « Stocks par entrepôt », à la « Traçabilité des lots », à l'« Historique de l'article » et aux variantes « État des sorties », « Commandes à risque », « Par objet de règlement ».
+- Corrigé : l'opérateur de production ne pouvait pas ouvrir la liste des commandes clients - la liste était refusée pour droits insuffisants sur la facture fiscale. L'indicateur de paiement et le filtre par paiement sont absents de la liste pour un utilisateur sans accès aux factures fiscales.
+- Corrigé : le poste achats en mode réception affichait une erreur dans l'onglet « Réceptions » lorsque les entrepôts à bons ne sont pas activés.
+- Les états « Mouvements du document » et « Salaire de l'employé » reçoivent eux aussi la présentation « Antique ».
+- Corrigé : le bon d'entrée saisi d'après une commande fournisseur ne s'imprimait pas pour un utilisateur sans accès aux commandes fournisseur - l'impression était refusée pour droits insuffisants.
+- La connexion par navigateur (client web) est autorisée à tous les rôles de travail : opérateur, opérateur de production, magasinier, logisticien, trésorier, commercial, comptable paie, caissier.
+### en
+- Access to supplier orders moves to two separate roles granted in addition to the main one: "Viewing supplier orders" and "Editing supplier orders" (entry, change, posting).
+- The production operator role no longer includes supplier orders. Users with this role automatically receive the "Viewing supplier orders" role on update: their production workstation works as before, and they can additionally open the Purchases section with the supplier order list, view and print an order; a new production employee may be left without it.
+- Production workstation for a user without access to supplier orders: the "Supplier orders" tab and the supplier order column in receipts are absent, lines on the other tabs are entered as usual. Receipts entered against a supplier order are visible to such a user in the workstation but cannot be changed there.
+- A direct receipt of a material that has an open supplier order is not saved for a user without access to supplier orders: the program says it is entered by an employee with that access.
+- The purchasing workplace and a receipt based on a goods received note entered against a supplier order are unavailable to a user without access to supplier orders: the program states the reason. An employee with warehouse orders needs the "Viewing supplier orders" role to receive goods against orders.
+- Fixed: a production operator could not add a line to an already posted receipt or shipment - saving was refused for insufficient rights to the tax invoice.
+- Fixed: the purchasing workplace in receiving mode did not open for an employee with warehouse orders and no access to supplier payments.
+- Fixed: the purchasing workplace opens on the tab it was closed on - previously it always opened on "Need".
+- Purchasing workplace in receiving mode: on the "Received items" tab the receiver enters a line right in the table - it creates a receiving order without prices. For a warehouse without receiving orders the program refuses and states the reason.
+- "Goods in processing" report: one "Period" parameter with standard periods (this month, quarter, custom) replaces the start and end dates. Saved report settings with the old dates need to be chosen again.
+- The "Antique" appearance now applies to all reports: added to "Stock by warehouse", "Lot traceability", "Item history" and the variants "Write-off report", "Orders at risk", "By settlement object".
+- Fixed: a production operator could not open the customer order list - the list was refused for insufficient rights to the tax invoice. A user without access to tax invoices has no payment indicator and no payment filter in the list.
+- Fixed: the purchasing workplace in receiving mode showed an error on the "Receipts" tab when order-based warehouses are not enabled.
+- The "Document movements" and "Employee salary" reports also get the "Antique" appearance.
+- Fixed: a goods receipt note entered against a supplier order could not be printed by a user without access to supplier orders - printing was refused for insufficient rights.
+- Browser sign-in (web client) is allowed for all working roles: operator, production operator, storekeeper, logistician, treasurer, sales manager, payroll accountant, cashier.
+### es
+- El acceso a los pedidos a proveedor pasa a dos roles separados que se asignan además del rol principal: «Lectura del pedido a proveedor» (consulta) y «Edición del pedido a proveedor» (alta, modificación, contabilización).
+- El rol de operador de producción ya no incluye los pedidos a proveedor. Los usuarios con este rol reciben automáticamente, al actualizar, el rol «Lectura del pedido a proveedor»: su puesto de producción funciona como antes y además pueden abrir la sección «Compras» con la lista de pedidos a proveedor, consultar e imprimir un pedido; a un nuevo empleado de producción se le puede no asignar.
+- Puesto de producción para un usuario sin acceso a pedidos a proveedor: no aparecen la pestaña «Pedidos a proveedor» ni la columna de pedido a proveedor en las recepciones; las líneas de las demás pestañas se introducen como siempre. Las recepciones introducidas por pedido a proveedor se ven en el puesto, pero no se modifican allí.
+- La recepción directa de un material con un pedido a proveedor abierto no se guarda para un usuario sin acceso a pedidos a proveedor: el programa indica que la introduce un empleado con ese acceso.
+- El puesto de compras y la recepción por una orden de entrada introducida por un pedido a proveedor no están disponibles para un usuario sin acceso a pedidos a proveedor: el programa indica el motivo. Un empleado con órdenes de almacén necesita el rol «Lectura del pedido a proveedor» para recibir mercancía por pedidos.
+- Corregido: el operador de producción no podía añadir una línea a una recepción o un envío ya contabilizados: el guardado se rechazaba por falta de derechos sobre la factura fiscal.
+- Corregido: el puesto de compras en modo recepción no se abría para un empleado con órdenes de almacén sin acceso a los pagos a proveedores.
+- Corregido: el puesto de compras se abre en la pestaña en la que se cerró; antes siempre se abría en «Necesidad».
+- Puesto de compras en modo recepción: en la pestaña «Artículos recibidos» el receptor introduce una línea directamente en la tabla; crea una orden de entrada sin precios. En un almacén sin órdenes, el programa lo rechaza e indica el motivo.
+- Informe «Productos en procesamiento»: en lugar de las fechas de inicio y fin, un único parámetro «Período» con períodos estándar (este mes, trimestre, personalizado). Los ajustes guardados con las fechas antiguas deben elegirse de nuevo.
+- El aspecto «Antiguo» se aplica ahora a todos los informes: añadido a «Existencias por almacén», «Trazabilidad de lotes», «Historial del artículo» y a las variantes «Informe de bajas», «Pedidos en riesgo», «Por objeto de liquidación».
+- Corregido: el operador de producción no podía abrir la lista de pedidos de clientes: la lista se rechazaba por falta de derechos sobre la factura fiscal. Un usuario sin acceso a las facturas fiscales no tiene en la lista el indicador de pago ni el filtro por pago.
+- Corregido: el puesto de compras en modo recepción mostraba un error en la pestaña «Recepciones» cuando los almacenes con órdenes no están activados.
+- Los informes «Movimientos del documento» y «Salario del empleado» también reciben el aspecto «Antiguo».
+- Corregido: la orden de entrada introducida por un pedido a proveedor no se imprimía para un usuario sin acceso a los pedidos a proveedor: la impresión se rechazaba por falta de derechos.
+- El acceso por navegador (cliente web) queda permitido a todos los roles de trabajo: operador, operador de producción, almacenero, logístico, tesorero, comercial, contable de nóminas, cajero.
+
+## 2.0.18.4
+### ru
+- Прибыль по продажам перенесена из документа в отчёт: в списке и в форме реализации и налоговой накладной в подменю «Отчёты» появилась команда «Прибыль по документам» — отчёт по выделенным документам с разбивкой по товарам: количество, выручка без НДС, себестоимость, прибыль, наценка. Прибыль считается так же, как раньше считал итог в документе.
+- Итог «Себестоимость / Выручка / Прибыль / Наценка» внизу форм реализации и налоговой накладной убран. Отчёт доступен ролям, у которых есть «Ведомость по продажам»; остальным прибыль в документе больше не показывается.
+- Отчёт «Ведомость по продажам»: новые варианты «Прибыль по документам» и «Продажи в минус» — товары документов, проданные ниже фактической себестоимости. Возвраты в «Продажи в минус» не попадают. Отчёт показывает товар внутри документа: один товар двумя строками по разным ценам выводится одной строкой.
+- Дашборд продаж: плитка «Продажи в минус за 7 дней» с числом позиций и суммой убытка; ссылка открывает отчёт за этот период.
+- Реализация: строка с ценой ниже порога склада подсвечивается ещё до проведения — тем же правилом, что контроль минимальной цены при проведении. Работает на складах с режимом контроля «не ниже себестоимости» или «не ниже вида цен»; подсветка обновляется после окончания правки строки. В режиме «не ниже себестоимости» подсветки нет на ордерном складе и для комплектов; пользователю без права на себестоимость продаж подсветка не показывается. Подсветка сравнивает цену с порогом склада, а отчёт показывает фактическую прибыль после проведения — это разные показатели.
+### fr
+- Le bénéfice des ventes passe du document au rapport : dans la liste et le formulaire de la vente et de la facture fiscale, le sous-menu « Rapports » reçoit la commande « Bénéfice par document » — un rapport sur les documents sélectionnés, détaillé par article : quantité, chiffre d'affaires HT, coût de revient, bénéfice, majoration. Le bénéfice est calculé comme le faisait le total du document.
+- Le total « Coût de revient / Chiffre d'affaires / Bénéfice / Majoration » en bas des formulaires de vente et de facture fiscale est supprimé. Le rapport est accessible aux rôles disposant de « État des ventes » ; pour les autres, le bénéfice n'est plus affiché dans le document.
+- Rapport « État des ventes » : nouvelles variantes « Bénéfice par document » et « Ventes à perte » — les articles des documents vendus sous le coût de revient réel. Les retours n'entrent pas dans « Ventes à perte ». Le rapport montre l'article dans le document : un même article sur deux lignes à des prix différents apparaît sur une seule ligne.
+- Tableau de bord des ventes : tuile « Ventes à perte sur 7 jours » avec le nombre de positions et le montant de la perte ; le lien ouvre le rapport pour cette période.
+- Vente : la ligne dont le prix est inférieur au seuil de l'entrepôt est mise en évidence avant la validation — selon la même règle que le contrôle du prix minimum à la validation. Fonctionne pour les entrepôts en mode « pas en dessous du coût de revient » ou « pas en dessous du type de prix » ; la mise en évidence est actualisée à la fin de la modification de la ligne. En mode « pas en dessous du coût de revient », pas de mise en évidence pour un entrepôt à bons ni pour les kits ; sans droit sur le coût de revient des ventes, la mise en évidence n'est pas affichée. La mise en évidence compare le prix au seuil de l'entrepôt, le rapport montre le bénéfice réel après validation — ce sont deux indicateurs différents.
+### en
+- Sales profit moves from the document to a report: in the list and the form of the sale and the tax invoice, the "Reports" submenu gets the "Profit by document" command — a report on the selected documents broken down by item: quantity, revenue excluding VAT, cost, profit, markup. Profit is calculated the same way the document total used to calculate it.
+- The "Cost / Revenue / Profit / Markup" total at the bottom of the sale and tax invoice forms is removed. The report is available to roles that have "Sales status"; for others, profit is no longer shown in the document.
+- "Sales status" report: new variants "Profit by document" and "Sales at a loss" — document items sold below actual cost. Returns are not included in "Sales at a loss". The report shows the item within the document: one item on two lines at different prices appears as one line.
+- Sales dashboard: "Sales at a loss, 7 days" tile with the number of positions and the loss amount; the link opens the report for that period.
+- Sale: a line priced below the warehouse threshold is highlighted before posting — by the same rule as the minimum price control at posting. Works for warehouses with the "not below cost" or "not below price type" control mode; the highlight is refreshed when line editing ends. In the "not below cost" mode there is no highlight for an order-based warehouse or for kits; users without the right to sales cost do not see the highlight. The highlight compares the price with the warehouse threshold, while the report shows actual profit after posting — these are different indicators.
+### es
+- El beneficio de las ventas pasa del documento al informe: en la lista y en el formulario de la venta y de la factura fiscal, el submenú «Informes» recibe el comando «Beneficio por documento» — un informe de los documentos seleccionados desglosado por artículo: cantidad, ingresos sin IVA, coste, beneficio, margen. El beneficio se calcula igual que lo calculaba el total del documento.
+- Se elimina el total «Coste / Ingresos / Beneficio / Margen» al pie de los formularios de venta y de factura fiscal. El informe está disponible para los roles que tienen «Estado de ventas»; para los demás, el beneficio ya no se muestra en el documento.
+- Informe «Estado de ventas»: nuevas variantes «Beneficio por documento» y «Ventas con pérdida» — artículos de documentos vendidos por debajo del coste real. Las devoluciones no entran en «Ventas con pérdida». El informe muestra el artículo dentro del documento: un mismo artículo en dos líneas con precios distintos aparece en una sola línea.
+- Panel de ventas: mosaico «Ventas con pérdida, 7 días» con el número de posiciones y el importe de la pérdida; el enlace abre el informe de ese periodo.
+- Venta: la línea con precio inferior al umbral del almacén se resalta antes de contabilizar — con la misma regla que el control de precio mínimo al contabilizar. Funciona en almacenes con el modo de control «no por debajo del coste» o «no por debajo del tipo de precio»; el resaltado se actualiza al terminar de editar la línea. En el modo «no por debajo del coste» no hay resaltado en un almacén con órdenes ni para los kits; sin derecho al coste de ventas, el resaltado no se muestra. El resaltado compara el precio con el umbral del almacén, y el informe muestra el beneficio real tras contabilizar — son indicadores distintos.
+## 2.0.18.3
+### ru
+- Рабочее место закупок: в панели справа появилась закладка «Вид» — на неё перенесена группировка «Потребности», там же кнопка «Настроить колонки…»: порядок и видимость колонок таблиц меняются штатной настройкой формы и запоминаются для пользователя.
+- Рабочее место закупок: товары поступлений вынесены на отдельную закладку «Поступившие товары»; на закладке «Поступления» остался только список документов, переключатель «Документы / Товары» убран.
+- Рабочее место закупок открывается на той закладке, на которой его закрыли; настройка пользователя «Товары / накладные» закладку закупок больше не подменяет.
+- Рабочее место закупок: колонка-переключатель с пометкой в «Потребности» и «Заказах поставщикам» убрана — строки отмечаются штатным выделением. «Заказать», «Создать поступление» и «Запросить предложения» работают по выделенным строкам и стоят в командной панели таблицы.
+- Рабочее место закупок, «Потребность»: при выделении нескольких строк нижние закладки не перечитываются — таблица не перерисовывается на каждую отмеченную строку.
+### fr
+- Poste des achats : le panneau de droite reçoit l'onglet « Vue » — le regroupement des « Besoins » y est déplacé, avec le bouton « Configurer les colonnes… » : l'ordre et la visibilité des colonnes se règlent par la personnalisation standard du formulaire et sont mémorisés pour l'utilisateur.
+- Poste des achats : les articles des réceptions passent sur un onglet séparé « Articles reçus » ; l'onglet « Réceptions » ne contient plus que la liste des documents, le sélecteur « Documents / Articles » est supprimé.
+- Le poste des achats s'ouvre sur l'onglet où il a été fermé ; le paramètre utilisateur « Articles / bons » ne remplace plus l'onglet des achats.
+- Poste des achats : la colonne à cocher des « Besoins » et des « Commandes fournisseurs » est supprimée — les lignes se marquent par la sélection standard. « Commander », « Créer une réception » et « Demander des offres » agissent sur les lignes sélectionnées et se trouvent dans la barre de commandes du tableau.
+- Poste des achats, « Besoins » : lorsque plusieurs lignes sont sélectionnées, les onglets du bas ne sont pas relus — le tableau n'est plus redessiné à chaque ligne cochée.
+### en
+- Purchasing workstation: the right panel gets a "View" tab — the "Need" grouping moves there, along with the "Customize columns…" button: the order and visibility of table columns are changed with the standard form customization and remembered for the user.
+- Purchasing workstation: receipt items move to a separate "Received items" tab; the "Receipts" tab keeps only the document list, and the "Documents / Items" switch is removed.
+- The purchasing workstation opens on the tab it was closed on; the "Items / delivery notes" user setting no longer overrides the purchasing tab.
+- Purchasing workstation: the check-mark column in "Need" and "Supplier orders" is removed — rows are marked with the standard selection. "Order", "Create receipt" and "Request offers" act on the selected rows and sit in the table command bar.
+- Purchasing workstation, "Need": when several rows are selected the lower tabs are not reread — the table is no longer redrawn for every marked row.
+### es
+- Puesto de compras: el panel derecho recibe la pestaña «Vista» — allí pasa la agrupación de «Necesidad», junto con el botón «Configurar columnas…»: el orden y la visibilidad de las columnas se cambian con la personalización estándar del formulario y se recuerdan para el usuario.
+- Puesto de compras: los artículos de las recepciones pasan a una pestaña aparte «Artículos recibidos»; en la pestaña «Recepciones» queda solo la lista de documentos y se elimina el selector «Documentos / Artículos».
+- El puesto de compras se abre en la pestaña en la que se cerró; el ajuste de usuario «Artículos / albaranes» ya no sustituye la pestaña de compras.
+- Puesto de compras: se elimina la columna de marca en «Necesidad» y «Pedidos a proveedores» — las líneas se marcan con la selección estándar. «Pedir», «Crear recepción» y «Pedir ofertas» actúan sobre las líneas seleccionadas y están en la barra de comandos de la tabla.
+- Puesto de compras, «Necesidad»: al seleccionar varias líneas las pestañas inferiores no se releen — la tabla ya no se redibuja con cada línea marcada.
+## 2.0.18.2
+### ru
+- Рабочие места закупок и управления станками: нижние таблицы перечитываются, только когда выбрана другая строка, — повторная активизация той же строки больше не сбивает ввод.
+- Рабочие места производства и закупок: единица измерения подставляется сразу при выборе товара во всех таблицах ввода — в заказах поставщикам, поступлениях, выпуске, отгрузках, переработке.
+- Рабочее место закупок: «Группировка», «Только дефицит» и режим показа поступлений перенесены из шапки таблиц в панель фильтров справа.
+- Значки состояния документа в строках списков («проведён», «не проведён», «помечен на удаление») перерисованы одноцветными, в стилистике интерфейса 8.5, и остаются чёткими на экранах высокой плотности.
+- Рабочие места закупок и производства: заголовок окна больше не меняется на «Источники» и на подпись ввода стоимости услуг — окно всегда называется по рабочему месту.
+- Рабочее место закупок, закладка «Оплаты»: исправлена ошибка «Ключевые поля динамического списка настроены неверно» при показе оплат заказа.
+- Списки поступлений и налоговых накладных (продажи и покупки): строка на дополнительной закладке списка больше не даёт ошибку «Поле объекта не найдено (Реквизит)» — в панели справа показываются контакты контрагента.
+### fr
+- Postes des achats et de gestion des machines : les tableaux du bas ne sont relus que lorsqu'une autre ligne est choisie — la réactivation de la même ligne ne perturbe plus la saisie.
+- Postes de production et d'achats : l'unité de mesure est renseignée dès le choix de l'article dans tous les tableaux de saisie — commandes fournisseurs, réceptions, production, expéditions, sous-traitance.
+- Poste des achats : « Regroupement », « Déficit seulement » et le mode d'affichage des réceptions passent de l'en-tête des tableaux au panneau des filtres à droite.
+- Les icônes d'état du document dans les lignes des listes (« validé », « non validé », « marqué pour suppression ») sont redessinées en monochrome, dans le style de l'interface 8.5, et restent nettes sur les écrans haute densité.
+- Postes des achats et de production : le titre de la fenêtre ne devient plus « Sources » ni le libellé de saisie du coût des services — la fenêtre porte toujours le nom du poste.
+- Poste des achats, onglet « Paiements » : correction de l'erreur « Les champs clés de la liste dynamique sont mal configurés » à l'affichage des paiements de la commande.
+- Listes des réceptions et des factures fiscales (ventes et achats) : une ligne de l'onglet complémentaire ne provoque plus l'erreur « Champ d'objet introuvable (Реквизит) » — le panneau de droite affiche les contacts du tiers.
+### en
+- Purchasing and machine management workstations: the lower tables are reread only when another row is selected — reactivating the same row no longer disrupts data entry.
+- Production and purchasing workstations: the unit of measure is filled in as soon as an item is chosen in every entry table — supplier orders, receipts, output, shipments, processing.
+- Purchasing workstation: "Grouping", "Shortage only" and the receipt display mode move from the table headers to the filter panel on the right.
+- Document state icons in list rows ("posted", "not posted", "marked for deletion") are redrawn in a single colour, in the 8.5 interface style, and stay sharp on high-density screens.
+- Purchasing and production workstations: the window title no longer changes to "Sources" or to the service cost prompt — the window always carries the workstation name.
+- Purchasing workstation, "Payments" tab: fixed the "Key fields of the dynamic list are configured incorrectly" error when showing the order payments.
+- Receipt and tax invoice lists (sales and purchases): a row on the additional tab no longer raises the "Object field not found (Реквизит)" error — the right panel shows the counterparty contacts.
+### es
+- Puestos de compras y de gestión de máquinas: las tablas inferiores se releen solo cuando se elige otra línea — reactivar la misma línea ya no interrumpe la entrada de datos.
+- Puestos de producción y de compras: la unidad de medida se rellena al elegir el artículo en todas las tablas de entrada — pedidos a proveedores, recepciones, producción, envíos, procesamiento.
+- Puesto de compras: «Agrupación», «Solo déficit» y el modo de visualización de las recepciones pasan de la cabecera de las tablas al panel de filtros de la derecha.
+- Los iconos de estado del documento en las líneas de las listas («validado», «no validado», «marcado para borrar») se han redibujado en un solo color, con el estilo de la interfaz 8.5, y se ven nítidos en pantallas de alta densidad.
+- Puestos de compras y de producción: el título de la ventana ya no cambia a «Orígenes» ni al texto de entrada del coste de los servicios — la ventana siempre lleva el nombre del puesto.
+- Puesto de compras, pestaña «Pagos»: corregido el error «Los campos clave de la lista dinámica están mal configurados» al mostrar los pagos del pedido.
+- Listas de recepciones y de facturas fiscales (ventas y compras): una línea de la pestaña adicional ya no produce el error «Campo de objeto no encontrado (Реквизит)» — el panel derecho muestra los contactos del tercero.
+
+## 2.0.18.1
+### ru
+- Рабочее место производства, закладка «Документы»: фильтров над таблицей больше нет — вид, режим показа, переработчик, склад, период и «Только незакрытые» перенесены в панель фильтров справа. Панель показывает фильтры той закладки, которая открыта.
+- Рабочее место производства, список заказов: в панели над списком и в меню правой кнопки появились «Скопировать» (новый заказ копией текущего), «Провести», «Отмена проведения» и «Пометить на удаление»; действуют и на отмеченные флажком строки.
+- Заказ клиента: кнопка «Предложения поставщиков» перенесена в подменю «Перейти» — она открывает список предложений поставщиков по заказу.
+- Рабочие места производства и закупок: команды «Сортировать по возрастанию» и «Сортировать по убыванию» в редактируемых таблицах больше не завершаются ошибкой «Несоответствие типов» — строки упорядочиваются по колонке, в которой стоит курсор.
+- Рабочее место производства, закладка «Продукция»: ввод новой строки больше не сбивается — список выбора не закрывается сам, курсор не прыгает, набранное количество попадает в ячейку, а не в строку поиска, таблица не возвращается к текущей строке при прокрутке. Нижние закладки перечитываются, только когда выбран другой заказ.
+- Рабочее место производства, «Продукция»: при выборе продукции в новой строке сразу подставляется её единица измерения.
+- Карточка пользователя, закладка «При запуске»: администратор отмечает флажками, какие рабочие места открываются при запуске (в том числе касса) и какие закладки дашборда — «Сток», «Продажи», «Производство» — показываются на начальной странице. Первая отмеченная закладка открыта при входе; без отметок дашборда на начальной странице нет.
+- При обновлении флажки проставлены всем пользователям по их ролям — каждый видит то же, что и раньше. Кассиру (роль PDV) при запуске открывается касса, дашборда на начальной странице больше нет.
+- Новым пользователям флажки отмечает администратор. Команда «Дашборд» в разделе «Главное» по-прежнему показывает все закладки, доступные по ролям.
+- Программа всегда открывается в интерфейсе 8.5, в том числе в базах, перенесённых из прежней программы: раньше у их пользователей оставался старый интерфейс «Такси» со своей картинкой раздела «Главное». Теперь у всех одинаковый вид, у раздела «Главное» — значок из трёх линий.
+### fr
+- Poste de production, onglet « Documents » : plus de filtres au-dessus du tableau — le type, le mode d'affichage, le sous-traitant, l'entrepôt, la période et « Non clôturés seulement » sont dans le panneau des filtres à droite. Le panneau affiche les filtres de l'onglet ouvert.
+- Poste de production, liste des commandes : la barre au-dessus de la liste et le menu du clic droit proposent « Copier » (nouvelle commande par copie), « Valider », « Annuler la validation » et « Marquer pour suppression » ; ces commandes agissent aussi sur les lignes cochées.
+- Commande client : le bouton « Offres des fournisseurs » passe dans le sous-menu « Aller » — il ouvre la liste des offres des fournisseurs pour la commande.
+- Postes de production et d'achats : les commandes « Trier par ordre croissant » et « Trier par ordre décroissant » des tableaux modifiables ne se terminent plus par l'erreur « Les types ne correspondent pas » — les lignes sont triées selon la colonne où se trouve le curseur.
+- Poste de production, onglet « Produit » : la saisie d'une nouvelle ligne n'est plus perturbée — la liste de choix ne se ferme plus toute seule, le curseur ne saute plus, la quantité saisie arrive dans la cellule et non dans la recherche, le tableau ne revient plus à la ligne courante pendant le défilement. Les onglets du bas ne sont relus que lorsqu'une autre commande est choisie.
+- Poste de production, « Produit » : au choix du produit dans une nouvelle ligne, son unité de mesure est renseignée immédiatement.
+- Fiche utilisateur, onglet « Au démarrage » : l'administrateur coche les postes de travail qui s'ouvrent au démarrage (y compris la caisse) et les onglets du tableau de bord — « Stock », « Ventes », « Production » — affichés sur la page d'accueil. Le premier onglet coché est ouvert à la connexion ; sans onglet coché, pas de tableau de bord sur la page d'accueil.
+- Lors de la mise à jour, les cases ont été cochées pour tous les utilisateurs selon leurs rôles — chacun voit la même chose qu'avant. Le caissier (rôle PDV) voit la caisse s'ouvrir au démarrage et n'a plus de tableau de bord sur la page d'accueil.
+- Pour les nouveaux utilisateurs, l'administrateur coche les cases. La commande « Tableau de bord » de la section « Principal » affiche toujours tous les onglets autorisés par les rôles.
+- Le programme s'ouvre toujours dans l'interface 8.5, y compris dans les bases transférées depuis l'ancien programme : leurs utilisateurs gardaient auparavant l'ancienne interface « Taxi » avec sa propre image de la section « Principal ». Désormais, l'affichage est le même pour tous et la section « Principal » a l'icône à trois lignes.
+### en
+- Production workstation, "Documents" tab: no more filters above the table — kind, display mode, processor, warehouse, period and "Open only" are in the filter panel on the right. The panel shows the filters of the tab that is open.
+- Production workstation, order list: the bar above the list and the right-click menu now have "Copy" (a new order as a copy of the current one), "Post", "Undo posting" and "Mark for deletion"; they also act on the rows ticked with the check box.
+- Customer order: the "Supplier offers" button moves to the "Go to" submenu — it opens the list of supplier offers for the order.
+- Production and purchasing workstations: "Sort ascending" and "Sort descending" in editable tables no longer fail with the "Type mismatch" error — the rows are ordered by the column where the cursor is.
+- Production workstation, "Product" tab: entering a new line is no longer disrupted — the choice list does not close by itself, the cursor does not jump, the typed quantity goes into the cell and not into the search box, the table does not jump back to the current line while scrolling. The lower tabs are reread only when another order is selected.
+- Production workstation, "Product": when a product is chosen in a new line, its unit of measure is filled in at once.
+- User card, "At startup" tab: the administrator ticks which workplaces open at startup (including the cash register) and which dashboard tabs — "Stock", "Sales", "Production" — are shown on the home page. The first ticked tab is open at login; with none ticked, the home page has no dashboard.
+- During the update the boxes were ticked for all users according to their roles — everyone sees the same as before. The cashier (PDV role) gets the cash register at startup and no longer has a dashboard on the home page.
+- For new users the administrator ticks the boxes. The "Dashboard" command in the "Main" section still shows all tabs allowed by roles.
+- The application always opens in the 8.5 interface, including databases transferred from the previous program: their users used to keep the old "Taxi" interface with its own picture for the "Main" section. Now everyone sees the same layout, and the "Main" section has the three-line icon.
+### es
+- Puesto de producción, pestaña «Documentos»: ya no hay filtros sobre la tabla — el tipo, el modo de visualización, el subcontratista, el almacén, el período y «Solo no cerrados» están en el panel de filtros de la derecha. El panel muestra los filtros de la pestaña abierta.
+- Puesto de producción, lista de pedidos: la barra sobre la lista y el menú del botón derecho tienen «Copiar» (pedido nuevo como copia del actual), «Validar», «Cancelar la validación» y «Marcar para borrar»; actúan también sobre las líneas marcadas con la casilla.
+- Pedido de cliente: el botón «Ofertas de proveedores» pasa al submenú «Ir a» — abre la lista de ofertas de proveedores del pedido.
+- Puestos de producción y de compras: los comandos «Ordenar de forma ascendente» y «Ordenar de forma descendente» de las tablas editables ya no terminan con el error «Los tipos no corresponden» — las líneas se ordenan por la columna donde está el cursor.
+- Puesto de producción, pestaña «Producto»: la entrada de una línea nueva ya no se interrumpe — la lista de selección no se cierra sola, el cursor no salta, la cantidad escrita entra en la celda y no en la búsqueda, la tabla no vuelve a la línea actual al desplazarse. Las pestañas inferiores se releen solo cuando se elige otro pedido.
+- Puesto de producción, «Producto»: al elegir el producto en una línea nueva, su unidad de medida se rellena de inmediato.
+- Ficha del usuario, pestaña «Al iniciar»: el administrador marca qué puestos de trabajo se abren al iniciar (incluida la caja) y qué pestañas del panel — «Stock», «Ventas», «Producción» — se muestran en la página de inicio. La primera pestaña marcada queda abierta al entrar; sin pestañas marcadas, la página de inicio no tiene panel.
+- Al actualizar, las casillas se marcaron para todos los usuarios según sus roles: cada uno ve lo mismo que antes. Al cajero (rol PDV) se le abre la caja al iniciar y ya no tiene panel en la página de inicio.
+- A los usuarios nuevos las casillas las marca el administrador. El comando «Panel» de la sección «Principal» sigue mostrando todas las pestañas permitidas por los roles.
+- El programa siempre se abre con la interfaz 8.5, también en las bases transferidas desde el programa anterior: antes sus usuarios conservaban la antigua interfaz «Taxi» con su propia imagen de la sección «Principal». Ahora todos ven lo mismo y la sección «Principal» tiene el icono de tres líneas.

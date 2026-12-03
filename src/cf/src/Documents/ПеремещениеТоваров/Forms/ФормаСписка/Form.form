@@ -36,6 +36,124 @@
           <horizontalAlign>Left</horizontalAlign>
         </extInfo>
       </extendedTooltip>
+
+      <items xsi:type="form:FormField">
+        <name>НаправлениеСклада</name>
+        <id>104</id>
+        <title>
+          <key>ru</key>
+          <value>Мой склад</value>
+        </title>
+        <title>
+          <key>fr</key>
+          <value>Mon entrepôt</value>
+        </title>
+        <title>
+          <key>en</key>
+          <value>My warehouse</value>
+        </title>
+        <title>
+          <key>es</key>
+          <value>Mi almacén</value>
+        </title>
+        <visible>true</visible>
+        <enabled>true</enabled>
+        <userVisible>
+          <common>true</common>
+        </userVisible>
+        <titleLocation>None</titleLocation>
+        <dataPath xsi:type="form:DataPath">
+          <segments>НаправлениеСклада</segments>
+        </dataPath>
+        <handlers>
+          <event>OnChange</event>
+          <name>НаправлениеСкладаПриИзменении</name>
+        </handlers>
+        <extendedTooltip>
+          <name>НаправлениеСкладаРасширеннаяПодсказка</name>
+          <id>105</id>
+          <type>Label</type>
+          <autoMaxWidth>true</autoMaxWidth>
+          <autoMaxHeight>true</autoMaxHeight>
+          <extInfo xsi:type="form:LabelDecorationExtInfo">
+            <horizontalAlign>Left</horizontalAlign>
+          </extInfo>
+        </extendedTooltip>
+        <contextMenu>
+          <name>НаправлениеСкладаКонтекстноеМеню</name>
+          <id>106</id>
+          <autoFill>true</autoFill>
+        </contextMenu>
+        <type>RadioButtonField</type>
+        <editMode>Enter</editMode>
+        <extInfo xsi:type="form:RadioButtonsFieldExtInfo">
+          <radioButtonsType>Tumbler</radioButtonsType>
+          <equalElementsWidth>true</equalElementsWidth>
+        <choiceList>
+          <presentation>
+            <key>ru</key>
+            <value>Получено моим складом</value>
+          </presentation>
+          <presentation>
+            <key>fr</key>
+            <value>Reçu par mon entrepôt</value>
+          </presentation>
+          <presentation>
+            <key>en</key>
+            <value>Received by my warehouse</value>
+          </presentation>
+          <presentation>
+            <key>es</key>
+            <value>Recibido por mi almacén</value>
+          </presentation>
+          <value xsi:type="core:NumberValue">
+            <value>1</value>
+          </value>
+        </choiceList>
+        <choiceList>
+          <presentation>
+            <key>ru</key>
+            <value>Отправлено моим складом</value>
+          </presentation>
+          <presentation>
+            <key>fr</key>
+            <value>Expédié par mon entrepôt</value>
+          </presentation>
+          <presentation>
+            <key>en</key>
+            <value>Sent by my warehouse</value>
+          </presentation>
+          <presentation>
+            <key>es</key>
+            <value>Enviado por mi almacén</value>
+          </presentation>
+          <value xsi:type="core:NumberValue">
+            <value>2</value>
+          </value>
+        </choiceList>
+        <choiceList>
+          <presentation>
+            <key>ru</key>
+            <value>Все</value>
+          </presentation>
+          <presentation>
+            <key>fr</key>
+            <value>Tous</value>
+          </presentation>
+          <presentation>
+            <key>en</key>
+            <value>All</value>
+          </presentation>
+          <presentation>
+            <key>es</key>
+            <value>Todos</value>
+          </presentation>
+          <value xsi:type="core:NumberValue">
+            <value>0</value>
+          </value>
+        </choiceList>
+        </extInfo>
+      </items>
       
         <items xsi:type="form:FormGroup">
     <name>СписокКомпоновщикНастроекПользовательскиеНастройки</name>
@@ -1415,6 +1533,38 @@
       <autoSaveUserSettings>true</autoSaveUserSettings>
       <getInvisibleFieldPresentations>true</getInvisibleFieldPresentations>
     </extInfo>
+  </attributes>
+  <attributes>
+    <name>НаправлениеСклада</name>
+    <id>105</id>
+    <title>
+      <key>ru</key>
+      <value>Мой склад</value>
+    </title>
+    <title>
+      <key>fr</key>
+      <value>Mon entrepôt</value>
+    </title>
+    <title>
+      <key>en</key>
+      <value>My warehouse</value>
+    </title>
+    <title>
+      <key>es</key>
+      <value>Mi almacén</value>
+    </title>
+    <valueType>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>1</precision>
+      </numberQualifiers>
+    </valueType>
+    <view>
+      <common>true</common>
+    </view>
+    <edit>
+      <common>true</common>
+    </edit>
   </attributes>
   <attributes>
     <name>ОтборОрганизация</name>

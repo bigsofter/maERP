@@ -109,7 +109,7 @@
   </listPresentation>
   <dataHistory>Use</dataHistory>
   <numberType>String</numberType>
-  <numberLength>11</numberLength>
+  <numberLength>15</numberLength>
   <numberAllowedLength>Variable</numberAllowedLength>
   <numberPeriodicity>Year</numberPeriodicity>
   <checkUnique>true</checkUnique>
@@ -582,7 +582,7 @@
     <dataHistory>Use</dataHistory>
   </attributes>
   <attributes uuid="f5f603d1-8a9a-4fc1-a5f9-1b9424785dcc">
-    <name>ТипЦеныПоТипуЦен</name>
+    <name>удалить_ТипЦеныПоТипуЦен</name>
     <synonym>
       <key>ru</key>
       <value>Отобразить цены по типу</value>
@@ -604,6 +604,38 @@
     </type>
     <minValue xsi:type="core:UndefinedValue"/>
     <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
+  <attributes uuid="3024c541-4bf6-4d1d-ac81-aca553eef6b4">
+    <name>ВидЦенЗакупки</name>
+    <synonym>
+      <key>ru</key>
+      <value>Вид цен закупки</value>
+    </synonym>
+    <synonym>
+      <key>fr</key>
+      <value>Type de prix d'achat</value>
+    </synonym>
+    <synonym>
+      <key>en</key>
+      <value>Purchase price type</value>
+    </synonym>
+    <synonym>
+      <key>es</key>
+      <value>Tipo de precio de compra</value>
+    </synonym>
+    <type>
+      <types>CatalogRef.ВидыЦен</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillChecking>DontCheck</fillChecking>
+    <choiceParameters>
+      <name>Отбор.ДинамическийРасчет</name>
+      <value xsi:type="core:BooleanValue"/>
+    </choiceParameters>
     <fillValue xsi:type="core:UndefinedValue"/>
     <fullTextSearch>Use</fullTextSearch>
     <dataHistory>Use</dataHistory>
@@ -1402,7 +1434,7 @@
       <fullTextSearch>Use</fullTextSearch>
     </attributes>
     <attributes uuid="f34e1cfb-ad24-4234-925f-1ef295dace98">
-      <name>ЦенаМинимальная</name>
+      <name>удалить_ЦенаМинимальная</name>
       <synonym>
         <key>ru</key>
         <value>Цена (мин)</value>
@@ -1428,7 +1460,7 @@
       <fullTextSearch>Use</fullTextSearch>
     </attributes>
     <attributes uuid="5a2477a0-334e-4a24-a2f3-86da5d34fa99">
-      <name>ЦенаРозничная</name>
+      <name>удалить_ЦенаРозничная</name>
       <synonym>
         <key>ru</key>
         <value>Цена розн.</value>
@@ -1454,7 +1486,7 @@
       <fullTextSearch>Use</fullTextSearch>
     </attributes>
     <attributes uuid="6d4f8483-2ee6-4524-b1a4-a5a8f7b882b7">
-      <name>ЦенаПоТипуЦен</name>
+      <name>удалить_ЦенаПоТипуЦен</name>
       <synonym>
         <key>ru</key>
         <value>Цена по типу цен</value>
@@ -2586,6 +2618,47 @@
       <value>Recepción de mercancías</value>
     </synonym>
   </templates>
+  <commands uuid="7b07ba15-7a9a-41ba-862b-30c4050abd15">
+    <name>Маржинальность</name>
+    <synonym>
+      <key>ru</key>
+      <value>Маржинальность</value>
+    </synonym>
+    <synonym>
+      <key>fr</key>
+      <value>Marge</value>
+    </synonym>
+    <synonym>
+      <key>en</key>
+      <value>Margin</value>
+    </synonym>
+    <synonym>
+      <key>es</key>
+      <value>Margen</value>
+    </synonym>
+    <group>FormCommandBarImportant</group>
+    <commandParameterType>
+      <types>DocumentRef.ПоступлениеТоваровУслуг</types>
+    </commandParameterType>
+    <parameterUseMode>Multiple</parameterUseMode>
+    <representation>Auto</representation>
+    <toolTip>
+      <key>ru</key>
+      <value>Отчёт «Маржинальность партий» по этому поступлению: себестоимость, цена вида, план, факт, остаток и прогноз</value>
+    </toolTip>
+    <toolTip>
+      <key>fr</key>
+      <value>Rapport « Marge des lots » pour cette réception : coût, prix du type, plan, réel, stock et prévision</value>
+    </toolTip>
+    <toolTip>
+      <key>en</key>
+      <value>"Batch margin" report for this receipt: cost, type price, plan, actual, stock and forecast</value>
+    </toolTip>
+    <toolTip>
+      <key>es</key>
+      <value>Informe «Margen de lotes» de esta recepción: coste, precio del tipo, plan, real, existencias y previsión</value>
+    </toolTip>
+  </commands>
   <commands uuid="b48909b1-f3e4-4ab2-a5f9-c54657dc5b28">
     <name>ПечатьПоступлениеТоваров</name>
     <synonym>
