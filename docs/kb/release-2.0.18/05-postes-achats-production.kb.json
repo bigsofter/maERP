@@ -1,0 +1,135 @@
+{
+ "format": "kb-instruction/v1",
+ "instruction": {
+  "title": "maERP 2.0.18 : postes des achats et de production",
+  "program": "maERP",
+  "process": "Achats et production",
+  "audience_hint": "user",
+  "lang": "fr",
+  "doc_date": "2026-12-04",
+  "scope": "template",
+  "summary": "— Poste des achats : onglets « Articles reçus » et « Vue », colonnes configurables, réception par bons sans prix.\n— Poste de production : filtres dans le panneau de droite, commandes « Copier », « Valider », « Annuler la validation ».\n— Les postes s'ouvrent sur l'onglet où ils ont été fermés.",
+  "service_object_type_code": "maERP"
+ },
+ "blocks": [
+  {
+   "kind": "overview",
+   "meta": {
+    "lede": "Les deux postes de travail ont été réorganisés : les filtres sont à droite, la sélection est standard et la saisie dans les tableaux est stable.",
+    "status": "maERP 2.0.18.17",
+    "kv": {
+     "qui": "acheteur, réceptionnaire, opérateur de production",
+     "où": "Achats → Poste des achats ; Production → Poste de production"
+    }
+   }
+  },
+  {
+   "kind": "concept",
+   "title": "Comment cela fonctionne",
+   "items": [
+    {
+     "body": "Les lignes se marquent par la sélection standard (Ctrl/Maj + clic) : « Commander », « Créer une réception » et « Demander des offres » agissent sur les lignes sélectionnées."
+    },
+    {
+     "body": "Mode réception : un employé avec les bons de magasin et le rôle « Lecture de la commande fournisseur » saisit une ligne dans « Articles reçus » ; elle crée un bon d'entrée sans prix. Sur un entrepôt sans bons, le programme refuse et en donne la raison."
+    },
+    {
+     "body": "L'unité de mesure se remplit dès le choix de l'article dans tous les tableaux de saisie.",
+     "tone": "info"
+    }
+   ]
+  },
+  {
+   "kind": "section",
+   "title": "Activer et paramétrer",
+   "blocks": [
+    {
+     "kind": "user_guide",
+     "title": "Configurer le poste des achats",
+     "meta": {
+      "where": "Achats → Poste des achats → panneau de droite, onglet « Vue »"
+     },
+     "items": [
+      {
+       "title": "Choisissez le regroupement des « Besoins »",
+       "body": null
+      },
+      {
+       "title": "Cliquez sur « Configurer les colonnes… »",
+       "body": "L'ordre et la visibilité des colonnes sont mémorisés pour vous."
+      },
+      {
+       "title": "Réglez « Regroupement », « Déficit seulement » et le mode d'affichage des réceptions dans le panneau des filtres",
+       "body": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "section",
+   "title": "Utiliser au quotidien",
+   "control": true,
+   "blocks": [
+    {
+     "kind": "user_guide",
+     "title": "Commander et réceptionner",
+     "meta": {
+      "where": "Achats → Poste des achats"
+     },
+     "items": [
+      {
+       "title": "Sur « Besoins », sélectionnez les lignes et cliquez sur « Commander »",
+       "body": "Les commandes fournisseur sont créées pour les lignes sélectionnées."
+      },
+      {
+       "title": "Sur « Articles reçus », ajoutez la ligne de l'article reçu",
+       "body": "Fournisseur, article, quantité : la ligne est enregistrée à la fin de la saisie."
+      },
+      {
+       "title": "Sur « Réceptions », consultez la liste des documents",
+       "body": null
+      }
+     ]
+    },
+    {
+     "kind": "user_guide",
+     "title": "Gérer les commandes dans le poste de production",
+     "meta": {
+      "where": "Production → Poste de production"
+     },
+     "items": [
+      {
+       "title": "Filtrez par le panneau de droite",
+       "body": "Type, mode d'affichage, sous-traitant, entrepôt, période, « Non clôturés seulement »."
+      },
+      {
+       "title": "Clic droit sur une commande : « Copier », « Valider », « Annuler la validation », « Marquer pour suppression »",
+       "body": null
+      },
+      {
+       "title": "Sur « Produit », saisissez la nouvelle ligne",
+       "body": "Client, article, quantité, unité : l'unité se remplit seule."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "checks",
+   "title": "Vérifier sur les données de démonstration",
+   "items": [
+    {
+     "title": "Sélectionnez deux besoins et cliquez sur « Commander »",
+     "where": "Poste des achats",
+     "expect": "une commande fournisseur par fournisseur, avec les deux articles"
+    },
+    {
+     "title": "Fermez le poste sur « Articles reçus » et rouvrez-le",
+     "where": "Poste des achats",
+     "expect": "il s'ouvre sur « Articles reçus »"
+    }
+   ]
+  }
+ ]
+}

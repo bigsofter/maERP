@@ -1,0 +1,157 @@
+{
+ "format": "kb-instruction/v1",
+ "instruction": {
+  "title": "maERP 2.0.18 : rôles d'accès et démarrage des utilisateurs",
+  "program": "maERP",
+  "process": "Utilisateurs et droits",
+  "audience_hint": "user",
+  "lang": "fr",
+  "doc_date": "2026-12-04",
+  "scope": "template",
+  "summary": "— Nouveaux rôles : « Seulement mon entrepôt », « Consultation des rapports », « Lecture » et « Modification de la commande fournisseur ».\n— L'onglet « Au démarrage » de la fiche utilisateur choisit les postes et les onglets du tableau de bord ouverts à la connexion.\n— Tous les rôles de travail peuvent se connecter par navigateur.",
+  "service_object_type_code": "maERP"
+ },
+ "blocks": [
+  {
+   "kind": "overview",
+   "meta": {
+    "lede": "Les droits se composent désormais d'un rôle principal et de rôles complémentaires, et chaque utilisateur peut avoir sa propre page de démarrage.",
+    "status": "maERP 2.0.18.17",
+    "kv": {
+     "qui": "administrateur",
+     "où": "Paramètres → Utilisateurs et droits → Utilisateurs (fiche utilisateur)"
+    }
+   }
+  },
+  {
+   "kind": "concept",
+   "title": "Comment cela fonctionne",
+   "items": [
+    {
+     "body": "« Seulement mon entrepôt » : l'utilisateur ne voit dans les ventes, retours clients, transferts et besoins des points de vente que les documents de son entrepôt et ne peut pas en changer."
+    },
+    {
+     "body": "« Consultation des rapports » : tous les rapports et la consultation des documents et référentiels, sans droit de modification ; affiche le tableau de bord."
+    },
+    {
+     "body": "Les commandes fournisseur se donnent en complément : « Lecture de la commande fournisseur » (consultation) et « Modification de la commande fournisseur » (saisie, validation). L'opérateur de production n'en a plus par défaut ; la mise à jour a donné la lecture aux opérateurs existants."
+    },
+    {
+     "body": "Depuis 2.0.18.17, tout rôle de travail (magasinier, opérateur, commercial, logisticien, comptable paie) entre dans le programme sans message « Violation des droits d'accès ».",
+     "tone": "info"
+    }
+   ]
+  },
+  {
+   "kind": "section",
+   "title": "Activer et paramétrer",
+   "blocks": [
+    {
+     "kind": "user_guide",
+     "title": "Attribuer les rôles",
+     "meta": {
+      "where": "Paramètres → Utilisateurs et droits → Utilisateurs → fiche utilisateur"
+     },
+     "items": [
+      {
+       "title": "Cochez le rôle principal",
+       "body": "Par exemple « Opérateur de production »."
+      },
+      {
+       "title": "Ajoutez les rôles complémentaires",
+       "body": "« Seulement mon entrepôt », « Lecture de la commande fournisseur » ou « Modification de la commande fournisseur »."
+      },
+      {
+       "title": "Pour « Seulement mon entrepôt », indiquez l'entrepôt dans les paramètres de l'utilisateur",
+       "body": null
+      }
+     ]
+    },
+    {
+     "kind": "user_guide",
+     "title": "Choisir ce qui s'ouvre au démarrage",
+     "meta": {
+      "where": "Paramètres → Utilisateurs et droits → Utilisateurs → fiche utilisateur → onglet « Au démarrage »"
+     },
+     "items": [
+      {
+       "title": "Cochez les postes de travail à ouvrir",
+       "body": "Y compris le poste de caisse."
+      },
+      {
+       "title": "Cochez les onglets du tableau de bord",
+       "body": "« Stock », « Ventes », « Production » ; le premier coché s'ouvre à la connexion."
+      },
+      {
+       "title": "Sans onglet coché, la page d'accueil n'a pas de tableau de bord",
+       "body": "L'utilisateur voit alors la présentation du programme et le lien « Choix de la page d'accueil ».",
+       "notes": [
+        {
+         "text": "Pour un nouvel utilisateur, cochez au moins un onglet ou un poste : sinon sa page d'accueil reste vide.",
+         "tone": "warn"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "section",
+   "title": "Utiliser au quotidien",
+   "control": true,
+   "blocks": [
+    {
+     "kind": "user_guide",
+     "title": "Travailler avec « Seulement mon entrepôt »",
+     "meta": {
+      "where": "Entrepôt → Transfert de marchandises"
+     },
+     "items": [
+      {
+       "title": "Ouvrez la liste des transferts",
+       "body": "Le sélecteur « Reçu par mon entrepôt / Expédié par mon entrepôt / Tous » filtre la liste."
+      },
+      {
+       "title": "Essayez d'enregistrer un document d'un autre entrepôt",
+       "body": "Le programme le refuse."
+      }
+     ]
+    },
+    {
+     "kind": "user_guide",
+     "title": "Se connecter par navigateur",
+     "meta": {
+      "where": "Navigateur Chrome ou Edge"
+     },
+     "items": [
+      {
+       "title": "Ouvrez l'adresse web de la base",
+       "body": "Le même identifiant et mot de passe que dans le client 1C."
+      },
+      {
+       "title": "Travaillez comme dans le client",
+       "body": "Tous les rôles de travail y ont accès."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "checks",
+   "title": "Vérifier sur les données de démonstration",
+   "items": [
+    {
+     "title": "Créez un utilisateur avec seulement le rôle « Magasinier »",
+     "where": "Paramètres → Utilisateurs et droits → Utilisateurs",
+     "expect": "il se connecte et voit la page d'accueil, sans « Violation des droits d'accès »"
+    },
+    {
+     "title": "Ajoutez-lui « Seulement mon entrepôt »",
+     "where": "Entrepôt → Transfert de marchandises",
+     "expect": "seuls les transferts de son entrepôt sont visibles"
+    }
+   ]
+  }
+ ]
+}

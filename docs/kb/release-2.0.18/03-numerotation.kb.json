@@ -1,0 +1,123 @@
+{
+ "format": "kb-instruction/v1",
+ "instruction": {
+  "title": "maERP 2.0.18 : numérotation des documents",
+  "program": "maERP",
+  "process": "Paramétrage",
+  "audience_hint": "user",
+  "lang": "fr",
+  "doc_date": "2026-12-04",
+  "scope": "template",
+  "summary": "— Le préfixe, le modèle et le séparateur du numéro se règlent pour chaque type de document.\n— Par défaut : préfixe + deux chiffres de l'année + sept chiffres de compteur (BL260000001).\n— Les numéros déjà enregistrés ne changent pas.",
+  "service_object_type_code": "maERP"
+ },
+ "blocks": [
+  {
+   "kind": "overview",
+   "meta": {
+    "lede": "Chaque type de document a son propre format de numéro, visible avant enregistrement dans la colonne « Exemple de numéro ».",
+    "status": "maERP 2.0.18.17",
+    "kv": {
+     "qui": "administrateur",
+     "où": "Paramètres → Options → Numérotation des documents"
+    }
+   }
+  },
+  {
+   "kind": "concept",
+   "title": "Comment cela fonctionne",
+   "items": [
+    {
+     "body": "Numéros par défaut : vente BL260000001, facture F260000001, réception BR260000001, facture d'achat AC260000001 ; les autres documents ont leurs propres préfixes."
+    },
+    {
+     "body": "Le modèle peut contenir l'année sur quatre chiffres, le mois, la semaine, le jour de l'année, un séparateur et le préfixe de l'organisation ; le nombre de lettres N donne le nombre de chiffres du compteur."
+    },
+    {
+     "body": "Pour les paiements bancaires, le numéro est un préfixe et jusqu'à six chiffres : ces chiffres partent à la banque, changer le préfixe ne recommence pas le compteur.",
+     "tone": "warn"
+    },
+    {
+     "body": "Le numéro admet jusqu'à 15 caractères. Les champs « Préfixe » de la fiche du tiers ont été retirés : le numéro de la vente ne dépend plus du tiers.",
+     "tone": "info"
+    }
+   ]
+  },
+  {
+   "kind": "section",
+   "title": "Activer et paramétrer",
+   "blocks": [
+    {
+     "kind": "user_guide",
+     "title": "Régler le numéro d'un type de document",
+     "meta": {
+      "where": "Paramètres → Options → Numérotation des documents"
+     },
+     "items": [
+      {
+       "title": "Trouvez la ligne du document",
+       "body": "Par exemple « Vente »."
+      },
+      {
+       "title": "Modifiez le « Préfixe », le « Modèle de numéro » ou le « Séparateur »",
+       "body": "La colonne « Exemple de numéro » montre le résultat."
+      },
+      {
+       "title": "Pour revenir au réglage d'origine, sélectionnez les lignes et cliquez sur « Rétablir le préfixe et le modèle par défaut dans les lignes sélectionnées »",
+       "body": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "section",
+   "title": "Utiliser au quotidien",
+   "control": true,
+   "blocks": [
+    {
+     "kind": "user_guide",
+     "title": "Contrôler la numérotation",
+     "meta": {
+      "where": "Ventes → Ventes"
+     },
+     "items": [
+      {
+       "title": "Créez et enregistrez un nouveau document",
+       "body": "Il reçoit le numéro selon le réglage ; le compteur commence à 1 après la mise à jour."
+      },
+      {
+       "title": "Imprimez-le",
+       "body": "Le numéro est imprimé en entier, comme dans le document."
+      },
+      {
+       "title": "Changer le nombre de chiffres en cours d'année",
+       "body": "La nouvelle longueur démarre sa propre série à 1 ; revenir à l'ancienne longueur poursuit l'ancienne série."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "checks",
+   "title": "Vérifier sur les données de démonstration",
+   "items": [
+    {
+     "title": "Changez le préfixe de « Vente » en VT",
+     "where": "Numérotation des documents",
+     "expect": "« Exemple de numéro » affiche VT26…; la vente suivante reçoit ce numéro"
+    }
+   ]
+  },
+  {
+   "kind": "faq",
+   "title": "Questions fréquentes",
+   "items": [
+    {
+     "title": "Pourquoi mon préfixe est-il ACX au lieu de AC ?",
+     "body": "Des documents de l'année avaient déjà un numéro commençant par le préfixe par défaut : la mise à jour a mis un préfixe de secours. Changez-le dans le réglage."
+    }
+   ]
+  }
+ ]
+}

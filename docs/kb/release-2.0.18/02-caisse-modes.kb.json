@@ -1,0 +1,162 @@
+{
+ "format": "kb-instruction/v1",
+ "instruction": {
+  "title": "maERP 2.0.18 : caisse en modes caissier et vendeur, tickets en attente",
+  "program": "maERP",
+  "process": "Ventes au détail",
+  "audience_hint": "user",
+  "lang": "fr",
+  "doc_date": "2026-12-04",
+  "scope": "template",
+  "summary": "— Chaque poste de caisse travaille en mode « Caissier », « Vendeur » ou « Caissier et vendeur ».\n— Le vendeur prépare les tickets et les met en attente ; le caissier les encaisse.\n— Chaque bouton du poste de caisse s'active par une case à cocher.\n— Une imprimante indisponible n'interrompt plus la vente.",
+  "service_object_type_code": "maERP"
+ },
+ "blocks": [
+  {
+   "kind": "overview",
+   "meta": {
+    "lede": "Le poste de caisse sépare désormais la préparation du ticket et son encaissement : plusieurs vendeurs préparent les tickets, un caissier les encaisse.",
+    "status": "maERP 2.0.18.17",
+    "kv": {
+     "qui": "administrateur (paramétrage), vendeur, caissier",
+     "où": "Paramètres → Options → Paramètres du poste de caisse ; Ventes → Vente au détail → Ventes en detail"
+    }
+   }
+  },
+  {
+   "kind": "concept",
+   "title": "Comment cela fonctionne",
+   "items": [
+    {
+     "body": "« Caissier » encaisse les tickets ; « Vendeur » prépare seulement les tickets des clients et les met en attente, sans session ouverte, sans boutons de paiement ni opérations de caisse ; « Caissier et vendeur » fait les deux."
+    },
+    {
+     "body": "Le paramétrage se définit pour un poste ou pour un utilisateur ; celui de l'utilisateur prime sur celui du poste."
+    },
+    {
+     "body": "Lors du passage depuis l'ancienne édition, les caissiers ont reçu le mode « Caissier et vendeur » : les mêmes boutons qu'avant.",
+     "tone": "info"
+    }
+   ]
+  },
+  {
+   "kind": "section",
+   "title": "Activer et paramétrer",
+   "blocks": [
+    {
+     "kind": "user_guide",
+     "title": "Choisir le mode et les boutons du poste",
+     "meta": {
+      "where": "Paramètres → Options → Paramètres du poste de caisse"
+     },
+     "items": [
+      {
+       "title": "Choisissez « Poste ou utilisateur »",
+       "body": "Le poste de caisse de démonstration, ou un vendeur précis."
+      },
+      {
+       "title": "Choisissez le « Mode » : Caissier, Vendeur ou Caissier et vendeur",
+       "body": null
+      },
+      {
+       "title": "Cochez dans la colonne « Visible » les boutons à afficher",
+       "body": "Décochez ceux dont ce poste n'a pas besoin."
+      },
+      {
+       "title": "Cliquez sur « Enregistrer les paramètres du poste »",
+       "body": "Le poste de caisse ouvert dans la même fenêtre applique le paramétrage tout de suite ; ailleurs, à la prochaine ouverture."
+      }
+     ]
+    },
+    {
+     "kind": "user_guide",
+     "title": "Ouvrir la caisse au démarrage",
+     "meta": {
+      "where": "Paramètres → Utilisateurs et droits → Utilisateurs → fiche utilisateur → onglet « Au démarrage »"
+     },
+     "items": [
+      {
+       "title": "Cochez le poste de caisse",
+       "body": "Le caissier (rôle PDV) voit le poste de caisse dès la connexion."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "section",
+   "title": "Utiliser au quotidien",
+   "control": true,
+   "blocks": [
+    {
+     "kind": "user_guide",
+     "title": "Préparer un ticket en mode vendeur",
+     "meta": {
+      "where": "Ventes → Vente au détail → Ventes en detail"
+     },
+     "items": [
+      {
+       "title": "Ajoutez les articles du client",
+       "body": "Dans la fenêtre de choix des produits, les groupes de premier niveau sont à gauche par ordre alphabétique."
+      },
+      {
+       "title": "Cliquez sur « Mettre en attente »",
+       "body": "Le ticket est enregistré et un nouveau ticket commence aussitôt."
+      },
+      {
+       "title": "Retrouvez vos tickets dans « Mes tickets en attente »",
+       "body": "Ouvrir un ticket met automatiquement le ticket courant en attente."
+      }
+     ]
+    },
+    {
+     "kind": "user_guide",
+     "title": "Encaisser un ticket en mode caissier",
+     "meta": {
+      "where": "Ventes → Vente au détail → Ventes en detail"
+     },
+     "items": [
+      {
+       "title": "Ouvrez la liste « Tickets en attente »",
+       "body": "Le caissier voit les tickets de tous les vendeurs de son entrepôt."
+      },
+      {
+       "title": "Ouvrez le ticket du client et encaissez-le",
+       "body": "Le ticket encaissé quitte la liste."
+      },
+      {
+       "title": "Si l'imprimante de tickets est indisponible",
+       "body": "La vente est déjà enregistrée : le programme le signale et ouvre le ticket à l'écran pour l'imprimer sur une autre imprimante.",
+       "notes": [
+        {
+         "text": "N'encaissez pas une deuxième fois : le ticket est déjà validé.",
+         "tone": "warn"
+        }
+       ]
+      },
+      {
+       "title": "Pour supprimer une ligne, utilisez « Supprimer » sur le panneau du haut",
+       "body": "Il supprime la ligne courante tant que la vente ou le retour peut être modifié."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "checks",
+   "title": "Vérifier sur les données de démonstration",
+   "items": [
+    {
+     "title": "Mettez un ticket en attente sous un vendeur",
+     "where": "Ventes en détail, mode Vendeur",
+     "expect": "le ticket apparaît dans « Mes tickets en attente »"
+    },
+    {
+     "title": "Ouvrez la même caisse en mode Caissier",
+     "where": "Tickets en attente",
+     "expect": "le ticket du vendeur est dans la liste ; après encaissement il disparaît"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,244 @@
+{
+ "format": "kb-instruction/v1",
+ "instruction": {
+  "title": "maERP 2.0.18 : prix d'achat, marge des lots et bénéfice des ventes",
+  "program": "maERP",
+  "process": "Achats et prix",
+  "audience_hint": "user",
+  "lang": "fr",
+  "doc_date": "2026-12-04",
+  "scope": "template",
+  "summary": "— La réception mémorise un seul prix : le prix d'achat, sous le « Type de prix d'achat » du fournisseur.\n— Les prix de vente se fixent par le document « Tarification » ; la réception ne les modifie plus.\n— Le rapport « Marge des lots » montre pour chaque réception le coût, la marge prévue, ce qui est vendu et ce qui reste à encaisser.\n— Le bénéfice d'une vente se lit dans le rapport « Bénéfice par document » ; les ventes sous le coût de revient sont signalées.",
+  "service_object_type_code": "maERP"
+ },
+ "blocks": [
+  {
+   "kind": "overview",
+   "meta": {
+    "lede": "Depuis maERP 2.0.18, le prix d'achat est enregistré à chaque réception et sert à calculer la marge de chaque lot. Les prix de vente restent sous votre contrôle : seule la « Tarification » les change.",
+    "status": "maERP 2.0.18.17",
+    "kv": {
+     "qui": "acheteur, responsable des ventes, direction",
+     "où": "Achats → Achats ; Achats → Marge des lots ; fiche article et fiche tiers",
+     "mise à jour": "les prix d'achat des anciennes réceptions sont repris automatiquement"
+    }
+   },
+   "items": [
+    {
+     "value": "1",
+     "label": "prix par ligne de réception : le prix d'achat"
+    },
+    {
+     "value": "0",
+     "label": "modification automatique du prix de détail par la réception"
+    }
+   ]
+  },
+  {
+   "kind": "concept",
+   "title": "Comment cela fonctionne",
+   "items": [
+    {
+     "body": "À la validation d'une réception, le prix de chaque article est enregistré dans les prix des articles, sous le type de prix indiqué dans le champ « Type de prix d'achat » de la réception. Par défaut, c'est le type « Prix d'achat »."
+    },
+    {
+     "body": "Le type de prix « Prix d'achat » choisi dans un devis, une commande client, une vente ou une facture fiscale donne le dernier prix d'achat de l'article."
+    },
+    {
+     "body": "Si l'article n'a pas de prix du type choisi, la ligne reste sans prix et le programme le signale : rien n'est remplacé en silence par le prix de détail.",
+     "tone": "warn"
+    },
+    {
+     "body": "Les anciennes réceptions gardent en lecture les prix de vente qui y avaient été saisis ; ils sont conservés si le document est revalidé.",
+     "tone": "info"
+    }
+   ]
+  },
+  {
+   "kind": "section",
+   "title": "Activer et paramétrer",
+   "blocks": [
+    {
+     "kind": "user_guide",
+     "title": "Indiquer le type de prix d'achat du fournisseur",
+     "meta": {
+      "where": "Achats → Fournisseurs et prix → Fournisseurs (fiche du fournisseur)",
+      "lede": "Facultatif : sans réglage, toutes les réceptions utilisent le type « Prix d'achat »."
+     },
+     "items": [
+      {
+       "title": "Ouvrez la fiche du fournisseur",
+       "body": "Par exemple, le fournisseur de démonstration de vos matières premières."
+      },
+      {
+       "title": "Choisissez le « Type de prix d'achat »",
+       "body": "Laissez vide pour utiliser « Prix d'achat ». Un type propre au fournisseur sert si vous suivez ses tarifs séparément."
+      },
+      {
+       "title": "Cliquez sur « Enregistrer et fermer »",
+       "body": "Les nouvelles réceptions de ce fournisseur reprennent ce type automatiquement."
+      }
+     ]
+    },
+    {
+     "kind": "user_guide",
+     "title": "Fixer les prix de vente",
+     "meta": {
+      "where": "Ventes → Prix → Tarification",
+      "lede": "La réception ne modifie plus les prix de vente : ils se fixent par ce document."
+     },
+     "items": [
+      {
+       "title": "Créez un document « Tarification »",
+       "body": "Choisissez le type de prix de vente (par exemple « Prix de détail »)."
+      },
+      {
+       "title": "Ajoutez les articles et saisissez les prix",
+       "body": "Le prix d'achat récent vous aide à choisir la marge."
+      },
+      {
+       "title": "Validez le document",
+       "body": "Les nouveaux prix s'appliquent à partir de la date du document."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "section",
+   "title": "Utiliser au quotidien",
+   "control": true,
+   "blocks": [
+    {
+     "kind": "user_guide",
+     "title": "Saisir une réception avec le prix d'achat",
+     "meta": {
+      "where": "Achats → Achats"
+     },
+     "items": [
+      {
+       "title": "Créez une réception et choisissez le fournisseur",
+       "body": "Le champ « Type de prix d'achat » de l'en-tête se remplit depuis la fiche du fournisseur."
+      },
+      {
+       "title": "Sur l'onglet « Articles », saisissez les articles, quantités et prix d'achat",
+       "body": "Il n'y a plus de colonnes de prix de détail ni de prix minimal : seulement le prix d'achat."
+      },
+      {
+       "title": "Validez la réception",
+       "body": "Le prix d'achat de chaque article est enregistré sous le type de l'en-tête."
+      }
+     ]
+    },
+    {
+     "kind": "user_guide",
+     "title": "Voir les prix depuis la fiche article ou tiers",
+     "meta": {
+      "where": "Fiche de l'article ; fiche du tiers"
+     },
+     "items": [
+      {
+       "title": "Ouvrez la fiche de l'article",
+       "body": "En haut, les liens « Prix de vente » et « Prix d'achat »."
+      },
+      {
+       "title": "Cliquez sur « Prix d'achat »",
+       "body": "Le tarif des fournisseurs pour cet article s'ouvre ; un nouveau prix s'y ajoute avec l'article déjà rempli."
+      },
+      {
+       "title": "Cliquez sur « Prix de vente »",
+       "body": "Les prix individuels des clients pour cet article s'ouvrent. Les mêmes liens existent dans la fiche du tiers."
+      }
+     ]
+    },
+    {
+     "kind": "user_guide",
+     "title": "Suivre la marge des lots",
+     "meta": {
+      "where": "Achats → Marge des lots ; bouton « Marge » dans la réception"
+     },
+     "items": [
+      {
+       "title": "Ouvrez le rapport « Marge des lots »",
+       "body": "Ou, dans une réception ou la liste des réceptions, cliquez sur « Marge » : le rapport s'ouvre déjà généré pour les réceptions choisies."
+      },
+      {
+       "title": "Choisissez le type de prix, la date et, si besoin, le mode « par stock »",
+       "body": "Pour chaque lot : coût avec frais annexes, prix du type choisi, chiffre d'affaires et marge prévus, quantité vendue et encaissée (remises et retours compris), stock, reste à encaisser et prévision de marge."
+      },
+      {
+       "title": "Lisez les lignes « Calcul non pris en charge »",
+       "body": "Les lots des entrepôts à bons, des entrepôts avec entrepôt subordonné, vendus en kit ou couverts par un document fiscal sur bases ne sont pas encore calculés.",
+       "notes": [
+        {
+         "text": "Ces lots apparaissent dans le rapport mais sans chiffres : ce n'est pas une erreur de saisie.",
+         "tone": "info"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "user_guide",
+     "title": "Contrôler le bénéfice des ventes",
+     "meta": {
+      "where": "Ventes → Ventes ; Ventes → État des ventes ; tableau de bord des ventes"
+     },
+     "items": [
+      {
+       "title": "Dans une vente ou une facture fiscale, ouvrez « Rapports » → « Bénéfice par document »",
+       "body": "Par article : quantité, chiffre d'affaires HT, coût de revient, bénéfice et majoration. Le total en bas du document n'existe plus."
+      },
+      {
+       "title": "Dans « État des ventes », choisissez la variante « Ventes à perte »",
+       "body": "Les articles vendus sous le coût de revient réel. Le champ « Prix de vente » (prix moyen obtenu) s'ajoute dans les paramètres du rapport."
+      },
+      {
+       "title": "Sur le tableau de bord des ventes, regardez la tuile « Ventes à perte sur 7 jours »",
+       "body": "Le lien ouvre le rapport pour cette période."
+      },
+      {
+       "title": "Pendant la saisie d'une vente, surveillez les lignes mises en évidence",
+       "body": "Une ligne dont le prix est sous le seuil de l'entrepôt est signalée avant la validation, avec la même règle que le contrôle du prix minimum."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "checks",
+   "title": "Vérifier sur les données de démonstration",
+   "items": [
+    {
+     "title": "Validez une réception d'un article",
+     "where": "Achats → Achats",
+     "expect": "le lien « Prix d'achat » de la fiche article montre le nouveau prix"
+    },
+    {
+     "title": "Ouvrez « Marge des lots » depuis cette réception",
+     "where": "bouton « Marge »",
+     "expect": "une ligne par article du lot avec coût et marge prévue"
+    },
+    {
+     "title": "Saisissez une vente de cet article sous le coût",
+     "where": "Ventes → Ventes",
+     "expect": "la ligne est mise en évidence ; après validation, elle figure dans « Ventes à perte »"
+    }
+   ]
+  },
+  {
+   "kind": "faq",
+   "title": "Questions fréquentes",
+   "items": [
+    {
+     "title": "Pourquoi la réception ne change-t-elle plus mon prix de détail ?",
+     "body": "Pour que les prix de vente ne bougent que sur votre décision. Utilisez le document « Tarification » (Ventes → Prix)."
+    },
+    {
+     "title": "Mes traitements externes ne trouvent plus les colonnes de prix de vente de la réception",
+     "body": "Ces champs portent désormais le préfixe « удалить_ » et seront supprimés dans une prochaine version : adaptez vos traitements et extensions."
+    }
+   ]
+  }
+ ]
+}
