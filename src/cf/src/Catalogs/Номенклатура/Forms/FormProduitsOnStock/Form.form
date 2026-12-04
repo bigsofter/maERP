@@ -28,25 +28,159 @@
         <items xsi:type="form:FormGroup">
           <name>GroupLeftPage</name>
           <id>38</id>
-          <items xsi:type="form:FormField">
-            <name>FilterProductGroup</name>
-            <id>31</id>
+          <items xsi:type="form:Table">
+            <name>ГруппыТоваров</name>
+            <id>60</id>
             <visible>true</visible>
             <enabled>true</enabled>
             <userVisible>
               <common>true</common>
             </userVisible>
             <dataPath xsi:type="form:DataPath">
-              <segments>FilterProductGroup</segments>
+              <segments>ГруппыТоваров</segments>
             </dataPath>
             <titleLocation>None</titleLocation>
+            <items xsi:type="form:FormField">
+              <name>ГруппыТоваровНаименование</name>
+              <id>61</id>
+              <titleFont xsi:type="core:FontRef">
+                <font>Style.NormalTextFont</font>
+                <bold>false</bold>
+                <italic>false</italic>
+                <underline>false</underline>
+                <strikeout>false</strikeout>
+                <scale>100</scale>
+              </titleFont>
+              <visible>true</visible>
+              <enabled>true</enabled>
+              <userVisible>
+                <common>true</common>
+              </userVisible>
+              <dataPath xsi:type="form:DataPath">
+                <segments>ГруппыТоваров.Наименование</segments>
+              </dataPath>
+              <extendedTooltip>
+              <name>ГруппыТоваровНаименованиеРасширеннаяПодсказка</name>
+              <id>62</id>
+              <type>Label</type>
+              <autoMaxWidth>true</autoMaxWidth>
+              <autoMaxHeight>true</autoMaxHeight>
+              <extInfo xsi:type="form:LabelDecorationExtInfo">
+                <horizontalAlign>Left</horizontalAlign>
+              </extInfo>
+            </extendedTooltip>
+              <contextMenu>
+              <name>ГруппыТоваровНаименованиеКонтекстноеМеню</name>
+              <id>63</id>
+              <autoFill>true</autoFill>
+            </contextMenu>
+              <type>InputField</type>
+              <editMode>Enter</editMode>
+              <showInHeader>true</showInHeader>
+              <headerHorizontalAlign>Left</headerHorizontalAlign>
+              <showInFooter>true</showInFooter>
+              <extInfo xsi:type="form:InputFieldExtInfo">
+                <width>14</width>
+                <autoMaxWidth>true</autoMaxWidth>
+                <autoMaxHeight>true</autoMaxHeight>
+                <wrap>true</wrap>
+                <chooseType>true</chooseType>
+                <typeDomainEnabled>true</typeDomainEnabled>
+                <textEdit>true</textEdit>
+                <textSize>Normal</textSize>
+                <font xsi:type="core:FontRef">
+                  <font>Style.NormalTextFont</font>
+                  <bold>true</bold>
+                  <italic>false</italic>
+                  <underline>false</underline>
+                  <strikeout>false</strikeout>
+                </font>
+              </extInfo>
+            </items>
+            <autoCommandBar>
+              <name>ГруппыТоваровКоманднаяПанель</name>
+              <id>64</id>
+              <autoFill>false</autoFill>
+              <horizontalAlign>Left</horizontalAlign>
+            </autoCommandBar>
             <handlers>
-              <event>OnChange</event>
-              <name>FilterProductGroupOnChange</name>
+              <event>OnActivateRow</event>
+              <name>ГруппыТоваровПриАктивизацииСтроки</name>
             </handlers>
+            <searchStringAddition>
+              <name>ГруппыТоваровСтрокаПоиска</name>
+              <id>67</id>
+              <extendedTooltip>
+                <name>ГруппыТоваровСтрокаПоискаРасширеннаяПодсказка</name>
+                <id>69</id>
+                <type>Label</type>
+                <autoMaxWidth>true</autoMaxWidth>
+                <autoMaxHeight>true</autoMaxHeight>
+                <extInfo xsi:type="form:LabelDecorationExtInfo">
+                  <horizontalAlign>Left</horizontalAlign>
+                </extInfo>
+              </extendedTooltip>
+              <contextMenu>
+                <name>ГруппыТоваровСтрокаПоискаКонтекстноеМеню</name>
+                <id>68</id>
+                <autoFill>true</autoFill>
+              </contextMenu>
+              <source>ГруппыТоваров</source>
+              <extInfo xsi:type="form:SearchStringAdditionExtInfo">
+                <autoMaxWidth>true</autoMaxWidth>
+              </extInfo>
+            </searchStringAddition>
+            <viewStatusAddition>
+              <name>ГруппыТоваровСостояниеПросмотра</name>
+              <id>70</id>
+              <extendedTooltip>
+                <name>ГруппыТоваровСостояниеПросмотраРасширеннаяПодсказка</name>
+                <id>72</id>
+                <type>Label</type>
+                <autoMaxWidth>true</autoMaxWidth>
+                <autoMaxHeight>true</autoMaxHeight>
+                <extInfo xsi:type="form:LabelDecorationExtInfo">
+                  <horizontalAlign>Left</horizontalAlign>
+                </extInfo>
+              </extendedTooltip>
+              <contextMenu>
+                <name>ГруппыТоваровСостояниеПросмотраКонтекстноеМеню</name>
+                <id>71</id>
+                <autoFill>true</autoFill>
+              </contextMenu>
+              <type>ViewStatusAddition</type>
+              <source>ГруппыТоваров</source>
+              <extInfo xsi:type="form:ViewStatusAdditionExtInfo">
+                <autoMaxWidth>true</autoMaxWidth>
+              </extInfo>
+            </viewStatusAddition>
+            <searchControlAddition>
+              <name>ГруппыТоваровУправлениеПоиском</name>
+              <id>73</id>
+              <extendedTooltip>
+                <name>ГруппыТоваровУправлениеПоискомРасширеннаяПодсказка</name>
+                <id>75</id>
+                <type>Label</type>
+                <autoMaxWidth>true</autoMaxWidth>
+                <autoMaxHeight>true</autoMaxHeight>
+                <extInfo xsi:type="form:LabelDecorationExtInfo">
+                  <horizontalAlign>Left</horizontalAlign>
+                </extInfo>
+              </extendedTooltip>
+              <contextMenu>
+                <name>ГруппыТоваровУправлениеПоискомКонтекстноеМеню</name>
+                <id>74</id>
+                <autoFill>true</autoFill>
+              </contextMenu>
+              <type>SearchControlAddition</type>
+              <source>ГруппыТоваров</source>
+              <extInfo xsi:type="form:SearchControlAdditionExtInfo">
+                <autoMaxWidth>true</autoMaxWidth>
+              </extInfo>
+            </searchControlAddition>
             <extendedTooltip>
-              <name>FilterProductGroupExtendedTooltip</name>
-              <id>33</id>
+              <name>ГруппыТоваровРасширеннаяПодсказка</name>
+              <id>65</id>
               <type>Label</type>
               <autoMaxWidth>true</autoMaxWidth>
               <autoMaxHeight>true</autoMaxHeight>
@@ -55,31 +189,33 @@
               </extInfo>
             </extendedTooltip>
             <contextMenu>
-              <name>FilterProductGroupContextMenu</name>
-              <id>32</id>
+              <name>ГруппыТоваровКонтекстноеМеню</name>
+              <id>66</id>
               <autoFill>true</autoFill>
             </contextMenu>
-            <type>RadioButtonField</type>
-            <editMode>Enter</editMode>
-            <showInHeader>true</showInHeader>
-            <headerHorizontalAlign>Left</headerHorizontalAlign>
-            <showInFooter>true</showInFooter>
-            <extInfo xsi:type="form:RadioButtonsFieldExtInfo">
-              <radioButtonsType>RadioButtons</radioButtonsType>
-              <itemWidth>14</itemWidth>
-              <itemHeight>2</itemHeight>
-              <itemTitleHeight>2</itemTitleHeight>
-              <columnsCount>1</columnsCount>
-              <equalElementsWidth>true</equalElementsWidth>
-              <font xsi:type="core:FontRef">
-                <font>Style.NormalTextFont</font>
-                <bold>true</bold>
-                <italic>false</italic>
-                <underline>false</underline>
-                <strikeout>false</strikeout>
-              </font>
-              <orientation>Vertical</orientation>
-            </extInfo>
+            <readOnly>true</readOnly>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>false</autoMaxHeight>
+            <heightInTableRows>12</heightInTableRows>
+            <autoMaxRowsCount>false</autoMaxRowsCount>
+            <selectionMode>SingleRow</selectionMode>
+            <header>false</header>
+            <headerHeight>1</headerHeight>
+            <footerHeight>1</footerHeight>
+            <horizontalScrollBar>DontUse</horizontalScrollBar>
+            <verticalScrollBar>AutoUse</verticalScrollBar>
+            <horizontalLines>true</horizontalLines>
+            <verticalLines>false</verticalLines>
+            <horizontalLinesBWA>false</horizontalLinesBWA>
+            <verticalLinesBWA>false</verticalLinesBWA>
+            <useAlternationRowColorBWA>false</useAlternationRowColorBWA>
+            <autoInsertNewRow>false</autoInsertNewRow>
+            <searchOnInput>Auto</searchOnInput>
+            <initialListView>Auto</initialListView>
+            <horizontalStretch>false</horizontalStretch>
+            <verticalStretch>false</verticalStretch>
+            <autoMaxCardHeight>true</autoMaxCardHeight>
+            <rowFilter xsi:type="core:UndefinedValue"/>
           </items>
           <visible>true</visible>
           <enabled>true</enabled>
@@ -1030,6 +1166,95 @@
   <enabled>true</enabled>
   <showTitle>auto</showTitle>
   <showCloseButton>true</showCloseButton>
+  <attributes>
+    <name>ГруппыТоваров</name>
+    <title>
+      <key>ru</key>
+      <value>Группы товаров</value>
+    </title>
+    <title>
+      <key>fr</key>
+      <value>Groupes de produits</value>
+    </title>
+    <title>
+      <key>en</key>
+      <value>Product groups</value>
+    </title>
+    <title>
+      <key>es</key>
+      <value>Grupos de productos</value>
+    </title>
+    <id>9</id>
+    <valueType>
+      <types>ValueTable</types>
+    </valueType>
+    <view>
+      <common>true</common>
+    </view>
+    <edit>
+      <common>true</common>
+    </edit>
+    <columns>
+      <name>Ключ</name>
+      <title>
+        <key>ru</key>
+        <value>Ключ</value>
+      </title>
+      <title>
+        <key>fr</key>
+        <value>Clé</value>
+      </title>
+      <title>
+        <key>en</key>
+        <value>Key</value>
+      </title>
+      <title>
+        <key>es</key>
+        <value>Clave</value>
+      </title>
+      <id>1</id>
+      <valueType>
+        <types>String</types>
+        <stringQualifiers/>
+      </valueType>
+      <view>
+        <common>true</common>
+      </view>
+      <edit>
+        <common>true</common>
+      </edit>
+    </columns>
+    <columns>
+      <name>Наименование</name>
+      <title>
+        <key>ru</key>
+        <value>Группа</value>
+      </title>
+      <title>
+        <key>fr</key>
+        <value>Groupe</value>
+      </title>
+      <title>
+        <key>en</key>
+        <value>Group</value>
+      </title>
+      <title>
+        <key>es</key>
+        <value>Grupo</value>
+      </title>
+      <id>2</id>
+      <valueType>
+        <types>String</types>
+        <stringQualifiers/>
+      </valueType>
+      <view>
+        <common>true</common>
+      </view>
+      <edit>
+        <common>true</common>
+      </edit>
+    </columns>
+  </attributes>
   <attributes>
     <name>Object</name>
     <id>1</id>
