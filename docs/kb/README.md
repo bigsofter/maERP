@@ -13,7 +13,8 @@ TinyCIO, каждая сборка — промежуточным CF в чате
 - Загрузка: `POST /api/instructions/import?on_conflict=update` (статья — черновиком, `scope=template`,
   `service_object_type_code` продукта maERP), затем снимки `POST /api/instructions/{id}/assets?step_id=…` (PNG/JPEG до
   5 МБ), публикация — `POST /api/instructions/{id}/generate` (PDF и перевод на остальные языки). Ссылка для чата —
-  `POST /api/instructions/{id}/share` → `/kb/share/{token}` (живёт около 5 дней) или публичная страница `/help/{slug}`.
+  публичная (решение владельца 2026-12-04): `POST /api/instructions/{id}/landing` `{"on":true}` → `public_slug`, страница
+  `https://tinycio.ma/help/{slug}` (`.ma` — французский; работает только для опубликованной типовой статьи).
 - Источник статьи — JSON `kb-instruction/v1` в `docs/kb/release-<релиз>/` (повторная загрузка — тот же импорт с
   `on_conflict=update`). Снимки делаются на обезличенной демо-базе `build/ib-kb` (копия `ib-kp`, обновлённая до релиза:
   контрагенты и организация без имён клиентов, пользователь «Démo» с французским интерфейсом) в веб-клиенте через ibsrv
