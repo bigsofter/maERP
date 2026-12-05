@@ -58,7 +58,8 @@ stop_clients() {
 }
 # Снимок окна тест-клиента (UITEST_SHOT=<png>, строка формы с четвёртым полем «снимок=<страница>»): ждёт
 # файл-сигнал ядра, выводит клиент на передний план и снимает его самое большое окно по идентификатору -
-# чужие окна в снимок не попадают. Перехват фокуса на экране владельца - только с его разрешения.
+# чужие окна в снимок не попадают. Перехват фокуса на экране владельца - только с его разрешения. Размер окна -
+# UITEST_SHOT_SIZE="ширина, высота" (по умолчанию 1500, 900; узкое окно 8.5 совмещает командные панели).
 shoot() {  # shoot <файл-сигнал> <png>
 	local i=0 pid id best
 	rm -f "$1"
@@ -72,9 +73,9 @@ shoot() {  # shoot <файл-сигнал> <png>
 			2>/dev/null
 		sleep 4
 	done
-	osascript -e "tell application \"System Events\" to tell (first process whose unix id is $pid) to set size of window 1 to {1500, 900}" \
+	osascript -e "tell application \"System Events\" to tell (first process whose unix id is $pid) to set size of window 1 to {${UITEST_SHOT_SIZE:-1500, 900}}" \
 		2>/dev/null
-	sleep 3
+	sleep "${UITEST_SHOT_WAIT:-3}"
 	best="$("$WORK/wins" | awk -v p="$pid" '$2==p && $3==0 {print $4*$5, $1}' | sort -rn | head -1 | cut -d' ' -f2)"
 	[ -n "$best" ] && screencapture -x -o -l"$best" "$2" && echo "Снимок: $2"
 }
