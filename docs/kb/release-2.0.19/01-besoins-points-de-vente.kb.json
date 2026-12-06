@@ -1,0 +1,247 @@
+{
+ "format": "kb-instruction/v1",
+ "instruction": {
+  "title": "maERP 2.0.19 : besoins des points de vente — de la demande à la réception",
+  "program": "maERP",
+  "process": "Approvisionnement des points de vente",
+  "audience_hint": "user",
+  "lang": "fr",
+  "doc_date": "2026-12-05",
+  "scope": "template",
+  "summary": "— Le point de vente demande des articles à son entrepôt d'approvisionnement par un « Besoin du point de vente ».\n— Le besoin passe par les statuts Brouillon → Envoyée → Acceptée → Clôturée, uniquement par les boutons du document.\n— L'entrepôt expédie par un transfert créé sur la base du besoin, le point réceptionne d'un clic.\n— Le formulaire montre pour chaque ligne la quantité demandée, acceptée, expédiée et reçue, ainsi que le stock du point et de l'entrepôt.",
+  "service_object_type_code": "maERP"
+ },
+ "blocks": [
+  {
+   "kind": "overview",
+   "meta": {
+    "lede": "Le besoin du point de vente remplace les commandes internes par téléphone ou messagerie : le magasin demande, l'entrepôt accepte et expédie, le magasin réceptionne, et chacun voit où en est la demande.",
+    "status": "maERP 2.0.19.3",
+    "kv": {
+     "qui": "responsable du point de vente, magasinier de l'entrepôt d'approvisionnement",
+     "où": "Entrepôt → Besoin du point de vente",
+     "nouveau": "formulaire du document avec onglets « Principal » et « Articles », exécution et stocks par ligne"
+    }
+   },
+   "items": [
+    {
+     "value": "4",
+     "label": "statuts de travail : Brouillon, Envoyée, Acceptée, Clôturée (ou Refusée)"
+    },
+    {
+     "value": "1",
+     "label": "clic pour réceptionner l'expédition au point de vente"
+    }
+   ]
+  },
+  {
+   "kind": "concept",
+   "title": "Comment cela fonctionne",
+   "items": [
+    {
+     "body": "Le point de vente saisit un besoin en brouillon : articles et quantités demandées. Le brouillon se modifie librement."
+    },
+    {
+     "body": "« Envoyer » transmet le besoin à l'entrepôt d'approvisionnement. Ensuite, le point de vente, l'entrepôt et les articles ne se modifient plus : seul l'entrepôt saisit la quantité « Accepté »."
+    },
+    {
+     "body": "L'entrepôt clique « Accepter » (sans saisie, toutes les lignes sont acceptées en entier), puis crée un transfert sur la base du besoin. La colonne « Expédié » se remplit à la validation du transfert."
+    },
+    {
+     "body": "Le point de vente clique « Réceptionner l'expédition » : le transfert de réception est créé et validé, la colonne « Reçu » se remplit et l'état passe à « Reçue ».",
+     "tone": "info"
+    },
+    {
+     "body": "Le statut ne change que par les boutons du document. Un brouillon ne se valide pas ; « Remettre en brouillon » annule la validation.",
+     "tone": "warn"
+    }
+   ]
+  },
+  {
+   "kind": "section",
+   "title": "Paramétrer",
+   "blocks": [
+    {
+     "kind": "user_guide",
+     "title": "Relier le point de vente à son entrepôt d'approvisionnement",
+     "meta": {
+      "where": "Paramètres → Entrepôts (fiche de l'entrepôt du point de vente)",
+      "lede": "Une fois pour chaque magasin."
+     },
+     "items": [
+      {
+       "title": "Ouvrez la fiche de l'entrepôt du magasin",
+       "body": "Par exemple « Boutique Centre » dans les données de démonstration."
+      },
+      {
+       "title": "Choisissez l'« Entrepôt d'approvisionnement »",
+       "body": "Par exemple « Atelier ». Les nouveaux besoins de ce magasin reprennent cet entrepôt automatiquement."
+      }
+     ]
+    },
+    {
+     "kind": "user_guide",
+     "title": "Donner accès aux utilisateurs du magasin",
+     "meta": {
+      "where": "Paramètres → Utilisateurs",
+      "lede": "Le magasinier de l'entrepôt d'approvisionnement voit et traite les besoins de tous les magasins."
+     },
+     "items": [
+      {
+       "title": "Ajoutez le rôle « Besoins du point de vente » à l'utilisateur du magasin",
+       "body": "Il pourra créer, envoyer et réceptionner les besoins de son magasin."
+      },
+      {
+       "title": "Renseignez le réglage « Point de vente des besoins »",
+       "body": "Le besoin se remplit avec ce magasin ; l'utilisateur ne voit pas les besoins des autres magasins."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "section",
+   "title": "Utiliser au quotidien",
+   "control": true,
+   "blocks": [
+    {
+     "kind": "user_guide",
+     "title": "Le magasin saisit le besoin",
+     "meta": {
+      "where": "Entrepôt → Besoin du point de vente"
+     },
+     "items": [
+      {
+       "title": "Ouvrez la liste des besoins",
+       "body": "Chaque ligne montre le statut, l'état d'exécution et les quantités demandées, acceptées, expédiées et reçues."
+      },
+      {
+       "title": "Cliquez sur « Créer » : l'onglet « Principal » s'ouvre",
+       "body": "Numéro et date, point de vente, entrepôt d'approvisionnement (repris de la fiche du magasin), date souhaitée, organisation, statut, responsable et commentaire."
+      },
+      {
+       "title": "Sur l'onglet « Articles », ajoutez les articles et la quantité « Demandé »",
+       "body": "Le nombre de lignes s'affiche dans le titre de l'onglet. Les colonnes « Stock du point » et « Stock de l'entrepôt » aident à choisir la quantité."
+      },
+      {
+       "title": "Cliquez sur « Enregistrer »",
+       "body": "Le besoin reste en brouillon tant qu'il n'est pas envoyé. « Remplir par analyse » propose les articles à partir des ventes et des stocks du magasin."
+      }
+     ]
+    },
+    {
+     "kind": "user_guide",
+     "title": "Envoyer le besoin à l'entrepôt",
+     "meta": {
+      "where": "Formulaire du besoin"
+     },
+     "items": [
+      {
+       "title": "Cliquez sur « Envoyer »",
+       "body": "Le statut passe à « Envoyée » ; l'entrepôt d'approvisionnement reçoit une notification. Le point, l'entrepôt et les articles ne se modifient plus."
+      }
+     ]
+    },
+    {
+     "kind": "user_guide",
+     "title": "L'entrepôt accepte le besoin",
+     "meta": {
+      "where": "Formulaire du besoin (magasinier de l'entrepôt d'approvisionnement)"
+     },
+     "items": [
+      {
+       "title": "Saisissez si besoin la quantité « Accepté », puis cliquez sur « Accepter »",
+       "body": "Sans saisie, toutes les lignes sont acceptées en entier ; une quantité 0 refuse la ligne. Les colonnes « Expédié » et « Reçu » apparaissent."
+      }
+     ]
+    },
+    {
+     "kind": "user_guide",
+     "title": "L'entrepôt expédie",
+     "meta": {
+      "where": "Formulaire du besoin → ⋮ → Créer sur la base de"
+     },
+     "items": [
+      {
+       "title": "Choisissez « Transfert de marchandises : créer sur la base de »",
+       "body": "Dans le menu ⋮ du besoin accepté."
+      },
+      {
+       "title": "Vérifiez le transfert et cliquez sur « Reporter et fermer »",
+       "body": "Le transfert est rempli : de l'entrepôt d'approvisionnement vers le magasin, avec les quantités acceptées qui restent à expédier."
+      }
+     ]
+    },
+    {
+     "kind": "user_guide",
+     "title": "Suivre l'exécution",
+     "meta": {
+      "where": "Formulaire du besoin"
+     },
+     "items": [
+      {
+       "title": "Sur l'onglet « Principal », lisez l'« Exécution »",
+       "body": "À côté du statut : « Partiellement expédiée », « Expédiée » ou « Reçue »."
+      },
+      {
+       "title": "Sur l'onglet « Articles », lisez « Expédié » et « Reçu » par ligne",
+       "body": "La différence entre « Accepté » et « Expédié » reste à expédier ; entre « Expédié » et « Reçu », la marchandise est en route."
+      }
+     ]
+    },
+    {
+     "kind": "user_guide",
+     "title": "Le magasin réceptionne",
+     "meta": {
+      "where": "Formulaire du besoin → ⋮ → Réceptionner l'expédition"
+     },
+     "items": [
+      {
+       "title": "Cliquez sur « Réceptionner l'expédition »",
+       "body": "Le transfert de réception est créé, validé et ouvert : le stock arrive au magasin."
+      },
+      {
+       "title": "Revenez à la liste des besoins",
+       "body": "L'état du besoin est « Reçue ». L'entrepôt peut le clôturer avec « Clôturer le besoin »."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "checks",
+   "title": "Vérifier sur les données de démonstration",
+   "items": [
+    {
+     "title": "Ouvrez le brouillon « Réassort de la semaine » de Boutique Centre",
+     "where": "Entrepôt → Besoin du point de vente",
+     "expect": "onglet « Principal » avec l'entrepôt Atelier, onglet « Articles 3 » avec les stocks"
+    },
+    {
+     "title": "Cliquez sur « Envoyer » puis « Accepter »",
+     "where": "formulaire du besoin",
+     "expect": "statut « Acceptée », colonne « Accepté » égale à « Demandé »"
+    },
+    {
+     "title": "Ouvrez « Chaises pour la terrasse » et réceptionnez l'expédition",
+     "where": "⋮ → Réceptionner l'expédition",
+     "expect": "dans la liste, l'état passe de « Expédiée » à « Reçue »"
+    }
+   ]
+  },
+  {
+   "kind": "faq",
+   "title": "Questions fréquentes",
+   "items": [
+    {
+     "title": "Pourquoi ne puis-je plus modifier les articles ?",
+     "body": "Le besoin est déjà envoyé. L'entrepôt peut le refuser ou vous pouvez le remettre en brouillon tant qu'il n'est pas accepté."
+    },
+    {
+     "title": "Peut-on ajouter un article au besoin depuis la caisse ?",
+     "body": "Pas encore : le bouton « Au besoin » dans la fenêtre de choix des produits de la caisse est prévu dans une prochaine version. En attendant, saisissez le besoin depuis Entrepôt → Besoin du point de vente."
+    }
+   ]
+  }
+ ]
+}
