@@ -10,6 +10,36 @@
 Макет ведётся от последней публикации CF: секции всех сборок релиза лежат здесь
 одновременно, окно «Что нового» показывает их целиком (docs/RELEASING.md).
 
+## 2.0.19.4
+
+### ru
+- Отчёты: выбор другого варианта отчёта («Выбрать вариант…», например «Ведомость по продажам» → «Прибыль по документам») больше не завершается ошибкой «Поле объекта не обнаружено (ИдентификаторИзбранного)».
+- Нумерация документов: шаблон с полным годом при том же префиксе (например, «PPYYYYNNNN» вместо «PPYYNNNNNNN») записывается — новая серия начинается с 1, прежние номера не меняются. Отказ «Начало номера занято» остаётся, только если под новый шаблон уже подходят номера документов.
+- Касса продавца: панель отложенных чеков разворачивается без ошибки «Невозможно применить фиксированные настройки. Элементы отбора пересекаются».
+- Касса: кнопка «Отменить продажу» снова показывается в режимах «Продавец», «Кассир» и «Кассир и продавец» (пользователю с правом изменять продажи) и скрывается флажком настройки поста. Отложенный чек продавца она только помечает на удаление; проведённую продажу отменяет только кассир с правом отмены проведения — остальным касса объясняет это сообщением.
+- Настройка поста кассы: у кнопок, которых нет в выбранном режиме при любом флажке (например, смена и оплата в режиме «Продавец»), стоит пометка «в режиме кнопки нет»; у «Истории клиента» — что она видна при праве на отчёт.
+
+### fr
+- Rapports : le choix d'une autre variante (« Sélectionner l'option… », par exemple « État des ventes » → « Bénéfice par document ») ne se termine plus par l'erreur « Le champ de l'objet n'est pas défini (ИдентификаторИзбранного) ».
+- Numérotation des documents : un modèle avec l'année complète et le même préfixe (par exemple « PPYYYYNNNN » au lieu de « PPYYNNNNNNN ») s'enregistre — la nouvelle série commence à 1, les anciens numéros ne changent pas. Le refus « Le début de numéro est occupé » ne reste que si des numéros de documents correspondent déjà au nouveau modèle.
+- Caisse du vendeur : le panneau des tickets en attente se déplie sans l'erreur « Impossible d'appliquer les réglages fixés. Les éléments de filtre se chevauchent ».
+- Caisse : le bouton « Annuler la vente » s'affiche de nouveau dans les modes « Vendeur », « Caissier » et « Caissier et vendeur » (pour l'utilisateur ayant le droit de modifier les ventes) et se masque par le réglage du poste. Un ticket en attente du vendeur est seulement marqué pour suppression ; une vente validée n'est annulée que par un caissier ayant le droit d'annuler la validation — les autres reçoivent un message explicatif.
+- Paramètres du poste de caisse : les boutons absents du mode choisi quel que soit le réglage (par exemple le quart et le paiement en mode « Vendeur ») portent la mention « absent en mode » ; « Historique du client » indique qu'il est visible avec le droit sur le rapport.
+
+### en
+- Reports: choosing another report variant ("Select option…", for example "Sales statement" → "Profit by document") no longer ends with the error "Object field not found (ИдентификаторИзбранного)".
+- Document numbering: a template with the full year and the same prefix (for example "PPYYYYNNNN" instead of "PPYYNNNNNNN") is saved — the new series starts at 1, old numbers do not change. The refusal "The number start is taken" remains only if document numbers already match the new template.
+- Seller cash desk: the deferred receipts panel expands without the error "Cannot apply fixed settings. Overlapping filter elements".
+- Cash desk: the "Cancel the sale" button is shown again in the "Seller", "Cashier" and "Cashier and seller" modes (to users allowed to change sales) and is hidden by the post setting. A seller's deferred receipt is only marked for deletion; a posted sale is cancelled only by a cashier with the right to undo posting — others get an explanatory message.
+- Cash post settings: buttons absent from the chosen mode whatever the switch (for example shift and payment in "Seller" mode) are marked "not available in mode"; "Customer history" notes that it is visible with the right to the report.
+
+### es
+- Informes: elegir otra variante del informe («Seleccionar opción…», por ejemplo «Estado de ventas» → «Beneficio por documento») ya no termina con el error «Campo del objeto no encontrado (ИдентификаторИзбранного)».
+- Numeración de documentos: una plantilla con el año completo y el mismo prefijo (por ejemplo «PPYYYYNNNN» en lugar de «PPYYNNNNNNN») se guarda; la nueva serie empieza en 1 y los números anteriores no cambian. El rechazo «El inicio de número está ocupado» solo se mantiene si ya hay números de documentos que encajan en la nueva plantilla.
+- Caja del vendedor: el panel de tickets pendientes se despliega sin el error «No se pueden aplicar los ajustes fijados. Los elementos de selección se cruzan».
+- Caja: el botón «Cancelar la venta» vuelve a mostrarse en los modos «Vendedor», «Cajero» y «Cajero y vendedor» (al usuario con derecho a modificar ventas) y se oculta con el ajuste del puesto. Un ticket pendiente del vendedor solo se marca para eliminar; una venta contabilizada solo la anula un cajero con derecho a anular la contabilización; los demás reciben un mensaje explicativo.
+- Ajustes del puesto de caja: los botones que no existen en el modo elegido con cualquier ajuste (por ejemplo, el turno y el pago en el modo «Vendedor») llevan la marca «no disponible en el modo»; «Historial del cliente» indica que es visible con el derecho al informe.
+
 ## 2.0.19.3
 
 ### ru

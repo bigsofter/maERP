@@ -16,7 +16,7 @@
 | Журналы документов | `DocumentJournals` | 2 | 1 | 130 |
 | Перечисления | `Enums` | 100 | 8 | 117 |
 | Отчёты | `Reports` | 71 | 91 | 20843 |
-| Обработки | `DataProcessors` | 28 | 121 | 110417 |
+| Обработки | `DataProcessors` | 28 | 121 | 110469 |
 | Регистры накопления | `AccumulationRegisters` | 22 | 22 | 13917 |
 | Регистры сведений | `InformationRegisters` | 67 | 67 | 5506 |
 | Регистры бухгалтерии | `AccountingRegisters` | 1 | 4 | 465 |
@@ -30,8 +30,8 @@
 | Критерии отбора | `FilterCriteria` | 1 | 2 | 217 |
 | Функциональные опции | `FunctionalOptions` | 28 | 0 | 0 |
 | Параметры функциональных опций | `FunctionalOptionsParameters` | 2 | 0 | 0 |
-| Общие модули | `CommonModules` | 128 | 127 | 110260 |
-| Общие формы | `CommonForms` | 15 | 15 | 3536 |
+| Общие модули | `CommonModules` | 128 | 127 | 110333 |
+| Общие формы | `CommonForms` | 15 | 15 | 3540 |
 | Общие команды | `CommonCommands` | 10 | 10 | 221 |
 | Группы команд | `CommandGroups` | 4 | 0 | 0 |
 | Общие макеты | `CommonTemplates` | 22 | 0 | 0 |
@@ -44,7 +44,7 @@
 | Роли | `Roles` | 30 | 0 | 0 |
 | Элементы стиля | `StyleItems` | 16 | 0 | 0 |
 | Стили | `Styles` | 1 | 0 | 0 |
-| **Всего** |  | **935** | **915** | **346907** |
+| **Всего** |  | **935** | **915** | **347036** |
 
 ## Подсистемы верхнего уровня
 
@@ -240,7 +240,7 @@
 
 | № | Строк | Файл |
 |---:|---:|---|
-| 1 | 45703 | `src/cf/src/DataProcessors/ТестыДокументов/ManagerModule.bsl` |
+| 1 | 45715 | `src/cf/src/DataProcessors/ТестыДокументов/ManagerModule.bsl` |
 | 2 | 13497 | `src/cf/src/DataProcessors/АРМПроизводство/ManagerModule.bsl` |
 | 3 | 6145 | `src/cf/src/CommonModules/МенеджерОборудованияКлиент/Module.bsl` |
 | 4 | 5529 | `src/cf/src/DataProcessors/АРМЗакупки/ManagerModule.bsl` |
@@ -260,7 +260,7 @@
 | 18 | 3274 | `src/cf/src/CommonModules/ПодключаемоеОборудованиеУниверсальныйДрайверАсинхронноКлиент/Module.bsl` |
 | 19 | 3041 | `src/cf/src/CommonModules/ПодключаемоеОборудованиеУниверсальныйДрайверКлиент/Module.bsl` |
 | 20 | 2889 | `src/cf/src/DataProcessors/АРМЗакупки/Forms/Форма/Module.bsl` |
-| 21 | 2765 | `src/cf/src/DataProcessors/VentesEnDetail/Forms/Form/Module.bsl` |
+| 21 | 2773 | `src/cf/src/DataProcessors/VentesEnDetail/Forms/Form/Module.bsl` |
 | 22 | 2744 | `src/cf/src/CommonModules/ЗагрузкаИзФайла/Module.bsl` |
 | 23 | 2742 | `src/cf/src/AccumulationRegisters/СебестоимостьПродаж/ManagerModule.bsl` |
 | 24 | 2581 | `src/cf/src/CommonModules/ТребованияНакладные/Module.bsl` |
@@ -335,10 +335,10 @@ privileged, global). Описание — первая строка коммен
 | `НалоговыеДокументыНаОснованиях` | server | 2146 | — |
 | `НалоговыеРасчетыПроверки` | server | 1217 | Проверки налоговых накладных и платежей по ним (docs/plans/commerce-two-orgs.md): запрет накладной по основ... |
 | `НалоговыйУчет` | server | 172 | — |
-| `НастройкиРабочегоМестаКассира` | server | 216 | Настройка рабочего места кассира (docs/plans/flycdi-cashier.md, решения 5-6). |
+| `НастройкиРабочегоМестаКассира` | server | 239 | Настройка рабочего места кассира (docs/plans/flycdi-cashier.md, решения 5-6). |
 | `НачальноеЗаполнениеВызовСервера` | server, serverCall, privileged | 1197 | Начальное заполнение новой базы: организация, пользователи с физлицами и |
 | `НезавершенныеПродажиКассы` | server | 786 | Незавершённые продажи кассы (docs/plans/retail-cash-unfinished.md): операции оплаты кассы (повтор после |
-| `НумерацияДокументов` | server | 1619 | Настраиваемая нумерация документов (тикет 2604744, docs/plans/doc-numbering.md). |
+| `НумерацияДокументов` | server | 1669 | Настраиваемая нумерация документов (тикет 2604744, docs/plans/doc-numbering.md). |
 | `ОбменМеждуБазами` | server | 3504 | Обмен между базами maERP (docs/plans/exchange-maerp.md): реализация продавца приходит покупателю поступлением, |
 | `ОбменМеждуБазамиВызовСервера` | server, serverCall | 255 | Команды обмена между базами (docs/plans/exchange-maerp.md) для форм: право пользователя проверяется здесь, до |
 | `ОбменМеждуБазамиПолныеПрава` | server, privileged | 186 | Учётные данные и ключи подписи обмена между базами (docs/plans/exchange-maerp.md): регистр УчетныеДанныеОбмена |
@@ -454,7 +454,7 @@ Read или View равно true. RLS и права на реквизиты не
 
 | Обработка | Синоним | Форма | Модуль | Form.form |
 |---|---|---|---:|---:|
-| `VentesEnDetail` | Рабочее место кассира (РМК) | `Form` | 2765 | 7534 |
+| `VentesEnDetail` | Рабочее место кассира (РМК) | `Form` | 2773 | 7534 |
 | `VentesEnDetail` | Рабочее место кассира (РМК) | `FormRemise` | 10 | 245 |
 | `VentesEnDetail` | Рабочее место кассира (РМК) | `ФормаВводаЧисла` | 433 | 3269 |
 | `VentesEnDetail` | Рабочее место кассира (РМК) | `ФормаИзбранного` | 335 | 129 |
