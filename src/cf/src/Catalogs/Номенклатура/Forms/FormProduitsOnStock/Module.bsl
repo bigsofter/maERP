@@ -66,6 +66,9 @@ EndProcedure
 
 &AtClient
 Procedure VTSelection(Item, SelectedRow, Field, StandardProcessing)
+	// Выбор строки - позиция для кассы; штатная обработка динсписка открывала ещё и карточку товара (под ролью без
+	// права на минимальные остатки - окно «Недостаточно прав», найдено сценарием остатков магазинов, 2.0.19.5).
+	StandardProcessing = False;
 	CurData = items.VT.CurrentData;
 	If CurData <> Undefined Then
 		Str = ВыбраннаяПозиция(CurData);

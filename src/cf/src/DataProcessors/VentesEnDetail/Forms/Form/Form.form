@@ -1269,6 +1269,64 @@
               <currentRowUse>Auto</currentRowUse>
             </extInfo>
           </items>
+          <items xsi:type="form:Decoration">
+            <name>СсылкаДругиеМагазины</name>
+            <id>409</id>
+            <title>
+              <key>ru</key>
+              <value>Есть в других магазинах</value>
+            </title>
+            <title>
+              <key>fr</key>
+              <value>Disponible dans d’autres magasins</value>
+            </title>
+            <title>
+              <key>en</key>
+              <value>Available in other stores</value>
+            </title>
+            <title>
+              <key>es</key>
+              <value>Disponible en otras tiendas</value>
+            </title>
+            <visible>false</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <extendedTooltip>
+              <name>СсылкаДругиеМагазиныРасширеннаяПодсказка</name>
+              <id>410</id>
+              <type>Label</type>
+              <autoMaxWidth>true</autoMaxWidth>
+              <autoMaxHeight>true</autoMaxHeight>
+              <extInfo xsi:type="form:LabelDecorationExtInfo">
+                <horizontalAlign>Left</horizontalAlign>
+              </extInfo>
+            </extendedTooltip>
+            <contextMenu>
+              <name>СсылкаДругиеМагазиныКонтекстноеМеню</name>
+              <id>411</id>
+              <autoFill>true</autoFill>
+            </contextMenu>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <handlers>
+                <event>Click</event>
+                <name>СсылкаДругиеМагазиныНажатие</name>
+              </handlers>
+              <font xsi:type="core:FontRef">
+                <font>Style.NormalTextFont</font>
+                <bold>true</bold>
+                <italic>false</italic>
+                <underline>false</underline>
+                <strikeout>false</strikeout>
+              </font>
+              <hyperlink>true</hyperlink>
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </items>
           <visible>true</visible>
           <enabled>true</enabled>
           <userVisible>
@@ -1519,6 +1577,511 @@
           <extendedTooltip>
             <name>СтраницаСдачаExtendedTooltip</name>
             <id>67</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+          <type>Page</type>
+          <extInfo xsi:type="form:PageGroupExtInfo">
+            <group>Vertical</group>
+            <showTitle>auto</showTitle>
+            <scrollOnCompress>false</scrollOnCompress>
+          </extInfo>
+        </items>
+        <items xsi:type="form:FormGroup">
+          <name>СтраницаОстаткиМагазинов</name>
+          <id>437</id>
+          <items xsi:type="form:Decoration">
+            <name>НадписьОстаткиТовара</name>
+            <id>431</id>
+            <title>
+              <key>ru</key>
+              <value>Остатки в магазинах</value>
+            </title>
+            <title>
+              <key>fr</key>
+              <value>Stock dans les magasins</value>
+            </title>
+            <title>
+              <key>en</key>
+              <value>Stock in stores</value>
+            </title>
+            <title>
+              <key>es</key>
+              <value>Stock en tiendas</value>
+            </title>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <extendedTooltip>
+              <name>НадписьОстаткиТовараРасширеннаяПодсказка</name>
+              <id>432</id>
+              <type>Label</type>
+              <autoMaxWidth>true</autoMaxWidth>
+              <autoMaxHeight>true</autoMaxHeight>
+              <extInfo xsi:type="form:LabelDecorationExtInfo">
+                <horizontalAlign>Left</horizontalAlign>
+              </extInfo>
+            </extendedTooltip>
+            <contextMenu>
+              <name>НадписьОстаткиТовараКонтекстноеМеню</name>
+              <id>433</id>
+              <autoFill>true</autoFill>
+            </contextMenu>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <font xsi:type="core:FontRef">
+                <font>Style.NormalTextFont</font>
+                <bold>true</bold>
+                <italic>false</italic>
+                <underline>false</underline>
+                <strikeout>false</strikeout>
+              </font>
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </items>
+          <items xsi:type="form:Table">
+            <name>ОстаткиМагазинов</name>
+            <id>412</id>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <dataPath xsi:type="form:DataPath">
+              <segments>ОстаткиМагазинов</segments>
+            </dataPath>
+            <titleLocation>None</titleLocation>
+            <items xsi:type="form:FormField">
+              <name>ОстаткиМагазиновМагазин</name>
+              <id>413</id>
+              <titleFont xsi:type="core:FontRef">
+                <font>Style.NormalTextFont</font>
+                <bold>false</bold>
+                <italic>false</italic>
+                <underline>false</underline>
+                <strikeout>false</strikeout>
+                <scale>100</scale>
+              </titleFont>
+              <visible>true</visible>
+              <enabled>true</enabled>
+              <userVisible>
+                <common>true</common>
+              </userVisible>
+              <dataPath xsi:type="form:DataPath">
+                <segments>ОстаткиМагазинов.Магазин</segments>
+              </dataPath>
+              <extendedTooltip>
+              <name>ОстаткиМагазиновМагазинРасширеннаяПодсказка</name>
+              <id>414</id>
+              <type>Label</type>
+              <autoMaxWidth>true</autoMaxWidth>
+              <autoMaxHeight>true</autoMaxHeight>
+              <extInfo xsi:type="form:LabelDecorationExtInfo">
+                <horizontalAlign>Left</horizontalAlign>
+              </extInfo>
+            </extendedTooltip>
+              <contextMenu>
+              <name>ОстаткиМагазиновМагазинКонтекстноеМеню</name>
+              <id>415</id>
+              <autoFill>true</autoFill>
+            </contextMenu>
+              <type>InputField</type>
+              <editMode>Enter</editMode>
+              <showInHeader>true</showInHeader>
+              <headerHorizontalAlign>Left</headerHorizontalAlign>
+              <showInFooter>true</showInFooter>
+              <extInfo xsi:type="form:InputFieldExtInfo">
+                <width>14</width>
+                <autoMaxWidth>true</autoMaxWidth>
+                <autoMaxHeight>true</autoMaxHeight>
+                <wrap>true</wrap>
+                <chooseType>true</chooseType>
+                <typeDomainEnabled>true</typeDomainEnabled>
+                <textEdit>true</textEdit>
+                <textSize>Normal</textSize>
+                <font xsi:type="core:FontRef">
+                  <font>Style.NormalTextFont</font>
+                  <bold>true</bold>
+                  <italic>false</italic>
+                  <underline>false</underline>
+                  <strikeout>false</strikeout>
+                </font>
+              </extInfo>
+            </items>
+            <items xsi:type="form:FormField">
+              <name>ОстаткиМагазиновОстаток</name>
+              <id>416</id>
+              <titleFont xsi:type="core:FontRef">
+                <font>Style.NormalTextFont</font>
+                <bold>false</bold>
+                <italic>false</italic>
+                <underline>false</underline>
+                <strikeout>false</strikeout>
+                <scale>100</scale>
+              </titleFont>
+              <visible>true</visible>
+              <enabled>true</enabled>
+              <userVisible>
+                <common>true</common>
+              </userVisible>
+              <dataPath xsi:type="form:DataPath">
+                <segments>ОстаткиМагазинов.Остаток</segments>
+              </dataPath>
+              <extendedTooltip>
+              <name>ОстаткиМагазиновОстатокРасширеннаяПодсказка</name>
+              <id>417</id>
+              <type>Label</type>
+              <autoMaxWidth>true</autoMaxWidth>
+              <autoMaxHeight>true</autoMaxHeight>
+              <extInfo xsi:type="form:LabelDecorationExtInfo">
+                <horizontalAlign>Left</horizontalAlign>
+              </extInfo>
+            </extendedTooltip>
+              <contextMenu>
+              <name>ОстаткиМагазиновОстатокКонтекстноеМеню</name>
+              <id>418</id>
+              <autoFill>true</autoFill>
+            </contextMenu>
+              <type>InputField</type>
+              <editMode>Enter</editMode>
+              <showInHeader>true</showInHeader>
+              <headerHorizontalAlign>Right</headerHorizontalAlign>
+              <showInFooter>true</showInFooter>
+              <extInfo xsi:type="form:InputFieldExtInfo">
+                <width>8</width>
+                <autoMaxWidth>true</autoMaxWidth>
+                <autoMaxHeight>true</autoMaxHeight>
+                <wrap>true</wrap>
+                <chooseType>true</chooseType>
+                <typeDomainEnabled>true</typeDomainEnabled>
+                <textEdit>true</textEdit>
+                <textSize>Normal</textSize>
+                
+              </extInfo>
+            </items>
+            <autoCommandBar>
+              <name>ОстаткиМагазиновКоманднаяПанель</name>
+              <id>419</id>
+              <items xsi:type="form:FormGroup">
+                <name>ОстаткиМагазиновГруппаСортировка</name>
+                <id>439</id>
+                <items xsi:type="form:Button">
+                  <name>ОстаткиМагазиновСортироватьСписокПоВозрастанию</name>
+                  <id>440</id>
+                  <visible>true</visible>
+                  <enabled>true</enabled>
+                  <userVisible>
+                    <common>true</common>
+                  </userVisible>
+                  <extendedTooltip>
+                    <name>ОстаткиМагазиновСортироватьСписокПоВозрастаниюРасширеннаяПодсказка</name>
+                    <id>441</id>
+                    <type>Label</type>
+                    <autoMaxWidth>true</autoMaxWidth>
+                    <autoMaxHeight>true</autoMaxHeight>
+                    <extInfo xsi:type="form:LabelDecorationExtInfo">
+                      <horizontalAlign>Left</horizontalAlign>
+                    </extInfo>
+                  </extendedTooltip>
+                  <commandName>Form.Command.ОстаткиМагазиновСортироватьПоВозрастанию</commandName>
+                  <buttonImportance>Normal</buttonImportance>
+                  <representation>Auto</representation>
+                  <autoMaxWidth>true</autoMaxWidth>
+                  <autoMaxHeight>true</autoMaxHeight>
+                  <placementArea>UserCmds</placementArea>
+                  <representationInContextMenu>Auto</representationInContextMenu>
+                  <locationInCommandBar>InCommandBar</locationInCommandBar>
+                </items>
+                <items xsi:type="form:Button">
+                  <name>ОстаткиМагазиновСортироватьСписокПоУбыванию</name>
+                  <id>442</id>
+                  <visible>true</visible>
+                  <enabled>true</enabled>
+                  <userVisible>
+                    <common>true</common>
+                  </userVisible>
+                  <extendedTooltip>
+                    <name>ОстаткиМагазиновСортироватьСписокПоУбываниюРасширеннаяПодсказка</name>
+                    <id>443</id>
+                    <type>Label</type>
+                    <autoMaxWidth>true</autoMaxWidth>
+                    <autoMaxHeight>true</autoMaxHeight>
+                    <extInfo xsi:type="form:LabelDecorationExtInfo">
+                      <horizontalAlign>Left</horizontalAlign>
+                    </extInfo>
+                  </extendedTooltip>
+                  <commandName>Form.Command.ОстаткиМагазиновСортироватьПоУбыванию</commandName>
+                  <buttonImportance>Normal</buttonImportance>
+                  <representation>Auto</representation>
+                  <autoMaxWidth>true</autoMaxWidth>
+                  <autoMaxHeight>true</autoMaxHeight>
+                  <placementArea>UserCmds</placementArea>
+                  <representationInContextMenu>Auto</representationInContextMenu>
+                  <locationInCommandBar>InCommandBar</locationInCommandBar>
+                </items>
+                <visible>true</visible>
+                <enabled>true</enabled>
+                <userVisible>
+                  <common>true</common>
+                </userVisible>
+                <title>
+                  <key>ru</key>
+                  <value>Сортировка</value>
+                </title>
+                <title>
+                  <key>fr</key>
+                  <value>Tri</value>
+                </title>
+                <title>
+                  <key>en</key>
+                  <value>Sorting</value>
+                </title>
+                <title>
+                  <key>es</key>
+                  <value>Clasificación</value>
+                </title>
+                <toolTip>
+                  <key>ru</key>
+                  <value>Сортировка</value>
+                </toolTip>
+                <toolTip>
+                  <key>fr</key>
+                  <value>Tri</value>
+                </toolTip>
+                <toolTip>
+                  <key>en</key>
+                  <value>Sorting</value>
+                </toolTip>
+                <toolTip>
+                  <key>es</key>
+                  <value>Clasificación</value>
+                </toolTip>
+                <extendedTooltip>
+                  <name>ОстаткиМагазиновГруппаСортировкаРасширеннаяПодсказка</name>
+                  <id>444</id>
+                  <type>Label</type>
+                  <autoMaxWidth>true</autoMaxWidth>
+                  <autoMaxHeight>true</autoMaxHeight>
+                  <extInfo xsi:type="form:LabelDecorationExtInfo">
+                    <horizontalAlign>Left</horizontalAlign>
+                  </extInfo>
+                </extendedTooltip>
+                <extInfo xsi:type="form:ButtonGroupExtInfo">
+                  <representation>Compact</representation>
+                </extInfo>
+              </items>
+              <horizontalAlign>Left</horizontalAlign>
+              <autoFill>false</autoFill>
+            </autoCommandBar>
+            <searchStringAddition>
+              <name>ОстаткиМагазиновСтрокаПоиска</name>
+              <id>420</id>
+              <extendedTooltip>
+                <name>ОстаткиМагазиновСтрокаПоискаРасширеннаяПодсказка</name>
+                <id>421</id>
+                <type>Label</type>
+                <autoMaxWidth>true</autoMaxWidth>
+                <autoMaxHeight>true</autoMaxHeight>
+                <extInfo xsi:type="form:LabelDecorationExtInfo">
+                  <horizontalAlign>Left</horizontalAlign>
+                </extInfo>
+              </extendedTooltip>
+              <contextMenu>
+                <name>ОстаткиМагазиновСтрокаПоискаКонтекстноеМеню</name>
+                <id>422</id>
+                <autoFill>true</autoFill>
+              </contextMenu>
+              <source>ОстаткиМагазинов</source>
+              <extInfo xsi:type="form:SearchStringAdditionExtInfo">
+                <autoMaxWidth>true</autoMaxWidth>
+              </extInfo>
+            </searchStringAddition>
+            <viewStatusAddition>
+              <name>ОстаткиМагазиновСостояниеПросмотра</name>
+              <id>423</id>
+              <extendedTooltip>
+                <name>ОстаткиМагазиновСостояниеПросмотраРасширеннаяПодсказка</name>
+                <id>424</id>
+                <type>Label</type>
+                <autoMaxWidth>true</autoMaxWidth>
+                <autoMaxHeight>true</autoMaxHeight>
+                <extInfo xsi:type="form:LabelDecorationExtInfo">
+                  <horizontalAlign>Left</horizontalAlign>
+                </extInfo>
+              </extendedTooltip>
+              <contextMenu>
+                <name>ОстаткиМагазиновСостояниеПросмотраКонтекстноеМеню</name>
+                <id>425</id>
+                <autoFill>true</autoFill>
+              </contextMenu>
+              <type>ViewStatusAddition</type>
+              <source>ОстаткиМагазинов</source>
+              <extInfo xsi:type="form:ViewStatusAdditionExtInfo">
+                <autoMaxWidth>true</autoMaxWidth>
+              </extInfo>
+            </viewStatusAddition>
+            <searchControlAddition>
+              <name>ОстаткиМагазиновУправлениеПоиском</name>
+              <id>426</id>
+              <extendedTooltip>
+                <name>ОстаткиМагазиновУправлениеПоискомРасширеннаяПодсказка</name>
+                <id>427</id>
+                <type>Label</type>
+                <autoMaxWidth>true</autoMaxWidth>
+                <autoMaxHeight>true</autoMaxHeight>
+                <extInfo xsi:type="form:LabelDecorationExtInfo">
+                  <horizontalAlign>Left</horizontalAlign>
+                </extInfo>
+              </extendedTooltip>
+              <contextMenu>
+                <name>ОстаткиМагазиновУправлениеПоискомКонтекстноеМеню</name>
+                <id>428</id>
+                <autoFill>true</autoFill>
+              </contextMenu>
+              <type>SearchControlAddition</type>
+              <source>ОстаткиМагазинов</source>
+              <extInfo xsi:type="form:SearchControlAdditionExtInfo">
+                <autoMaxWidth>true</autoMaxWidth>
+              </extInfo>
+            </searchControlAddition>
+            <extendedTooltip>
+              <name>ОстаткиМагазиновРасширеннаяПодсказка</name>
+              <id>429</id>
+              <type>Label</type>
+              <autoMaxWidth>true</autoMaxWidth>
+              <autoMaxHeight>true</autoMaxHeight>
+              <extInfo xsi:type="form:LabelDecorationExtInfo">
+                <horizontalAlign>Left</horizontalAlign>
+              </extInfo>
+            </extendedTooltip>
+            <contextMenu>
+              <name>ОстаткиМагазиновКонтекстноеМеню</name>
+              <id>430</id>
+              <autoFill>true</autoFill>
+            </contextMenu>
+            <readOnly>true</readOnly>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>false</autoMaxHeight>
+            <heightInTableRows>6</heightInTableRows>
+            <autoMaxRowsCount>false</autoMaxRowsCount>
+            <selectionMode>SingleRow</selectionMode>
+            <header>true</header>
+            <headerHeight>1</headerHeight>
+            <footerHeight>1</footerHeight>
+            <horizontalScrollBar>DontUse</horizontalScrollBar>
+            <verticalScrollBar>AutoUse</verticalScrollBar>
+            <horizontalLines>true</horizontalLines>
+            <verticalLines>false</verticalLines>
+            <horizontalLinesBWA>false</horizontalLinesBWA>
+            <verticalLinesBWA>false</verticalLinesBWA>
+            <useAlternationRowColorBWA>false</useAlternationRowColorBWA>
+            <autoInsertNewRow>false</autoInsertNewRow>
+            <searchOnInput>Auto</searchOnInput>
+            <initialListView>Auto</initialListView>
+            <horizontalStretch>true</horizontalStretch>
+            <verticalStretch>true</verticalStretch>
+            <autoMaxCardHeight>true</autoMaxCardHeight>
+            <rowFilter xsi:type="core:UndefinedValue"/>
+          </items>
+          <items xsi:type="form:Decoration">
+            <name>СсылкаВернутьсяКПродаже</name>
+            <id>434</id>
+            <title>
+              <key>ru</key>
+              <value>Вернуться к продаже</value>
+            </title>
+            <title>
+              <key>fr</key>
+              <value>Retour à la vente</value>
+            </title>
+            <title>
+              <key>en</key>
+              <value>Back to the sale</value>
+            </title>
+            <title>
+              <key>es</key>
+              <value>Volver a la venta</value>
+            </title>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <extendedTooltip>
+              <name>СсылкаВернутьсяКПродажеРасширеннаяПодсказка</name>
+              <id>435</id>
+              <type>Label</type>
+              <autoMaxWidth>true</autoMaxWidth>
+              <autoMaxHeight>true</autoMaxHeight>
+              <extInfo xsi:type="form:LabelDecorationExtInfo">
+                <horizontalAlign>Left</horizontalAlign>
+              </extInfo>
+            </extendedTooltip>
+            <contextMenu>
+              <name>СсылкаВернутьсяКПродажеКонтекстноеМеню</name>
+              <id>436</id>
+              <autoFill>true</autoFill>
+            </contextMenu>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <handlers>
+                <event>Click</event>
+                <name>СсылкаВернутьсяКПродажеНажатие</name>
+              </handlers>
+              <hyperlink>true</hyperlink>
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </items>
+          <visible>true</visible>
+          <enabled>true</enabled>
+          <userVisible>
+            <common>true</common>
+          </userVisible>
+          <title>
+            <key>ru</key>
+            <value>Остатки в магазинах</value>
+          </title>
+          <title>
+            <key>fr</key>
+            <value>Stock dans les magasins</value>
+          </title>
+          <title>
+            <key>en</key>
+            <value>Stock in stores</value>
+          </title>
+          <title>
+            <key>es</key>
+            <value>Stock en tiendas</value>
+          </title>
+          <toolTip>
+            <key>ru</key>
+            <value>Остатки в магазинах</value>
+          </toolTip>
+          <toolTip>
+            <key>fr</key>
+            <value>Stock dans les magasins</value>
+          </toolTip>
+          <toolTip>
+            <key>en</key>
+            <value>Stock in stores</value>
+          </toolTip>
+          <toolTip>
+            <key>es</key>
+            <value>Stock en tiendas</value>
+          </toolTip>
+          <extendedTooltip>
+            <name>СтраницаОстаткиМагазиновРасширеннаяПодсказка</name>
+            <id>438</id>
             <type>Label</type>
             <autoMaxWidth>true</autoMaxWidth>
             <autoMaxHeight>true</autoMaxHeight>
@@ -4529,6 +5092,155 @@
   <scalingMode>Normal</scalingMode>
   <collapseItemsByImportanceVariant>DontUse</collapseItemsByImportanceVariant>
   <attributes>
+    <name>ОстаткиМагазинов</name>
+    <title>
+      <key>ru</key>
+      <value>Остатки в магазинах</value>
+    </title>
+    <title>
+      <key>fr</key>
+      <value>Stock dans les magasins</value>
+    </title>
+    <title>
+      <key>en</key>
+      <value>Stock in stores</value>
+    </title>
+    <title>
+      <key>es</key>
+      <value>Stock en tiendas</value>
+    </title>
+    <id>45</id>
+    <valueType>
+      <types>ValueTable</types>
+    </valueType>
+    <view>
+      <common>true</common>
+    </view>
+    <edit>
+      <common>true</common>
+    </edit>
+    <columns>
+      <name>Магазин</name>
+      <title>
+        <key>ru</key>
+        <value>Магазин</value>
+      </title>
+      <title>
+        <key>fr</key>
+        <value>Magasin</value>
+      </title>
+      <title>
+        <key>en</key>
+        <value>Store</value>
+      </title>
+      <title>
+        <key>es</key>
+        <value>Tienda</value>
+      </title>
+      <id>1</id>
+      <valueType>
+        <types>CatalogRef.МестаХранения</types>
+        
+      </valueType>
+      <view>
+        <common>true</common>
+      </view>
+      <edit>
+        <common>true</common>
+      </edit>
+    </columns>
+    <columns>
+      <name>Остаток</name>
+      <title>
+        <key>ru</key>
+        <value>Остаток</value>
+      </title>
+      <title>
+        <key>fr</key>
+        <value>Stock</value>
+      </title>
+      <title>
+        <key>en</key>
+        <value>Stock</value>
+      </title>
+      <title>
+        <key>es</key>
+        <value>Stock</value>
+      </title>
+      <id>2</id>
+      <valueType>
+        <types>Number</types>
+        <numberQualifiers>
+          <precision>15</precision>
+          <scale>3</scale>
+        </numberQualifiers>
+      </valueType>
+      <view>
+        <common>true</common>
+      </view>
+      <edit>
+        <common>true</common>
+      </edit>
+    </columns>
+  </attributes>
+  <attributes>
+    <name>ОстаткиДругихМагазиновВключены</name>
+    <id>46</id>
+    <valueType>
+      <types>Boolean</types>
+    </valueType>
+    <view>
+      <common>true</common>
+    </view>
+    <edit>
+      <common>true</common>
+    </edit>
+  </attributes>
+  <attributes>
+    <name>СтраницаДоОстатков</name>
+    <id>47</id>
+    <valueType>
+      <types>String</types>
+      <stringQualifiers/>
+    </valueType>
+    <view>
+      <common>true</common>
+    </view>
+    <edit>
+      <common>true</common>
+    </edit>
+  </attributes>
+  <attributes>
+    <name>ПорядокТаблиц</name>
+    <id>49</id>
+    <valueType>
+      <types>String</types>
+      <stringQualifiers/>
+    </valueType>
+    <view>
+      <common>true</common>
+    </view>
+    <edit>
+      <common>true</common>
+    </edit>
+  </attributes>
+  <attributes>
+    <name>ШагМигания</name>
+    <id>48</id>
+    <valueType>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>2</precision>
+      </numberQualifiers>
+    </valueType>
+    <view>
+      <common>true</common>
+    </view>
+    <edit>
+      <common>true</common>
+    </edit>
+  </attributes>
+  <attributes>
     <name>РабочееМестоНастройки</name>
     <title>
       <key>ru</key>
@@ -7525,6 +8237,112 @@
     </action>
     <currentRowUse>DontUse</currentRowUse>
     <selectedRowsUse>Auto</selectedRowsUse>
+  </formCommands>
+  <formCommands>
+    <name>ОстаткиМагазиновСортироватьПоВозрастанию</name>
+    <title>
+      <key>ru</key>
+      <value>Сортировать по возрастанию</value>
+    </title>
+    <title>
+      <key>fr</key>
+      <value>Trier par ordre croissant</value>
+    </title>
+    <title>
+      <key>en</key>
+      <value>Sort ascending</value>
+    </title>
+    <title>
+      <key>es</key>
+      <value>Ordenar ascendente</value>
+    </title>
+    <id>31</id>
+    <toolTip>
+      <key>ru</key>
+      <value>Сортировать строки по колонке под курсором, по возрастанию</value>
+    </toolTip>
+    <toolTip>
+      <key>fr</key>
+      <value>Trier les lignes selon la colonne sous le curseur, ordre croissant</value>
+    </toolTip>
+    <toolTip>
+      <key>en</key>
+      <value>Sort the rows by the column under the cursor, ascending</value>
+    </toolTip>
+    <toolTip>
+      <key>es</key>
+      <value>Ordenar las filas por la columna bajo el cursor, ascendente</value>
+    </toolTip>
+    <picture xsi:type="core:PictureRef">
+      <picture>StdPicture.SortListAsc</picture>
+    </picture>
+    <representation>Picture</representation>
+    <use>
+      <common>true</common>
+    </use>
+    <action xsi:type="form:FormCommandHandlerContainer">
+      <handler>
+        <name>ОстаткиМагазиновСортироватьПоВозрастанию</name>
+      </handler>
+    </action>
+    <currentRowUse>Auto</currentRowUse>
+    <associatedTableElementId xsi:type="core:StringValue">
+      <value>ОстаткиМагазинов</value>
+    </associatedTableElementId>
+    <selectedRowsUse>Use</selectedRowsUse>
+  </formCommands>
+  <formCommands>
+    <name>ОстаткиМагазиновСортироватьПоУбыванию</name>
+    <title>
+      <key>ru</key>
+      <value>Сортировать по убыванию</value>
+    </title>
+    <title>
+      <key>fr</key>
+      <value>Trier par ordre décroissant</value>
+    </title>
+    <title>
+      <key>en</key>
+      <value>Sort descending</value>
+    </title>
+    <title>
+      <key>es</key>
+      <value>Ordenar descendente</value>
+    </title>
+    <id>32</id>
+    <toolTip>
+      <key>ru</key>
+      <value>Сортировать строки по колонке под курсором, по убыванию</value>
+    </toolTip>
+    <toolTip>
+      <key>fr</key>
+      <value>Trier les lignes selon la colonne sous le curseur, ordre décroissant</value>
+    </toolTip>
+    <toolTip>
+      <key>en</key>
+      <value>Sort the rows by the column under the cursor, descending</value>
+    </toolTip>
+    <toolTip>
+      <key>es</key>
+      <value>Ordenar las filas por la columna bajo el cursor, descendente</value>
+    </toolTip>
+    <picture xsi:type="core:PictureRef">
+      <picture>StdPicture.SortListDesc</picture>
+    </picture>
+    <representation>Picture</representation>
+    <use>
+      <common>true</common>
+    </use>
+    <action xsi:type="form:FormCommandHandlerContainer">
+      <handler>
+        <name>ОстаткиМагазиновСортироватьПоУбыванию</name>
+      </handler>
+    </action>
+    <currentRowUse>Auto</currentRowUse>
+    <associatedTableElementId xsi:type="core:StringValue">
+      <value>ОстаткиМагазинов</value>
+    </associatedTableElementId>
+    <selectedRowsUse>Use</selectedRowsUse>
   </formCommands>
   <commandInterface>
     <navigationPanel/>

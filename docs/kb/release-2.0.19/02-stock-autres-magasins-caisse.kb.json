@@ -1,0 +1,135 @@
+{
+ "format": "kb-instruction/v1",
+ "instruction": {
+  "title": "maERP 2.0.19 : stock des autres magasins directement dans la caisse",
+  "program": "maERP",
+  "process": "Vente au détail",
+  "audience_hint": "user",
+  "lang": "fr",
+  "doc_date": "2026-12-06",
+  "scope": "template",
+  "summary": "— Le caissier voit si l'article de la ligne de vente est disponible dans d'autres magasins, sans quitter la caisse.\n— Un lien clignotant « Disponible dans d'autres magasins : N » apparaît sur le panneau d'information.\n— Un clic affiche au même endroit le stock de l'article par magasin ; « Retour à la vente » revient au panneau.\n— La fonction s'active par un réglage, désactivé par défaut.",
+  "service_object_type_code": "maERP"
+ },
+ "blocks": [
+  {
+   "kind": "overview",
+   "meta": {
+    "lede": "Quand un client demande un article absent du magasin, le caissier voit tout de suite où il se trouve dans le réseau et peut l'orienter ou le faire venir.",
+    "status": "maERP 2.0.19.5",
+    "kv": {
+     "qui": "administrateur (activation), caissier et vendeur (utilisation)",
+     "où": "Paramètres → Ventes ; caisse, panneau d'information",
+     "par défaut": "désactivé"
+    }
+   },
+   "items": [
+    {
+     "value": "1",
+     "label": "clic pour voir le stock de l'article par magasin"
+    },
+    {
+     "value": "0",
+     "label": "fenêtre supplémentaire : tout reste dans la caisse"
+    }
+   ]
+  },
+  {
+   "kind": "concept",
+   "title": "Comment cela fonctionne",
+   "items": [
+    {
+     "body": "Le stock est calculé pour l'article (et sa caractéristique) de la ligne de vente sélectionnée, sur tous les emplacements de stock sauf le magasin de la vente en cours."
+    },
+    {
+     "body": "Le lien n'apparaît que si l'article a un stock positif dans au moins un autre emplacement ; il clignote trois fois à chaque nouvel article."
+    },
+    {
+     "body": "Les quantités sont affichées dans l'unité de base de l'article.",
+     "tone": "info"
+    }
+   ]
+  },
+  {
+   "kind": "section",
+   "title": "Activer",
+   "blocks": [
+    {
+     "kind": "user_guide",
+     "title": "Activer le stock des autres magasins",
+     "meta": {
+      "where": "Paramètres → Paramètres → Ventes"
+     },
+     "items": [
+      {
+       "title": "Ouvrez les paramètres des ventes",
+       "body": "Le réglage « Stock des autres magasins à la caisse » est dans le bloc « Fonctionnalités », juste après « Vente au détail »."
+      },
+      {
+       "title": "Activez l'interrupteur et enregistrez",
+       "body": "Cliquez sur « Enregistrer et fermer ». Les caisses déjà ouvertes appliquent le réglage à leur prochaine ouverture."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "section",
+   "title": "Utiliser à la caisse",
+   "control": true,
+   "blocks": [
+    {
+     "kind": "user_guide",
+     "title": "Voir où l'article est disponible",
+     "meta": {
+      "where": "Caisse"
+     },
+     "items": [
+      {
+       "title": "Sélectionnez une ligne de vente",
+       "body": "Si l'article est disponible ailleurs, le lien « Disponible dans d'autres magasins : N » clignote sur le panneau d'information."
+      },
+      {
+       "title": "Cliquez sur le lien",
+       "body": "Le panneau affiche le stock de l'article par magasin, du plus grand au plus petit. Les boutons de tri changent l'ordre."
+      },
+      {
+       "title": "Cliquez sur « Retour à la vente »",
+       "body": "Le panneau d'information revient ; la vente n'a pas changé."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "checks",
+   "title": "Vérifier sur les données de démonstration",
+   "items": [
+    {
+     "title": "Activez le réglage, ouvrez la caisse et ajoutez « Chaise bistro »",
+     "where": "Caisse",
+     "expect": "le lien « Disponible dans d'autres magasins » clignote"
+    },
+    {
+     "title": "Cliquez sur le lien",
+     "where": "panneau d'information",
+     "expect": "le stock de la chaise par magasin s'affiche, sans le magasin de la caisse"
+    }
+   ]
+  },
+  {
+   "kind": "faq",
+   "title": "Questions fréquentes",
+   "items": [
+    {
+     "title": "Le lien n'apparaît pas",
+     "body": "Vérifiez que le réglage est activé et que l'article a du stock dans un autre emplacement. Rouvrez la caisse après avoir activé le réglage."
+    },
+    {
+     "title": "Le stock réservé est-il déduit ?",
+     "body": "Non : c'est le stock physique de chaque emplacement."
+    }
+   ]
+  }
+ ]
+}
