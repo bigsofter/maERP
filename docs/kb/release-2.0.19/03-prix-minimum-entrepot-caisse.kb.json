@@ -1,0 +1,91 @@
+{
+  "format": "kb-instruction/v1",
+  "instruction": {
+    "title": "maERP 2.0.19 : baisser le prix d'une ligne à la caisse jusqu'au seuil de l'entrepôt",
+    "program": "maERP",
+    "process": "Vente au détail",
+    "audience_hint": "user",
+    "lang": "fr",
+    "doc_date": "2026-12-07",
+    "scope": "template",
+    "summary": "— Avec le contrôle du prix minimal de l'entrepôt, le caissier peut baisser le prix d'une ligne jusqu'au seuil de l'entrepôt, même si l'article n'a pas de « Prix de vente minimal ».\n— Le seuil est le coût de revient (mode « Pas en dessous du coût de revient ») ou le prix du type choisi (mode « Pas en dessous du type de prix »).\n— En dessous du seuil, le prix est refusé ; un entrepôt sans contrôle garde l'ancien comportement.",
+    "service_object_type_code": "maERP"
+  },
+  "blocks": [
+    {
+      "kind": "overview",
+      "meta": {
+        "lede": "Le caissier accorde une remise au client sans descendre sous le coût de revient : la caisse lui montre le minimum et refuse un prix plus bas.",
+        "status": "maERP 2.0.19.6",
+        "kv": {
+          "qui": "administrateur (réglage de l'entrepôt), caissier (vente)",
+          "où": "fiche de l'emplacement de stock ; caisse, bouton « Modifier »",
+          "par défaut": "contrôle désactivé"
+        }
+      },
+      "items": [
+        {"value": "1", "label": "réglage par entrepôt : « Contrôle du prix minimal »"},
+        {"value": "0", "label": "prix minimal à saisir pour chaque article"}
+      ]
+    },
+    {
+      "kind": "concept",
+      "title": "Comment le prix minimal de la ligne est calculé",
+      "items": [
+        {"body": "L'article a un « Prix de vente minimal » : le minimum est ce prix (sans dépasser le prix de la ligne), puis le seuil de l'entrepôt s'il est plus haut."},
+        {"body": "L'article n'a pas de « Prix de vente minimal » et l'entrepôt a un contrôle : le minimum est le seuil de l'entrepôt, par exemple le coût de revient du lot."},
+        {"body": "L'entrepôt n'a pas de contrôle et l'article n'a pas de prix minimal : le prix de la ligne ne peut pas être baissé, comme avant.", "tone": "info"},
+        {"body": "Le ticket est vérifié encore une fois avant le paiement et à la validation : un prix sous le seuil y est aussi refusé, sauf pour un utilisateur autorisé à vendre sous le prix minimal.", "tone": "info"}
+      ]
+    },
+    {
+      "kind": "section",
+      "title": "Configurer l'entrepôt",
+      "blocks": [
+        {
+          "kind": "user_guide",
+          "title": "Activer le contrôle du prix minimal",
+          "meta": {"where": "Entrepôt → Entrepôts → fiche du magasin"},
+          "items": [
+            {"title": "Ouvrez la fiche de l'entrepôt du magasin", "body": "C'est l'entrepôt de vente de la caisse."},
+            {"title": "Choisissez le « Contrôle du prix minimal »", "body": "« Pas en dessous du coût de revient » : le seuil est le coût du lot le plus cher en stock. « Pas en dessous du type de prix » : le seuil est le prix du type indiqué à côté. Enregistrez la fiche."}
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "title": "Baisser le prix à la caisse",
+      "control": true,
+      "blocks": [
+        {
+          "kind": "user_guide",
+          "title": "Modifier le prix d'une ligne",
+          "meta": {"where": "Caisse"},
+          "items": [
+            {"title": "Sélectionnez la ligne et cliquez sur « Modifier »", "body": "La fenêtre de la ligne affiche le « Prix (min) » : le seuil de l'entrepôt, si vous avez le droit de voir les montants."},
+            {"title": "Saisissez le nouveau prix et validez", "body": "Un prix égal ou supérieur au minimum est accepté et la ligne est recalculée."},
+            {"title": "Un prix plus bas est refusé", "body": "Le message « Prix inférieur au minimum de l'entrepôt » s'affiche ; saisissez un prix plus élevé."}
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "checks",
+      "title": "Vérifier",
+      "items": [
+        {"title": "Entrepôt en « Pas en dessous du coût de revient », article sans prix minimal, coût 3 950, prix 4 700", "where": "Caisse → Modifier", "expect": "un prix de 4 200 est accepté"},
+        {"title": "Même ligne, prix 3 000", "where": "Caisse → Modifier", "expect": "le prix est refusé : inférieur au minimum de l'entrepôt"},
+        {"title": "Entrepôt sans contrôle, article sans prix minimal", "where": "Caisse → Modifier", "expect": "le prix de la ligne ne peut pas être baissé"}
+      ]
+    },
+    {
+      "kind": "faq",
+      "title": "Questions fréquentes",
+      "items": [
+        {"title": "Le « Prix (min) » n'est pas affiché", "body": "Il n'est montré qu'aux utilisateurs qui voient les montants. Pour les autres, le contrôle se fait au paiement et à la validation du ticket."},
+        {"title": "Je dois pouvoir vendre sous le coût", "body": "Donnez à l'utilisateur le rôle autorisant la vente sous le prix minimal, ou désactivez le contrôle de l'entrepôt."}
+      ]
+    }
+  ]
+}
