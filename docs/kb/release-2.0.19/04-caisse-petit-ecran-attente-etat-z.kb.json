@@ -1,0 +1,97 @@
+{
+  "format": "kb-instruction/v1",
+  "instruction": {
+    "title": "maERP 2.0.19 : caisse sur petit écran, tickets en attente et état Z",
+    "program": "maERP",
+    "process": "Vente au détail",
+    "audience_hint": "user",
+    "lang": "fr",
+    "doc_date": "2026-12-08",
+    "scope": "template",
+    "summary": "— Le poste de caisse tient sur un écran d'environ 1280×680, même ouvert sur la page d'accueil.\n— La fenêtre de sélection des articles s'ouvre avec « Choisir » et la recherche visibles.\n— Le bouton « Mettre en attente » désactivé masque aussi le tableau des tickets en attente.\n— L'état Z s'imprime sur l'imprimante de tickets à la largeur du rouleau.",
+    "service_object_type_code": "maERP"
+  },
+  "blocks": [
+    {
+      "kind": "overview",
+      "meta": {
+        "lede": "Quatre corrections du poste de caisse demandées par les magasins : tout est visible sur les petits écrans, les réglages du poste sont respectés et l'état Z est lisible.",
+        "status": "maERP 2.0.19.7",
+        "kv": {
+          "qui": "caissier, vendeur ; administrateur (réglage du poste)",
+          "où": "Ventes → Vente au détail → Ventes en detail",
+          "réglage": "aucun, sauf le bouton « Mettre en attente » du poste"
+        }
+      },
+      "items": [
+        {"value": "1280×680", "label": "écran minimal où toute la caisse est visible"},
+        {"value": "1", "label": "bande de papier pour l'état Z au lieu de trois"}
+      ]
+    },
+    {
+      "kind": "section",
+      "title": "Caisse sur un petit écran",
+      "blocks": [
+        {
+          "kind": "user_guide",
+          "title": "Ce qui change à l'écran",
+          "meta": {"where": "Caisse, page d'accueil du vendeur"},
+          "items": [
+            {"title": "Ouvrez la caisse", "body": "Les boutons du haut, le tableau des lignes de vente et la rangée de boutons du bas (session, retrait, état Z, BL) sont visibles sans défilement. La hauteur libre va au tableau des lignes."},
+            {"title": "Panneau « Disponible dans d'autres magasins »", "body": "Il n'occupe de la place que lorsqu'il est ouvert ; il affiche trois lignes et défile. Les boutons de tri trient toujours par stock."},
+            {"title": "Cliquez sur « Ajouter »", "body": "La fenêtre de sélection s'ouvre avec le bouton « Choisir » et la recherche en haut, en fenêtre normale ou agrandie. Les listes des articles et des groupes s'étirent sur la hauteur de la fenêtre et défilent d'elles-mêmes."}
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "title": "Tickets en attente",
+      "blocks": [
+        {
+          "kind": "user_guide",
+          "title": "Masquer la mise en attente pour un poste",
+          "meta": {"where": "Caisse → Paramètres du poste de caisse"},
+          "items": [
+            {"title": "Décochez le bouton « Mettre en attente »", "body": "Enregistrez le réglage du poste."},
+            {"title": "Rouvrez la caisse", "body": "Le bouton « Mettre en attente » et le tableau des tickets en attente sont masqués tous les deux. En mode « Caissier » sans ce réglage, le tableau reste visible : le caissier voit les tickets en attente des vendeurs."}
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "title": "État Z sur l'imprimante de tickets",
+      "control": true,
+      "blocks": [
+        {
+          "kind": "user_guide",
+          "title": "Imprimer l'état Z",
+          "meta": {"where": "Caisse, bouton « Etat Z »"},
+          "items": [
+            {"title": "Cliquez sur « Etat Z »", "body": "Le rapport de la session part sur l'imprimante de tickets du poste, mis à l'échelle de la largeur du rouleau comme un ticket de vente : libellés et montants sur une seule bande."},
+            {"title": "Imprimante indisponible", "body": "Un message l'indique et l'aperçu s'ouvre : imprimez depuis l'aperçu sur une autre imprimante."}
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "checks",
+      "title": "Vérifier",
+      "items": [
+        {"title": "Ouvrez la caisse sur un écran d'environ 1280×680", "where": "Caisse", "expect": "la rangée de boutons du bas est visible sans défilement"},
+        {"title": "Cliquez sur « Ajouter »", "where": "Caisse", "expect": "« Choisir » et la recherche sont visibles en haut de la fenêtre"},
+        {"title": "Décochez « Mettre en attente » dans le poste et rouvrez la caisse", "where": "Paramètres du poste", "expect": "ni bouton ni tableau des tickets en attente"},
+        {"title": "Cliquez sur « Etat Z »", "where": "Caisse", "expect": "l'état Z sort sur une seule bande de papier"}
+      ]
+    },
+    {
+      "kind": "faq",
+      "title": "Questions fréquentes",
+      "items": [
+        {"title": "La caisse déborde encore de l'écran", "body": "Vérifiez la mise à l'échelle de Windows (100 %) et que la barre des tâches ne recouvre pas la fenêtre de 1C."},
+        {"title": "L'état Z est trop petit", "body": "Il est réduit à la largeur du rouleau comme le ticket de vente ; pour un format A4, imprimez-le depuis l'aperçu sur une autre imprimante."}
+      ]
+    }
+  ]
+}
