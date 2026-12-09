@@ -10,6 +10,40 @@
 Макет ведётся от последней публикации CF: секции всех сборок релиза лежат здесь
 одновременно, окно «Что нового» показывает их целиком (docs/RELEASING.md).
 
+## 2.0.19.8
+
+### ru
+- Касса: если у склада включён контроль минимальной цены, цену строки можно снизить до порога склада (себестоимость или выбранный вид цен), даже если «Минимальная цена продажи» товара выше. Редактор строки показывает в «Prix (min)» порог склада, то же правило проверяется перед оплатой и при проведении. Склад без контроля работает как раньше.
+- Карточка склада: под настройкой контроля минимальной цены — верное пояснение, как работает контроль; устаревшая надпись «включится в следующей сборке» убрана.
+- Касса в режиме «Кассир и Продавец»: у продавца (роль PDV) в таблице неоплаченных продаж видны дата, номер, клиент и ответственный, а выбор строки загружает продажу без ошибки. Видны долги всех магазинов.
+- Касса, возврат («Rembourser»): над таблицей чека подсказка «Отметьте товары, которые возвращает покупатель»; если не отмечено ни одного товара, возврат не оформляется и касса об этом сообщает.
+- Касса: дробные числа на экранной клавиатуре (количество 1,5, цена 6,50, сумма оплаты с копейками) принимаются правильно; кнопка разделителя показывает запятую (в английском интерфейсе — точку).
+- Касса и продажи: в предупреждении «нет цены вида … — минимальная цена не проверена» теперь указан код вида цены, чтобы одноимённые виды цен было видно (предупреждение показывается тем, кто видит суммы).
+
+### fr
+- Caisse : si le contrôle du prix minimal est activé sur l'entrepôt, le prix d'une ligne peut descendre jusqu'au seuil de l'entrepôt (coût de revient ou type de prix choisi), même si le « Prix de vente minimal » de l'article est plus élevé. La fenêtre de la ligne affiche ce seuil dans « Prix (min) », et la même règle est vérifiée avant le paiement et à la validation. Un entrepôt sans contrôle fonctionne comme avant.
+- Fiche de l'entrepôt : sous le réglage du contrôle du prix minimal, une explication correcte du fonctionnement ; l'ancien texte « sera activé dans la prochaine version » est supprimé.
+- Caisse en mode « Caissier et vendeur » : pour le vendeur (rôle PDV), le tableau des ventes impayées affiche la date, le numéro, le client et le responsable, et la sélection d'une ligne charge la vente sans erreur. Les dettes de tous les magasins sont visibles.
+- Caisse, remboursement (« Rembourser ») : au-dessus du tableau du ticket, l'indication « Cochez les articles que le client rend » ; si aucun article n'est coché, le remboursement n'est pas effectué et la caisse l'indique.
+- Caisse : les nombres décimaux saisis au clavier tactile (quantité 1,5, prix 6,50, montant payé avec centimes) sont correctement pris en compte ; la touche du séparateur affiche une virgule (un point en anglais).
+- Caisse et ventes : l'avertissement « pas de prix du type … — le prix minimal n'est pas vérifié » indique maintenant le code du type de prix, pour distinguer les types de même nom (l'avertissement s'affiche aux utilisateurs qui voient les montants).
+
+### en
+- Cash desk: when the warehouse has minimum price control, the line price can be lowered down to the warehouse threshold (cost or the chosen price type), even if the item's «Minimum sale price» is higher. The line editor shows this threshold in «Prix (min)», and the same rule is checked before payment and on posting. A warehouse without control works as before.
+- Warehouse card: below the minimum price control setting there is now a correct explanation of how the control works; the outdated «will be enabled in the next build» note is removed.
+- Cash desk in «Cashier and seller» mode: for the seller (PDV role) the unpaid sales table shows the date, number, customer and responsible person, and selecting a row loads the sale without an error. Debts of all stores are shown.
+- Cash desk, refund («Rembourser»): above the receipt table a hint «Check the items the customer returns»; if no item is checked, the refund is not made and the cash desk says so.
+- Cash desk: decimal numbers on the on-screen keypad (quantity 1.5, price 6.50, payment amount with cents) are accepted correctly; the separator key shows a comma (a point in the English interface).
+- Cash desk and sales: the warning «no price of type … — the minimum price is not checked» now shows the price type code, so price types with the same name can be told apart (shown to users who see amounts).
+
+### es
+- Caja: si el almacén tiene control del precio mínimo, el precio de una línea puede bajar hasta el umbral del almacén (coste o tipo de precio elegido), aunque el «Precio mínimo de venta» del artículo sea mayor. La ventana de la línea muestra este umbral en «Prix (min)», y la misma regla se comprueba antes del pago y al contabilizar. Un almacén sin control funciona como antes.
+- Ficha del almacén: bajo el ajuste del control del precio mínimo hay una explicación correcta de su funcionamiento; se quitó el texto obsoleto «se activará en la próxima versión».
+- Caja en modo «Cajero y vendedor»: para el vendedor (rol PDV) la tabla de ventas no pagadas muestra la fecha, el número, el cliente y el responsable, y al elegir una fila se carga la venta sin error. Se ven las deudas de todas las tiendas.
+- Caja, devolución («Rembourser»): sobre la tabla del ticket aparece «Marque los artículos que devuelve el cliente»; si no hay ningún artículo marcado, la devolución no se hace y la caja lo indica.
+- Caja: los números decimales del teclado en pantalla (cantidad 1,5, precio 6,50, importe pagado con céntimos) se aceptan correctamente; la tecla del separador muestra una coma (un punto en inglés).
+- Caja y ventas: el aviso «no hay precio del tipo … — el precio mínimo no se verifica» muestra ahora el código del tipo de precio, para distinguir tipos con el mismo nombre (se muestra a los usuarios que ven los importes).
+
 ## 2.0.19.7
 
 ### ru
