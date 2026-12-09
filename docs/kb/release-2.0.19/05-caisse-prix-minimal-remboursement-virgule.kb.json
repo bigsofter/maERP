@@ -1,0 +1,121 @@
+{
+  "format": "kb-instruction/v1",
+  "instruction": {
+    "title": "maERP 2.0.19 : seuil de l'entrepôt, remboursement, dettes du vendeur-caissier et virgule à la caisse",
+    "program": "maERP",
+    "process": "Vente au détail",
+    "audience_hint": "user",
+    "lang": "fr",
+    "doc_date": "2026-12-09",
+    "scope": "template",
+    "summary": "— Avec le contrôle du prix minimal de l'entrepôt, le seuil de l'entrepôt remplace le « Prix de vente minimal » de l'article.\n— Au remboursement, la caisse demande de cocher les articles rendus et refuse un remboursement sans article coché.\n— Le vendeur-caissier voit la date, le numéro et le client des ventes impayées de tous les magasins.\n— Les nombres décimaux du clavier tactile (1,5 ; 6,50) sont pris en compte quelle que soit la langue.",
+    "service_object_type_code": "maERP"
+  },
+  "blocks": [
+    {
+      "kind": "overview",
+      "meta": {
+        "lede": "Quatre corrections de la caisse demandées par les magasins : le prix minimal suit une seule règle, le remboursement guide le caissier, le vendeur-caissier voit ses dettes et le clavier tactile accepte les décimales.",
+        "status": "maERP 2.0.19.8",
+        "kv": {
+          "qui": "caissier, vendeur-caissier ; administrateur (réglage de l'entrepôt)",
+          "où": "Ventes → Vente au détail → Ventes en detail ; fiche de l'entrepôt",
+          "réglage": "contrôle du prix minimal de l'entrepôt (facultatif)"
+        }
+      },
+      "items": [
+        {"value": "1", "label": "seuil appliqué : celui de l'entrepôt, s'il a un contrôle"},
+        {"value": "0", "label": "remboursement possible sans article coché"}
+      ]
+    },
+    {
+      "kind": "concept",
+      "title": "Quel prix minimal s'applique à la ligne",
+      "items": [
+        {"body": "L'entrepôt a un « Contrôle du prix minimal » : le seuil est celui de l'entrepôt — coût de revient du lot le plus cher en stock, ou prix du type choisi (par exemple « Prix gros »). Le « Prix de vente minimal » de l'article ne s'applique pas à cet entrepôt."},
+        {"body": "L'entrepôt n'a pas de contrôle : le seuil est le « Prix de vente minimal » de l'article, sans dépasser le prix de la ligne ; sans lui, le prix de la ligne ne peut pas être baissé.", "tone": "info"},
+        {"body": "La même règle est vérifiée dans la fenêtre de la ligne, avant le paiement et à la validation du ticket.", "tone": "info"}
+      ]
+    },
+    {
+      "kind": "section",
+      "title": "Prix minimal de l'entrepôt",
+      "blocks": [
+        {
+          "kind": "user_guide",
+          "title": "Baisser le prix d'une ligne",
+          "meta": {"where": "Caisse, bouton « Modifier »"},
+          "items": [
+            {"title": "Sélectionnez la ligne et cliquez sur « Modifier »", "body": "« Prix (min) » affiche le seuil de l'entrepôt aux utilisateurs qui voient les montants."},
+            {"title": "Saisissez le prix et validez", "body": "Un prix égal ou supérieur au seuil est accepté ; un prix plus bas est refusé."},
+            {"title": "Message « pas de prix du type … (code …) »", "body": "L'article n'a pas de prix dans le type minimal de l'entrepôt : le prix minimal n'est pas vérifié. Le code du type de prix permet de repérer deux types de même nom : vérifiez dans « Types de prix » que l'entrepôt et le prix de l'article utilisent le même type."}
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "title": "Remboursement",
+      "control": true,
+      "blocks": [
+        {
+          "kind": "user_guide",
+          "title": "Rembourser un ticket",
+          "meta": {"where": "Caisse, bouton « Rembourser »"},
+          "items": [
+            {"title": "Cliquez sur « Rembourser » et choisissez le ticket", "body": "Le ticket se charge dans la caisse ; au-dessus du tableau : « Cochez les articles que le client rend »."},
+            {"title": "Cochez les articles rendus", "body": "La case à gauche de chaque ligne. Le montant à rembourser est la somme des lignes cochées."},
+            {"title": "Confirmez le remboursement", "body": "Sans article coché, la caisse affiche « Aucun article à rembourser n'est coché » et rien n'est remboursé."}
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "title": "Vendeur-caissier : ventes impayées",
+      "blocks": [
+        {
+          "kind": "user_guide",
+          "title": "Encaisser une vente impayée",
+          "meta": {"where": "Caisse en mode « Caissier et vendeur »"},
+          "items": [
+            {"title": "Ouvrez la caisse", "body": "Le tableau des ventes impayées montre la date, le numéro, le client et le responsable de chaque vente, pour tous les magasins."},
+            {"title": "Double-cliquez sur la vente", "body": "Elle se charge dans la caisse pour le paiement."}
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "title": "Clavier tactile",
+      "blocks": [
+        {
+          "kind": "user_guide",
+          "title": "Saisir un nombre décimal",
+          "meta": {"where": "Fenêtre « Modifier », paiement"},
+          "items": [
+            {"title": "Utilisez la touche « , »", "body": "Par exemple 1 , 5 pour une quantité de 1,5 ou 6 , 5 0 pour un prix de 6,50. La touche affiche une virgule (un point en anglais) ; les deux sont acceptés."}
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "checks",
+      "title": "Vérifier",
+      "items": [
+        {"title": "Entrepôt « Pas en dessous du type de prix » Prix gros 400, article avec Prix minimal 500, prix de la ligne 800", "where": "Caisse → Modifier", "expect": "« Prix (min) » 400 ; 450 accepté, 350 refusé"},
+        {"title": "« Rembourser », ticket choisi, confirmer sans cocher", "where": "Caisse", "expect": "message « Aucun article à rembourser n'est coché »"},
+        {"title": "Vendeur-caissier ouvre la caisse", "where": "Caisse", "expect": "date, numéro et client visibles dans les ventes impayées"},
+        {"title": "Modifier → Quantité → 1 , 5 → Entrée", "where": "Caisse", "expect": "quantité 1,5 dans la ligne"}
+      ]
+    },
+    {
+      "kind": "faq",
+      "title": "Questions fréquentes",
+      "items": [
+        {"title": "Le prix minimal de l'article est plus élevé que le seuil de l'entrepôt", "body": "Sur un entrepôt avec contrôle, seul le seuil de l'entrepôt compte. Pour garder le minimum de l'article, désactivez le contrôle de l'entrepôt."},
+        {"title": "Je veux rembourser tout le ticket", "body": "Cochez chaque ligne du ticket : le montant à rembourser devient le total du ticket."}
+      ]
+    }
+  ]
+}
