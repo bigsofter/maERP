@@ -1,0 +1,169 @@
+{
+  "format": "kb-instruction/v1",
+  "instruction": {
+    "title": "maERP 2.0.19 : corriger un document d'une session de caisse fermée",
+    "program": "maERP",
+    "process": "Vente au détail",
+    "audience_hint": "admin",
+    "lang": "fr",
+    "doc_date": "2026-12-10",
+    "scope": "template",
+    "summary": "— L'administrateur corrige les documents d'une session de caisse fermée sans la rouvrir : client, montant, paiement oublié, annulation de la validation.\n— Les montants d'ouverture et de clôture de cette session et des sessions suivantes de la caisse sont recalculés automatiquement.\n— L'état Z déjà imprimé peut être obsolète : réimprimé, il montre la correction.\n— Les autres utilisateurs, dont le vendeur-caissier, ne modifient pas une session fermée.",
+    "service_object_type_code": "maERP"
+  },
+  "blocks": [
+    {
+      "kind": "overview",
+      "meta": {
+        "lede": "Un ticket de caisse ou une vente d'une session déjà fermée contient une erreur : l'administrateur la corrige directement, sans rouvrir la session ni fermer celle en cours.",
+        "status": "maERP 2.0.19.9",
+        "kv": {
+          "qui": "administrateur (rôle Administrateur)",
+          "où": "Ticket de caisse, vente au détail, Session de caisse",
+          "réglage": "aucun"
+        }
+      },
+      "items": [
+        {
+          "value": "0",
+          "label": "session à rouvrir pour corriger un document"
+        },
+        {
+          "value": "auto",
+          "label": "recalcul des montants des sessions de la caisse"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "title": "Ce que fait la correction",
+      "items": [
+        {
+          "body": "L'administrateur modifie et valide un document d'une session fermée : ticket de caisse, vente, remboursement. Le programme affiche « La session … est fermée : la modification est enregistrée avec les droits d'administrateur » et recalcule le « Montant de clôture » de cette session, ainsi que le « Montant d'ouverture » et le « Montant de clôture » des sessions suivantes de la même caisse."
+        },
+        {
+          "body": "L'état Z est calculé à l'impression : réimprimé depuis la session, il montre la correction. Un état Z déjà imprimé avant la correction peut être obsolète.",
+          "tone": "info"
+        },
+        {
+          "body": "Les autres utilisateurs, dont le vendeur-caissier, reçoivent toujours « La session de caisse … est fermée : le document ne se modifie pas ».",
+          "tone": "info"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "title": "Corriger un ticket de caisse",
+      "blocks": [
+        {
+          "kind": "user_guide",
+          "title": "Changer le client ou le montant d'un paiement",
+          "meta": {
+            "where": "Ticket de caisse de la session fermée"
+          },
+          "items": [
+            {
+              "title": "Ouvrez le ticket de caisse",
+              "body": "Depuis la liste des tickets de caisse ou depuis la vente payée."
+            },
+            {
+              "title": "Corrigez le client, le contrat ou le montant",
+              "body": "Si le client change, corrigez-le aussi dans la vente payée : la vente et le paiement suivent la même règle."
+            },
+            {
+              "title": "Cliquez sur « Valider »",
+              "body": "Le document est validé dans la session fermée ; le message rappelle que les montants des sessions sont recalculés et que l'état Z imprimé peut être obsolète. « Enregistrer » sans valider est refusé pour un paiement validé d'une session fermée."
+            },
+            {
+              "title": "Réimprimez l'état Z si besoin",
+              "body": "Ouvrez la session de caisse et imprimez « Etat Z » : il tient compte de la correction."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "title": "Paiement oublié ou en trop",
+      "blocks": [
+        {
+          "kind": "user_guide",
+          "title": "Saisir un paiement oublié dans une session fermée",
+          "meta": {
+            "where": "Nouveau ticket de caisse"
+          },
+          "items": [
+            {
+              "title": "Créez le ticket de caisse",
+              "body": "Remplissez le client, la vente payée et le montant."
+            },
+            {
+              "title": "Choisissez la session fermée",
+              "body": "Champ « Session de caisse » : la session du jour où le paiement a été encaissé."
+            },
+            {
+              "title": "Cliquez sur « Valider »",
+              "body": "Les montants de la session et des sessions suivantes de la caisse augmentent du montant en espèces."
+            }
+          ]
+        },
+        {
+          "kind": "user_guide",
+          "title": "Supprimer un paiement d'une session fermée",
+          "meta": {
+            "where": "Ticket de caisse de la session fermée"
+          },
+          "items": [
+            {
+              "title": "Annulez d'abord la validation",
+              "body": "Les montants des sessions diminuent du montant en espèces du ticket."
+            },
+            {
+              "title": "Puis supprimez ou marquez pour suppression",
+              "body": "Un ticket validé ne se supprime pas directement : le programme demande d'annuler la validation d'abord."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "checks",
+      "title": "Vérifier",
+      "items": [
+        {
+          "title": "Administrateur : ticket de caisse d'une session fermée, montant 10 → 7, « Valider »",
+          "where": "Ticket de caisse, puis Session de caisse",
+          "expect": "document validé ; « Montant de clôture » de la session −3, sessions suivantes de la caisse −3"
+        },
+        {
+          "title": "Administrateur : changer seulement le client du ticket",
+          "where": "Ticket de caisse",
+          "expect": "document validé, montants des sessions inchangés"
+        },
+        {
+          "title": "Vendeur-caissier : modifier un ticket d'une session fermée",
+          "where": "Ticket de caisse",
+          "expect": "« La session de caisse … est fermée : le document ne se modifie pas »"
+        }
+      ]
+    },
+    {
+      "kind": "faq",
+      "title": "Questions fréquentes",
+      "items": [
+        {
+          "title": "La correction met les espèces dans une autre caisse",
+          "body": "Refusé : « la modification change les espèces d'une autre caisse ». Les sessions de l'autre caisse ne peuvent pas être recalculées ; faites la correction par un document séparé dans cette caisse."
+        },
+        {
+          "title": "« Une nouvelle session de la caisse a été ouverte pendant la modification »",
+          "body": "Un caissier a ouvert une session pendant la correction. Enregistrez de nouveau : la correction tiendra compte de la nouvelle session."
+        },
+        {
+          "title": "Un utilisateur autre que l'administrateur doit corriger le client",
+          "body": "Dans cette version, seul l'administrateur corrige une session fermée. La correction limitée pour les autres rôles est prévue dans une version suivante."
+        }
+      ]
+    }
+  ]
+}
