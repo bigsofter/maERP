@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:EventSubscription xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="da802ca6-d923-46b8-a9d6-2b6d4efa218e">
+  <name>ПравкаЗакрытойСменыОтменаПроведения</name>
+  <synonym>
+    <key>ru</key>
+    <value>Правка закрытой смены: отмена проведения</value>
+  </synonym>
+  <synonym>
+    <key>fr</key>
+    <value>Modification d'une session fermée : annulation de la validation</value>
+  </synonym>
+  <synonym>
+    <key>en</key>
+    <value>Closed session change: posting cancellation</value>
+  </synonym>
+  <synonym>
+    <key>es</key>
+    <value>Cambio de un turno cerrado: anulación de la contabilización</value>
+  </synonym>
+  <source>
+    <types>DocumentObject.РасходныйКассовыйОрдер</types>
+    <types>DocumentObject.СписаниеБезналичныхДенежныхСредств</types>
+    <types>DocumentObject.ПоступлениеБезналичныхДенежныхСредств</types>
+    <types>DocumentObject.ПриходныйКассовыйОрдер</types>
+  </source>
+  <event>UndoPosting</event>
+  <handler>CommonModule.НезавершенныеПродажиКассы.ЗавершитьОтменуВЗакрытойСмене</handler>
+</mdclass:EventSubscription>
