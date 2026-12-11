@@ -589,7 +589,11 @@ Function PrintTicket(Док, Spreadsheet) Export
 	|	Doc.Номенклатура КАК Produit,
 	|	Doc.Количество КАК Quantite,
 	//|	Doc.Цена КАК Prix,
-	|	Doc.СуммаСНДС/Doc.Количество КАК Prix,
+	|	ВЫБОР
+	|		КОГДА Doc.Количество = 0
+	|			ТОГДА 0
+	|		ИНАЧЕ Doc.СуммаСНДС / Doc.Количество
+	|	КОНЕЦ КАК Prix,
 	|	Doc.СтавкаНДС КАК TVA,
 	|	Doc.СуммаНДС КАК SommeTVA,
 	|	Doc.СуммаСкидки КАК Remise,
@@ -619,7 +623,11 @@ Function PrintTicket(Док, Spreadsheet) Export
 	|	Doc.Номенклатура,
 	|	Doc.Количество,
 	//|	Doc.Цена,
-	|	Doc.СуммаСНДС/Doc.Количество,
+	|	ВЫБОР
+	|		КОГДА Doc.Количество = 0
+	|			ТОГДА 0
+	|		ИНАЧЕ Doc.СуммаСНДС / Doc.Количество
+	|	КОНЕЦ,
 	|	Doc.СтавкаНДС,
 	|	Doc.СуммаНДС,
 	|	0,

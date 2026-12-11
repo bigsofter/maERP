@@ -241,6 +241,50 @@
       </extInfo>
     </items>
     <items xsi:type="form:FormField">
+      <name>МестоХранения</name>
+      <id>63</id>
+      <titleFont xsi:type="core:FontRef">
+        <font>Style.NormalTextFont</font>
+        <bold>false</bold>
+        <italic>false</italic>
+        <underline>false</underline>
+        <strikeout>false</strikeout>
+        <scale>100</scale>
+      </titleFont>
+      <visible>true</visible>
+      <enabled>true</enabled>
+      <userVisible>
+        <common>true</common>
+      </userVisible>
+      <dataPath xsi:type="form:DataPath">
+        <segments>Список.МестоХранения</segments>
+      </dataPath>
+      <extendedTooltip>
+        <name>МестоХраненияРасширеннаяПодсказка</name>
+        <id>65</id>
+        <type>Label</type>
+        <autoMaxWidth>true</autoMaxWidth>
+        <autoMaxHeight>true</autoMaxHeight>
+        <extInfo xsi:type="form:LabelDecorationExtInfo">
+          <horizontalAlign>Left</horizontalAlign>
+        </extInfo>
+      </extendedTooltip>
+      <contextMenu>
+        <name>МестоХраненияКонтекстноеМеню</name>
+        <id>64</id>
+        <autoFill>true</autoFill>
+      </contextMenu>
+      <type>LabelField</type>
+      <editMode>Enter</editMode>
+      <showInHeader>true</showInHeader>
+      <headerHorizontalAlign>Center</headerHorizontalAlign>
+      <showInFooter>true</showInFooter>
+      <extInfo xsi:type="form:LabelFieldExtInfo">
+        <autoMaxWidth>true</autoMaxWidth>
+        <autoMaxHeight>true</autoMaxHeight>
+      </extInfo>
+    </items>
+    <items xsi:type="form:FormField">
       <name>Сумма</name>
       <id>27</id>
       <titleFont xsi:type="core:FontRef">
@@ -347,6 +391,52 @@
       <showInFooter>true</showInFooter>
       <extInfo xsi:type="form:LabelFieldExtInfo">
         <width>10</width>
+        <autoMaxWidth>true</autoMaxWidth>
+        <autoMaxHeight>true</autoMaxHeight>
+        <horizontalStretch>false</horizontalStretch>
+      </extInfo>
+    </items>
+    <items xsi:type="form:FormField">
+      <name>Комментарий</name>
+      <id>66</id>
+      <titleFont xsi:type="core:FontRef">
+        <font>Style.NormalTextFont</font>
+        <bold>false</bold>
+        <italic>false</italic>
+        <underline>false</underline>
+        <strikeout>false</strikeout>
+        <scale>100</scale>
+      </titleFont>
+      <visible>true</visible>
+      <enabled>true</enabled>
+      <userVisible>
+        <common>true</common>
+      </userVisible>
+      <dataPath xsi:type="form:DataPath">
+        <segments>Список.Комментарий</segments>
+      </dataPath>
+      <extendedTooltip>
+        <name>КомментарийРасширеннаяПодсказка</name>
+        <id>68</id>
+        <type>Label</type>
+        <autoMaxWidth>true</autoMaxWidth>
+        <autoMaxHeight>true</autoMaxHeight>
+        <extInfo xsi:type="form:LabelDecorationExtInfo">
+          <horizontalAlign>Left</horizontalAlign>
+        </extInfo>
+      </extendedTooltip>
+      <contextMenu>
+        <name>КомментарийКонтекстноеМеню</name>
+        <id>67</id>
+        <autoFill>true</autoFill>
+      </contextMenu>
+      <type>LabelField</type>
+      <editMode>Enter</editMode>
+      <showInHeader>true</showInHeader>
+      <headerHorizontalAlign>Center</headerHorizontalAlign>
+      <showInFooter>true</showInFooter>
+      <extInfo xsi:type="form:LabelFieldExtInfo">
+        <width>20</width>
         <autoMaxWidth>true</autoMaxWidth>
         <autoMaxHeight>true</autoMaxHeight>
         <horizontalStretch>false</horizontalStretch>
@@ -1034,6 +1124,7 @@
 	ВТ.Проведен КАК Проведен,
 	ВТ.Контрагент КАК Контрагент,
 	ВТ.МестоХранения КАК МестоХранения,
+	ВТ.Комментарий КАК Комментарий,
 	ВТ.Организация КАК Организация,
 	СУММА(ВТ.Сумма) КАК Сумма,
 	ВТ.ХозяйственнаяОперация КАК ХозяйственнаяОперация,
@@ -1048,6 +1139,7 @@
 		ДокументРеализацияТоваровУслуг.Проведен КАК Проведен,
 		ДокументРеализацияТоваровУслуг.Контрагент КАК Контрагент,
 		ДокументРеализацияТоваровУслуг.МестоХранения КАК МестоХранения,
+		ДокументРеализацияТоваровУслуг.Комментарий КАК Комментарий,
 		ДокументРеализацияТоваровУслуг.Организация КАК Организация,
 		ДокументРеализацияТоваровУслуг.Сумма КАК Сумма,
 		ДокументРеализацияТоваровУслуг.ХозяйственнаяОперация КАК ХозяйственнаяОперация,
@@ -1090,6 +1182,7 @@
 		ВозвратОтПокупателя.Основание.Проведен,
 		ВозвратОтПокупателя.Основание.Контрагент,
 		ВозвратОтПокупателя.Основание.МестоХранения,
+		ВозвратОтПокупателя.Основание.Комментарий,
 		ВозвратОтПокупателя.Основание.Организация,
 		-ЕСТЬNULL(ВозвратОтПокупателя.Сумма, 0),
 		ВозвратОтПокупателя.Основание.ХозяйственнаяОперация,
@@ -1126,6 +1219,7 @@
 	ВТ.ПометкаУдаления,
 	ВТ.Организация,
 	ВТ.МестоХранения,
+	ВТ.Комментарий,
 	ВТ.ХозяйственнаяОперация,
 	ВТ.Проведен,
 	ВТ.Контрагент,

@@ -73,10 +73,26 @@ shoot() {  # shoot <файл-сигнал> <png>
 			2>/dev/null
 		sleep 4
 	done
+	# Окно ставится в левый верхний угол: после смены размера оно уходило за край экрана ВМ (снимки 2.0.19.10).
+	osascript -e "tell application \"System Events\" to tell (first process whose unix id is $pid) to set position of window 1 to {0, 40}" \
+		2>/dev/null
 	osascript -e "tell application \"System Events\" to tell (first process whose unix id is $pid) to set size of window 1 to {${UITEST_SHOT_SIZE:-1500, 900}}" \
 		2>/dev/null
 	sleep "${UITEST_SHOT_WAIT:-3}"
+	# После смены размера клиент 8.5 перерисовывал окно не целиком (поверх формы оставались куски прежней раскладки,
+	# снимки 2.0.19.10): размер покачивается на точку и возвращается - окно перерисовывается полностью.
+	osascript -e "tell application \"System Events\" to tell (first process whose unix id is $pid) to set size of window 1 to {${UITEST_SHOT_SIZE:-1500, 900}}" \
+		-e "tell application \"System Events\" to tell (first process whose unix id is $pid) to set size of window 1 to {1400, 800}" \
+		2>/dev/null
+	sleep 3
+	osascript -e "tell application \"System Events\" to tell (first process whose unix id is $pid) to set size of window 1 to {${UITEST_SHOT_SIZE:-1500, 900}}" \
+		2>/dev/null
+	sleep 4
 	best="$("$WORK/wins" | awk -v p="$pid" '$2==p && $3==0 {print $4*$5, $1}' | sort -rn | head -1 | cut -d' ' -f2)"
+	if [ -n "${UITEST_SHOT_DIAG:-}" ]; then  # разбор пустого снимка: все окна 1С и весь экран рядом со снимком окна
+		{ echo "pid=$pid best=$best"; "$WORK/wins"; } > "${2%.png}-wins.txt"
+		screencapture -x "${2%.png}-screen.png"
+	fi
 	[ -n "$best" ] && screencapture -x -o -l"$best" "$2" && echo "Снимок: $2"
 }
 build_epf() {  # build_epf <имя> <сборщик> <модуль>

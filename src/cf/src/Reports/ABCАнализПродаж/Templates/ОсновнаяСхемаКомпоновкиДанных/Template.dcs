@@ -475,7 +475,7 @@
 	</calculatedField>
 	<calculatedField>
 		<dataPath>СредняяЦена</dataPath>
-		<expression>Сумма / Количество</expression>
+		<expression>ВЫБОР КОГДА Количество = 0 ТОГДА 0 ИНАЧЕ Выручка / Количество КОНЕЦ</expression>
 		<title xsi:type="v8:LocalStringType">
 			<v8:item>
 				<v8:lang>ru</v8:lang>
@@ -615,6 +615,10 @@
 	<totalField>
 		<dataPath>Количество</dataPath>
 		<expression>Сумма(Количество)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>СредняяЦена</dataPath>
+		<expression>ВЫБОР КОГДА Сумма(Количество) = 0 ТОГДА 0 ИНАЧЕ Сумма(Выручка) / Сумма(Количество) КОНЕЦ</expression>
 	</totalField>
 	<totalField>
 		<dataPath>Прибыль</dataPath>

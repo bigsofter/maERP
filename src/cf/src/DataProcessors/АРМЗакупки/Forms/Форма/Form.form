@@ -3103,6 +3103,68 @@
                 <autoMaxHeight>true</autoMaxHeight>
               </extInfo>
             </items>
+            <items xsi:type="form:FormField">
+              <name>СписокПоступленийКомментарий</name>
+              <id>696</id>
+              <title>
+                <key>ru</key>
+                <value>Комментарий</value>
+              </title>
+              <title>
+                <key>fr</key>
+                <value>Commentaire</value>
+              </title>
+              <title>
+                <key>en</key>
+                <value>Comment</value>
+              </title>
+              <title>
+                <key>es</key>
+                <value>Comentario</value>
+              </title>
+              <titleFont xsi:type="core:FontRef">
+                <font>Style.NormalTextFont</font>
+                <bold>false</bold>
+                <italic>false</italic>
+                <underline>false</underline>
+                <strikeout>false</strikeout>
+                <scale>100</scale>
+              </titleFont>
+              <visible>true</visible>
+              <enabled>true</enabled>
+              <userVisible>
+                <common>true</common>
+              </userVisible>
+              <dataPath xsi:type="form:DataPath">
+                <segments>СписокПоступлений.Комментарий</segments>
+              </dataPath>
+              <extendedTooltip>
+                <name>СписокПоступленийКомментарийРасширеннаяПодсказка</name>
+                <id>697</id>
+                <type>Label</type>
+                <autoMaxWidth>true</autoMaxWidth>
+                <autoMaxHeight>true</autoMaxHeight>
+                <extInfo xsi:type="form:LabelDecorationExtInfo">
+                  <horizontalAlign>Left</horizontalAlign>
+                </extInfo>
+              </extendedTooltip>
+              <contextMenu>
+                <name>СписокПоступленийКомментарийКонтекстноеМеню</name>
+                <id>698</id>
+                <autoFill>true</autoFill>
+              </contextMenu>
+              <type>LabelField</type>
+              <editMode>Enter</editMode>
+              <showInHeader>true</showInHeader>
+              <headerHorizontalAlign>Left</headerHorizontalAlign>
+              <showInFooter>true</showInFooter>
+              <extInfo xsi:type="form:LabelFieldExtInfo">
+                <width>20</width>
+                <autoMaxWidth>true</autoMaxWidth>
+                <autoMaxHeight>true</autoMaxHeight>
+                <horizontalStretch>false</horizontalStretch>
+              </extInfo>
+            </items>
             <changeRowSet>false</changeRowSet>
             <changeRowOrder>false</changeRowOrder>
             <autoMaxWidth>true</autoMaxWidth>
@@ -11937,7 +11999,8 @@
 			ТОГДА &amp;СтатусПроведен
 		ИНАЧЕ &amp;СтатусЧерновик
 	КОНЕЦ КАК Статус,
-	Док.Ответственный КАК Ответственный
+	Док.Ответственный КАК Ответственный,
+	ВЫРАЗИТЬ(Док.Комментарий КАК СТРОКА(255)) КАК Комментарий
 ИЗ
 	Документ.ПоступлениеТоваровУслуг КАК Док
 ГДЕ
@@ -11982,7 +12045,8 @@
 			ТОГДА &amp;СтатусПроведен
 		ИНАЧЕ &amp;СтатусЧерновик
 	КОНЕЦ КАК Статус,
-	Док.Ответственный КАК Ответственный
+	Док.Ответственный КАК Ответственный,
+	ВЫРАЗИТЬ(Док.Комментарий КАК СТРОКА(255)) КАК Комментарий
 ИЗ
 	Документ.ПриходныйОрдер КАК Док
 ГДЕ

@@ -10,6 +10,32 @@
 Макет ведётся от последней публикации CF: секции всех сборок релиза лежат здесь
 одновременно, окно «Что нового» показывает их целиком (docs/RELEASING.md).
 
+## 2.0.19.10
+
+### ru
+- Нумерация документов: шаблон номера можно сменить, даже если в году уже есть номера с тем же началом (например, PPYYNNNNNNN на PPYYYYNNNN для поступлений): серия продолжается после наибольшего своего номера, а в колонке «Состояние серии» видно, с какого номера она продолжится, в том числе у платёжных документов банковского обмена.
+- Списки и окна выбора складских документов (продажи, поступления, возвраты, налоговые накладные, перемещения, списания, оприходования, пересчёты, ордера и другие) сразу показывают склад и комментарий - комментарий последней узкой колонкой, в том числе в мобильных списках, в окне выбора чека кассы и в списке поступлений рабочего места закупок; в списке возвратов от покупателя добавлены клиент и склад.
+- Поступление и оприходование со строкой «сумма есть, количество 0», пришедшие загрузкой или перепроведением, проводятся: программа предупреждает «Строка N: сумма без количества - проверьте», а в последнюю цену поставщика такие строки не попадают. При ручном вводе количество в строке по-прежнему обязательно.
+- Печать чека продажи и акта списания со строкой без количества больше не падает с ошибкой «Деление на 0»; в отчёте «ABC-анализ продаж» поле «Средняя цена» считается по выручке и при нулевом количестве показывает 0.
+
+### fr
+- Numérotation des documents : le modèle de numéro peut être changé même si l'année a déjà des numéros commençant pareil (par exemple PPYYNNNNNNN en PPYYYYNNNN pour les achats) : la série continue après son plus grand numéro, et la colonne « État de la série » indique à partir de quel numéro elle continuera, y compris pour les documents de paiement de l'échange bancaire.
+- Les listes et fenêtres de choix des documents de stock (ventes, achats, retours, factures fiscales, transferts, sorties, entrées, inventaires, bons et autres) affichent d'emblée l'entrepôt et le commentaire - le commentaire en dernière colonne, étroite, y compris dans les listes mobiles, la fenêtre de choix du ticket de caisse et la liste des réceptions du poste achats ; la liste des retours du client affiche aussi le client et l'entrepôt.
+- Un achat ou une entrée de marchandises avec une ligne « montant sans quantité », arrivé par chargement ou revalidation, se valide : le programme avertit « Ligne N : montant sans quantité - vérifiez », et ces lignes n'entrent pas dans le dernier prix fournisseur. En saisie manuelle, la quantité de la ligne reste obligatoire.
+- L'impression du ticket de vente et de l'acte de sortie avec une ligne sans quantité ne tombe plus en erreur « Division par 0 » ; dans le rapport « Analyse ABC des ventes », le champ « Prix moyen » est calculé sur le chiffre d'affaires et affiche 0 pour une quantité nulle.
+
+### en
+- Document numbering: the number template can be changed even if the year already has numbers with the same start (for example PPYYNNNNNNN to PPYYYYNNNN for purchases): the series continues after its highest number, and the «Series status» column shows the number it will continue from, including bank exchange payment documents.
+- Lists and selection windows of stock documents (sales, purchases, returns, tax invoices, transfers, write-offs, stock entries, counts, orders and others) show the warehouse and the comment by default - the comment as the last, narrow column, including the mobile lists, the cash receipt selection window and the receipts list of the purchasing workplace; the customer return list also shows the customer and the warehouse.
+- A purchase or stock entry with an «amount but no quantity» line that arrives by loading or reposting is posted: the program warns «Line N: amount without quantity - check it», and such lines do not go into the last supplier price. In manual entry the line quantity is still required.
+- Printing a sales receipt or write-off act with a line without quantity no longer fails with «Division by 0»; in the «ABC sales analysis» report the «Average price» field is calculated from revenue and shows 0 for a zero quantity.
+
+### es
+- Numeración de documentos: la plantilla de número se puede cambiar aunque el año ya tenga números con el mismo inicio (por ejemplo PPYYNNNNNNN a PPYYYYNNNN para las compras): la serie continúa tras su mayor número, y la columna «Estado de la serie» muestra desde qué número continuará, también en los documentos de pago del intercambio bancario.
+- Las listas y ventanas de selección de documentos de almacén (ventas, compras, devoluciones, facturas fiscales, traslados, bajas, altas, recuentos, órdenes y otros) muestran de entrada el almacén y el comentario - el comentario como última columna, estrecha, también en las listas móviles, en la ventana de selección del ticket de caja y en la lista de recepciones del puesto de compras; la lista de devoluciones de cliente también muestra el cliente y el almacén.
+- Una compra o un alta de stock con una línea «importe sin cantidad», llegada por carga o recontabilización, se contabiliza: el programa avisa «Línea N: importe sin cantidad: revíselo», y esas líneas no entran en el último precio del proveedor. En la entrada manual la cantidad de la línea sigue siendo obligatoria.
+- La impresión del ticket de venta y del acta de baja con una línea sin cantidad ya no falla con «División por 0»; en el informe «Análisis ABC de ventas» el campo «Precio medio» se calcula sobre los ingresos y muestra 0 con cantidad cero.
+
 ## 2.0.19.9
 
 ### ru
