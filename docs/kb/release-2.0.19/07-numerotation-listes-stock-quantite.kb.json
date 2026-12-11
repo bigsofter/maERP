@@ -1,0 +1,163 @@
+{
+ "format": "kb-instruction/v1",
+ "instruction": {
+  "title": "maERP 2.0.19 : modèle de numéro, entrepôt et commentaire dans les listes, lignes sans quantité",
+  "program": "maERP",
+  "process": "Achats et stock",
+  "audience_hint": "user",
+  "lang": "fr",
+  "doc_date": "2026-12-10",
+  "scope": "template",
+  "summary": "— Le modèle de numéro d'un document peut être changé même si l'année a déjà des numéros qui commencent pareil : la série continue après son plus grand numéro.\n— La colonne « État de la série » indique à partir de quel numéro la série continuera, y compris pour les paiements de l'échange bancaire.\n— Les listes et fenêtres de choix des documents de stock affichent l'entrepôt et le commentaire ; la liste des retours du client affiche aussi le client.\n— Un achat ou une réception de marchandises avec une ligne « montant sans quantité » se valide avec un avertissement ; cette ligne n'entre pas dans le dernier prix fournisseur.",
+  "service_object_type_code": "maERP"
+ },
+ "blocks": [
+  {
+   "kind": "overview",
+   "meta": {
+    "lede": "Trois améliorations du quotidien : changer le modèle de numéro sans blocage, voir l'entrepôt et le commentaire directement dans les listes, et ne plus tomber en erreur sur une ligne avec un montant mais sans quantité.",
+    "status": "maERP 2.0.19.10",
+    "kv": {
+     "qui": "administrateur (numérotation), tous les utilisateurs (listes)",
+     "où": "Paramètres du programme → Numérotation des documents ; listes des documents de stock",
+     "réglage": "aucun"
+    }
+   },
+   "items": [
+    {
+     "value": "0",
+     "label": "refus « début de numéro occupé » pour les documents sans paire"
+    },
+    {
+     "value": "21",
+     "label": "listes de documents de stock avec entrepôt et commentaire"
+    }
+   ]
+  },
+  {
+   "kind": "concept",
+   "title": "Numérotation : la série continue",
+   "items": [
+    {
+     "body": "Exemple : les achats sont numérotés BR26… (modèle PPYYNNNNNNN). L'administrateur passe au modèle PPYYYYNNNN : le réglage s'enregistre et l'achat suivant reçoit BR20260001. S'il revient plus tard à un modèle déjà utilisé cette année, la série reprend après son plus grand numéro, sans doublon."
+    },
+    {
+     "body": "La colonne « État de la série » indique « La série continuera au numéro … » : vérifiez-la avant d'enregistrer le réglage.",
+     "tone": "info"
+    }
+   ]
+  },
+  {
+   "kind": "section",
+   "title": "Changer le modèle de numéro",
+   "blocks": [
+    {
+     "kind": "user_guide",
+     "title": "Passer à l'année sur quatre chiffres",
+     "meta": {
+      "where": "Paramètres du programme → Numérotation des documents"
+     },
+     "items": [
+      {
+       "title": "Trouvez la ligne du document",
+       "body": "Par exemple « Achat »."
+      },
+      {
+       "title": "Changez le « Modèle de numéro »",
+       "body": "Par exemple PPYYYYNNNN au lieu de PPYYNNNNNNN. La colonne « Exemple de numéro » montre le nouveau format."
+      },
+      {
+       "title": "Regardez « État de la série »",
+       "body": "Elle indique à partir de quel numéro la série continuera cette année."
+      },
+      {
+       "title": "Enregistrez",
+       "body": "Les documents déjà enregistrés gardent leurs numéros ; les nouveaux suivent le nouveau modèle."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "section",
+   "title": "Entrepôt et commentaire dans les listes",
+   "blocks": [
+    {
+     "kind": "concept",
+     "title": "Ce qui change",
+     "items": [
+      {
+       "body": "Les listes des achats, ventes, retours, factures fiscales, transferts, sorties et réceptions de marchandises, inventaires, reclassements, bons de réception et de sortie, sous-traitance et production montrent les colonnes « Entrepôt » et « Commentaire » dès l'ouverture, ainsi que leurs fenêtres de choix, les listes sur mobile, la fenêtre de choix du ticket à la caisse et la liste des réceptions du poste achats. Le commentaire est la dernière colonne, étroite ; élargissez-la pour lire un texte long."
+      },
+      {
+       "body": "La liste des retours du client affiche aussi le client et l'entrepôt.",
+       "tone": "info"
+      },
+      {
+       "body": "Si vous aviez déjà réglé vous-même les colonnes d'une liste, votre réglage reste : pour revenir à l'affichage standard, rétablissez les réglages standard de la forme depuis le menu « Plus » de la liste.",
+       "tone": "info"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "section",
+   "title": "Ligne avec un montant mais sans quantité",
+   "blocks": [
+    {
+     "kind": "concept",
+     "title": "Ce que fait le programme",
+     "items": [
+      {
+       "body": "Un achat ou une réception de marchandises chargé d'une autre base ou revalidé peut contenir une ligne avec un montant et une quantité 0. Le document se valide ; le programme affiche « Ligne N : montant sans quantité - vérifiez ». Le dernier prix fournisseur ne prend que les lignes avec une quantité."
+      },
+      {
+       "body": "Saisie à la main, une ligne sans quantité est toujours refusée à la validation : la quantité est obligatoire.",
+       "tone": "info"
+      },
+      {
+       "body": "L'impression du ticket de vente, de l'acte de sortie et la validation d'un reclassement avec une ligne sans quantité ne tombent plus en erreur « Division par 0 ».",
+       "tone": "info"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "checks",
+   "title": "Vérifier",
+   "items": [
+    {
+     "title": "Administrateur : modèle de l'achat PPYYNNNNNNN → PPYYYYNNNN",
+     "where": "Paramètres du programme → Numérotation des documents",
+     "expect": "le réglage s'enregistre ; « État de la série » : « La série continuera au numéro BR<année>0001 »"
+    },
+    {
+     "title": "Ouvrir la liste des achats",
+     "where": "Achats",
+     "expect": "colonnes « Entrepôt » et « Commentaire » visibles, le commentaire en dernier"
+    },
+    {
+     "title": "Ouvrir la liste des retours du client",
+     "where": "Retours du client",
+     "expect": "colonnes client, entrepôt et commentaire visibles"
+    }
+   ]
+  },
+  {
+   "kind": "faq",
+   "title": "Questions fréquentes",
+   "items": [
+    {
+     "title": "Je ne vois toujours pas l'entrepôt dans ma liste",
+     "body": "Vos réglages personnels de la liste priment : rétablissez les réglages standard de la forme depuis le menu « Plus » de la liste."
+    },
+    {
+     "title": "Le message « montant sans quantité » apparaît à la revalidation",
+     "body": "Ouvrez la ligne indiquée : saisissez la quantité réelle ou supprimez la ligne si le montant est une erreur, puis validez de nouveau."
+    }
+   ]
+  }
+ ]
+}
