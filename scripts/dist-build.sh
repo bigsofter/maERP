@@ -5,8 +5,10 @@
 # Без списка предыдущих версий CFU строится от всех maERP-*.cf, лежащих в каталоге
 # поставок (опубликованные релизы и сборки, переданные на тест): клиент с любой из них
 # обновится одним файлом.
-# База берётся из DIST_IB, по умолчанию build/ib. Когда база занята конфигуратором или
-# агентом EDT, собираем от копии: cp build/ib/1Cv8.1CD build/ib-dist/ и DIST_IB=build/ib-dist.
+# База берётся из DIST_IB, по умолчанию build/ib-dist - своя база поставки, не база EDT владельца (та бывает на старой
+# версии). Перед сборкой: bash scripts/ib-sync.sh build/ib-dist. Сборка отказывает, если отметка базы (IB/.srchash, её
+# ставит ib-sync.sh) не совпадает с текущим деревом src/cf: CFU 2.0.19.8 ушёл из старой базы с конфигурацией 2.0.18.4 и
+# обрезал номера документов (тикет 2607112).
 # База с пользователями: логин и пароль - через переменные окружения DIST_USER и DIST_PWD
 # (по умолчанию берутся SMOKE_USER / SMOKE_PWD), в файлы и логи они не попадают.
 source "$(dirname "${BASH_SOURCE[0]}")/env.sh"
@@ -21,7 +23,13 @@ if [ -z "${GATE_OVERRIDE:-}" ] && ! bash "$(dirname "${BASH_SOURCE[0]}")/gate.sh
 	exit 1
 fi
 
-IB="${DIST_IB:-$IB_BUILD}"
+IB="${DIST_IB:-$BUILD/ib-dist}"
+TREE="$("$(dirname "${BASH_SOURCE[0]}")/srchash.sh")"
+if [ "$(cat "$IB/.srchash" 2>/dev/null)" != "$TREE" ]; then
+	echo "Поставка $VERSION не собрана: база $IB загружена не из текущего дерева src/cf ($TREE)." >&2
+	echo "Сначала: bash scripts/ib-sync.sh $IB" >&2
+	exit 1
+fi
 LOG="$BUILD/dist-build.log"
 mkdir -p "$DIST"
 

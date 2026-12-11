@@ -14,8 +14,7 @@ maERP — тиражное решение, поэтому поставка со�
 ## Сборка
 
 ```bash
-scripts/edt-export.sh                    # EDT-проект -> build/xml
-scripts/xml-load.sh                      # build/xml  -> база сборки
+bash scripts/ib-sync.sh build/ib-dist    # src/cf -> XML -> база поставки, с отметкой дерева
 scripts/dist-build.sh 1.1.0 \
   build/dist/maERP-1.0.0.cf \
   build/dist/maERP-1.0.1.cf              # CF + CFU с указанных версий
