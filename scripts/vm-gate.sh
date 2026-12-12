@@ -20,6 +20,26 @@ VM_ROOT="${MAERP_VM_ROOT:-/Users/admin/maerp}"
 # клавиш) - сторож диалога лицензии под ролью без них не работает; агенту tart exec они не выданы.
 SSH_KEY="${MAERP_VM_KEY:-$HOME/.ssh/maerp_vm_ed25519}"
 SSH_OPTS=(-i "$SSH_KEY" -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile="$BUILD/vm/known_hosts")
+# Одна ВМ на все рабочие копии (параллельные сессии в git worktree, у каждой своя папка MAERP_VM_ROOT): выгрузка EDT,
+# гейт и прогоны с окнами 1С - по очереди. Блокировка - каталог на хосте (mkdir атомарен) с PID владельца; каталог
+# умершего владельца снимается. Ждущий прогон пишет, чей прогон идёт, и проверяет каждые 30 секунд.
+LOCK_DIR="${MAERP_VM_LOCK:-$HOME/.cache/maerp-vm.lock}"
+mkdir -p "$(dirname "$LOCK_DIR")"
+until mkdir "$LOCK_DIR" 2>/dev/null; do
+	OWNER=$(cat "$LOCK_DIR/pid" 2>/dev/null)
+	if [ -n "$OWNER" ] && ! kill -0 "$OWNER" 2>/dev/null; then
+		rm -rf "$LOCK_DIR"
+		continue
+	fi
+	if [ -z "${LOCK_SAID:-}" ]; then
+		echo "== ВМ занята прогоном PID ${OWNER:-?} ($(cat "$LOCK_DIR/root" 2>/dev/null)) - жду =="
+		LOCK_SAID=1
+	fi
+	sleep 30
+done
+echo $$ > "$LOCK_DIR/pid"
+echo "$ROOT -> ${MAERP_VM_ROOT:-/Users/admin/maerp}" > "$LOCK_DIR/root"
+trap 'rm -rf "$LOCK_DIR"' EXIT
 command -v tart >/dev/null || { echo "Нет tart (ВМ не подготовлена)" >&2; exit 1; }
 [ -n "${SMOKE_USER:-}" ] && [ -n "${SMOKE_PWD:-}" ] || { echo "SMOKE_USER/SMOKE_PWD не заданы" >&2; exit 1; }
 mkdir -p "$BUILD/vm"
