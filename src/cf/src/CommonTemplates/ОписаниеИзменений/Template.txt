@@ -10,6 +10,24 @@
 Макет ведётся от последней публикации CF: секции всех сборок релиза лежат здесь
 одновременно, окно «Что нового» показывает их целиком (docs/RELEASING.md).
 
+## 2.0.19.11
+
+### ru
+- Касса и продажи: на складе с контролем минимальной цены «Не ниже вида цен», если у товара нет цены этого вида, порогом становится текущая цена продажи - ниже неё продавец цену не снизит. В редакторе строки кассы «Prix (min)» снова показывает минимум и продавцу, проверка чека при «Valider» и проведение продажи ниже цены продажи отказывают, в том числе налоговый документ на основаниях. Пользователи с ролью «Продажа ниже минимальной цены» и администратор продают ниже, как раньше. Если у товара нет и цены продажи - как раньше, только предупреждение. Склады «Не ниже себестоимости» работают без изменений.
+- Касса: окно печати «Avoir» после возврата открывается только при включённой настройке «Imprimer le BL» - так же, как BL после продажи; чек возврата печатается как раньше, «Avoir» можно напечатать из списка возвратов.
+
+### fr
+- Caisse et ventes : dans un entrepôt avec contrôle du prix minimal « Pas en dessous du type de prix », si l'article n'a pas de prix de ce type, le seuil devient le prix de vente actuel - le vendeur ne peut pas descendre en dessous. Dans l'éditeur de ligne de la caisse, « Prix (min) » montre de nouveau le minimum, y compris au vendeur ; la vérification du ticket à « Valider » et la validation refusent une vente sous le prix de vente, y compris le document fiscal sur bases. Les utilisateurs avec le rôle « Vente en dessous du prix minimal » et l'administrateur vendent en dessous, comme avant. Si l'article n'a pas non plus de prix de vente - comme avant, seulement un avertissement. Les entrepôts « Pas en dessous du coût » fonctionnent sans changement.
+- Caisse : la fenêtre d'impression « Avoir » après un remboursement ne s'ouvre que si le réglage « Imprimer le BL » est activé - comme le BL après une vente ; le ticket de remboursement s'imprime comme avant, l'« Avoir » s'imprime depuis la liste des retours.
+
+### en
+- Cash register and sales: in a warehouse with the minimum price check «Not below price type», if the item has no price of that type, the current sale price becomes the threshold - the seller cannot go below it. In the cash register line editor «Prix (min)» shows the minimum again, also to the seller; the receipt check at «Valider» and posting refuse a sale below the sale price, including a tax document based on sales. Users with the «Sale below minimum price» role and the administrator sell below it, as before. If the item has no sale price either - as before, only a warning. «Not below cost» warehouses work unchanged.
+- Cash register: the «Avoir» print window after a refund opens only when the «Imprimer le BL» setting is on - just like the BL after a sale; the refund receipt is printed as before, and the «Avoir» can be printed from the returns list.
+
+### es
+- Caja y ventas: en un almacén con control de precio mínimo «No por debajo del tipo de precio», si el artículo no tiene precio de ese tipo, el umbral pasa a ser el precio de venta actual - el vendedor no puede bajar de él. En el editor de línea de la caja «Prix (min)» vuelve a mostrar el mínimo, también al vendedor; la verificación del ticket al pulsar «Valider» y la contabilización rechazan una venta por debajo del precio de venta, también el documento fiscal sobre bases. Los usuarios con el rol «Venta por debajo del precio mínimo» y el administrador venden por debajo, como antes. Si el artículo tampoco tiene precio de venta - como antes, solo un aviso. Los almacenes «No por debajo del coste» funcionan sin cambios.
+- Caja: la ventana de impresión «Avoir» tras una devolución solo se abre con el ajuste «Imprimer le BL» activado - igual que el BL tras una venta; el ticket de devolución se imprime como antes, y el «Avoir» se imprime desde la lista de devoluciones.
+
 ## 2.0.19.10
 
 ### ru

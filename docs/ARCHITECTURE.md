@@ -16,7 +16,7 @@
 | Журналы документов | `DocumentJournals` | 2 | 1 | 130 |
 | Перечисления | `Enums` | 100 | 8 | 117 |
 | Отчёты | `Reports` | 71 | 91 | 20843 |
-| Обработки | `DataProcessors` | 28 | 121 | 111991 |
+| Обработки | `DataProcessors` | 28 | 121 | 112204 |
 | Регистры накопления | `AccumulationRegisters` | 22 | 22 | 13917 |
 | Регистры сведений | `InformationRegisters` | 67 | 67 | 5533 |
 | Регистры бухгалтерии | `AccountingRegisters` | 1 | 4 | 465 |
@@ -30,7 +30,7 @@
 | Критерии отбора | `FilterCriteria` | 1 | 2 | 217 |
 | Функциональные опции | `FunctionalOptions` | 29 | 0 | 0 |
 | Параметры функциональных опций | `FunctionalOptionsParameters` | 2 | 0 | 0 |
-| Общие модули | `CommonModules` | 128 | 127 | 111005 |
+| Общие модули | `CommonModules` | 128 | 127 | 111349 |
 | Общие формы | `CommonForms` | 15 | 15 | 3540 |
 | Общие команды | `CommonCommands` | 10 | 10 | 221 |
 | Группы команд | `CommandGroups` | 4 | 0 | 0 |
@@ -44,7 +44,7 @@
 | Роли | `Roles` | 30 | 0 | 0 |
 | Элементы стиля | `StyleItems` | 16 | 0 | 0 |
 | Стили | `Styles` | 1 | 0 | 0 |
-| **Всего** |  | **938** | **915** | **349339** |
+| **Всего** |  | **938** | **915** | **349896** |
 
 ## Подсистемы верхнего уровня
 
@@ -240,7 +240,7 @@
 
 | № | Строк | Файл |
 |---:|---:|---|
-| 1 | 47005 | `src/cf/src/DataProcessors/ТестыДокументов/ManagerModule.bsl` |
+| 1 | 47192 | `src/cf/src/DataProcessors/ТестыДокументов/ManagerModule.bsl` |
 | 2 | 13497 | `src/cf/src/DataProcessors/АРМПроизводство/ManagerModule.bsl` |
 | 3 | 6145 | `src/cf/src/CommonModules/МенеджерОборудованияКлиент/Module.bsl` |
 | 4 | 5533 | `src/cf/src/DataProcessors/АРМЗакупки/ManagerModule.bsl` |
@@ -259,7 +259,7 @@
 | 17 | 3334 | `src/cf/src/CommonModules/БухгалтерскиеОтчеты/Module.bsl` |
 | 18 | 3274 | `src/cf/src/CommonModules/ПодключаемоеОборудованиеУниверсальныйДрайверАсинхронноКлиент/Module.bsl` |
 | 19 | 3041 | `src/cf/src/CommonModules/ПодключаемоеОборудованиеУниверсальныйДрайверКлиент/Module.bsl` |
-| 20 | 2993 | `src/cf/src/DataProcessors/VentesEnDetail/Forms/Form/Module.bsl` |
+| 20 | 2996 | `src/cf/src/DataProcessors/VentesEnDetail/Forms/Form/Module.bsl` |
 | 21 | 2889 | `src/cf/src/DataProcessors/АРМЗакупки/Forms/Форма/Module.bsl` |
 | 22 | 2744 | `src/cf/src/CommonModules/ЗагрузкаИзФайла/Module.bsl` |
 | 23 | 2742 | `src/cf/src/AccumulationRegisters/СебестоимостьПродаж/ManagerModule.bsl` |
@@ -319,7 +319,7 @@ privileged, global). Описание — первая строка коммен
 | `КомандыТабличныхЧастейВызовСервера` | server, serverCall | 79 | — |
 | `КомандыТабличныхЧастейКлиент` | clientManagedApplication | 63 | — |
 | `КомпоновкаДанныхКлиентСервер` | server, clientManagedApplication | 137 | Копирует элементы из одной коллекции в другую |
-| `КонтрольЦенПродажи` | server | 1355 | — |
+| `КонтрольЦенПродажи` | server | 1699 | — |
 | `МенеджерОборудованияВызовСервера` | server, serverCall | 5228 | — |
 | `МенеджерОборудованияВызовСервераПереопределяемый` | server, serverCall | 1042 | — |
 | `МенеджерОборудованияКлиент` | clientManagedApplication | 6145 | — |
@@ -454,13 +454,13 @@ Read или View равно true. RLS и права на реквизиты не
 
 | Обработка | Синоним | Форма | Модуль | Form.form |
 |---|---|---|---:|---:|
-| `VentesEnDetail` | Рабочее место кассира (РМК) | `Form` | 2993 | 8361 |
+| `VentesEnDetail` | Рабочее место кассира (РМК) | `Form` | 2996 | 8361 |
 | `VentesEnDetail` | Рабочее место кассира (РМК) | `FormRemise` | 10 | 245 |
 | `VentesEnDetail` | Рабочее место кассира (РМК) | `ФормаВводаЧисла` | 433 | 3269 |
 | `VentesEnDetail` | Рабочее место кассира (РМК) | `ФормаИзбранного` | 335 | 129 |
 | `VentesEnDetail` | Рабочее место кассира (РМК) | `ФормаПараметровЧека` | 34 | 824 |
 | `VentesEnDetail` | Рабочее место кассира (РМК) | `ФормаПростойОплаты` | 363 | 3240 |
-| `VentesEnDetail` | Рабочее место кассира (РМК) | `ФормаРедактированияСтроки` | 595 | 4325 |
+| `VentesEnDetail` | Рабочее место кассира (РМК) | `ФормаРедактированияСтроки` | 618 | 4325 |
 | `VentesEnDetail` | Рабочее место кассира (РМК) | `ФормаСложнойОплаты` | 952 | 7843 |
 | `АРМЗакупки` | Рабочее место закупок | `Форма` | 2889 | 14957 |
 | `АРМПроизводство` | Рабочее место производства | `ЗаполнениеПередачи` | 162 | 1149 |
