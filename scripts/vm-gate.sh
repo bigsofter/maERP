@@ -57,7 +57,10 @@ to_vm() { rsync -a --delete -e "$RSYNC_SSH" "$@"; }
 
 # Проект (с .git - отпечаток дерева src/cf считает git) без build/; из build/ - только нужное прогону.
 vmssh mkdir -p "$VM_ROOT/build/gate" "$VM_ROOT/build/vm" "$VM_ROOT/build/uitest"
-to_vm --exclude=/build/ "$ROOT/" "$HOST:$VM_ROOT/" || { echo "Копирование проекта в ВМ не прошло" >&2; exit 1; }
+# Журналы ссылок и служебные папки worktree не копируются: параллельная сессия в git worktree меняет их во время
+# копирования (rsync падал «No such file», 2026-12-12), а отпечатку дерева они не нужны.
+to_vm --exclude=/build/ --exclude=/.git/logs/ --exclude=/.git/worktrees/ "$ROOT/" "$HOST:$VM_ROOT/" \
+	|| { echo "Копирование проекта в ВМ не прошло" >&2; exit 1; }
 to_vm "$BUILD/uitest/" "$HOST:$VM_ROOT/build/uitest/"
 [ -f "$BUILD/gate/role-users.env" ] && to_vm "$BUILD/gate/role-users.env" "$HOST:$VM_ROOT/build/gate/"
 [ -f "$BUILD/gate-stamps.txt" ] && to_vm "$BUILD/gate-stamps.txt" "$HOST:$VM_ROOT/build/"
