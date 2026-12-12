@@ -1,0 +1,97 @@
+{
+  "format": "kb-instruction/v1",
+  "instruction": {
+    "title": "maERP 2.0.19 : seuil de l'entrepôt sans prix du type, Avoir après un remboursement",
+    "program": "maERP",
+    "process": "Caisse et ventes",
+    "audience_hint": "user",
+    "lang": "fr",
+    "doc_date": "2026-12-11",
+    "scope": "template",
+    "summary": "— Dans un entrepôt « Pas en dessous du type de prix », si l'article n'a pas de prix de ce type, le seuil devient le prix de vente actuel : le vendeur ne peut pas descendre en dessous.\n— « Prix (min) » s'affiche de nouveau dans l'éditeur de ligne de la caisse, y compris pour le vendeur.\n— Le rôle « Vente en dessous du prix minimal » et l'administrateur vendent en dessous, comme avant.\n— La fenêtre « Avoir » après un remboursement ne s'ouvre que si « Imprimer le BL » est activé.",
+    "service_object_type_code": "maERP"
+  },
+  "blocks": [
+    {
+      "kind": "overview",
+      "meta": {
+        "lede": "Deux corrections de la caisse : un article sans prix du type de l'entrepôt ne peut plus être vendu à n'importe quel prix, et l'impression « Avoir » suit le même réglage que le BL.",
+        "status": "maERP 2.0.19.11",
+        "kv": {
+          "qui": "vendeurs, caissiers, administrateur",
+          "où": "Caisse (éditeur de ligne « Modifier », « Valider », remboursement) ; ventes",
+          "réglage": "contrôle du prix minimal de l'entrepôt ; « Imprimer le BL »"
+        }
+      },
+      "items": [
+        {"value": "3", "label": "endroits avec la même règle : éditeur de ligne, « Valider », validation de la vente"},
+        {"value": "1", "label": "réglage pour le BL et l'Avoir : « Imprimer le BL »"}
+      ]
+    },
+    {
+      "kind": "concept",
+      "title": "Seuil de l'entrepôt quand l'article n'a pas de prix du type",
+      "items": [
+        {"body": "Exemple : l'entrepôt contrôle le prix minimal « Pas en dessous du type de prix » avec le type « Prix gros ». Un article n'a pas de prix « Prix gros », son prix de vente est 4 700. Avant cette version, le champ « Prix (min) » restait vide et le vendeur pouvait vendre à n'importe quel prix. Maintenant le seuil est le prix de vente actuel, 4 700 : le vendeur ne descend pas en dessous, il peut monter."},
+        {"body": "Le prix de vente est celui que la caisse met dans le ticket : le type de prix de vente de l'entrepôt, à défaut « Prix de détail ». Dans une vente saisie comme document, c'est le type de prix de la ligne.", "tone": "info"},
+        {"body": "Si l'article n'a pas non plus de prix de vente, rien ne change : la vente passe, le programme avertit que le prix minimal n'est pas vérifié.", "tone": "info"},
+        {"body": "Les entrepôts « Pas en dessous du coût » fonctionnent comme avant."}
+      ]
+    },
+    {
+      "kind": "section",
+      "title": "À la caisse",
+      "blocks": [
+        {
+          "kind": "user_guide",
+          "title": "Modifier le prix d'une ligne",
+          "meta": {"where": "Caisse → ligne du ticket → « Modifier »"},
+          "items": [
+            {"title": "Regardez « Prix (min) »", "body": "Pour un article sans prix du type de l'entrepôt, il montre le prix de vente."},
+            {"title": "Saisissez le prix et validez", "body": "Un prix inférieur est refusé : « Prix inférieur au minimum de l'entrepôt ». Un prix égal ou supérieur est accepté."},
+            {"title": "Encaissez avec « Valider »", "body": "Si un prix inférieur a été mis autrement, la vérification du ticket et la validation refusent la vente avec la liste des lignes."}
+          ]
+        },
+        {
+          "kind": "concept",
+          "title": "Qui peut vendre en dessous",
+          "items": [
+            {"body": "Les utilisateurs avec le rôle « Vente en dessous du prix minimal » et l'administrateur vendent en dessous du seuil, comme pour le seuil de l'entrepôt."}
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "title": "Avoir après un remboursement",
+      "blocks": [
+        {
+          "kind": "concept",
+          "title": "Ce qui change",
+          "items": [
+            {"body": "Après le paiement d'un remboursement, la fenêtre d'impression « Avoir » (A4) ne s'ouvre que si le réglage « Imprimer le BL » est activé - comme le BL après une vente. Le ticket de remboursement s'imprime comme avant."},
+            {"body": "Pour imprimer un Avoir quand le réglage est désactivé : ouvrez la liste des retours du client, sélectionnez le retour et imprimez « Avoir ».", "tone": "info"}
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "checks",
+      "title": "Vérifier",
+      "items": [
+        {"title": "Vendeur : article sans prix du type de l'entrepôt", "where": "Caisse → « Modifier »", "expect": "« Prix (min) » = prix de vente ; un prix inférieur est refusé"},
+        {"title": "Administrateur : le même article", "where": "Caisse → « Modifier »", "expect": "« Prix (min) » = prix de vente ; un prix inférieur est accepté"},
+        {"title": "Remboursement avec « Imprimer le BL » désactivé", "where": "Caisse → « Rembourser » → paiement", "expect": "pas de fenêtre « Avoir » ; le ticket de remboursement s'imprime"},
+        {"title": "Remboursement avec « Imprimer le BL » activé", "where": "Caisse → « Rembourser » → paiement", "expect": "la fenêtre « Avoir » s'ouvre"}
+      ]
+    },
+    {
+      "kind": "faq",
+      "title": "Questions fréquentes",
+      "items": [
+        {"title": "Le vendeur doit vendre moins cher qu'un prix de vente", "body": "Saisissez le prix du type de l'entrepôt pour cet article (par exemple « Prix gros ») : le seuil sera ce prix. Ou faites la vente avec un utilisateur qui a le rôle « Vente en dessous du prix minimal »."},
+        {"title": "Le prix a changé pendant que le ticket était ouvert", "body": "Le seuil est le prix de vente actuel : rouvrez « Modifier », « Prix (min) » montre le nouveau minimum."}
+      ]
+    }
+  ]
+}
