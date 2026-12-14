@@ -12,11 +12,11 @@
 |---|---|---:|---:|---:|
 | Подсистемы | `Subsystems` | 13 | 0 | 0 |
 | Справочники | `Catalogs` | 56 | 145 | 15921 |
-| Документы | `Documents` | 54 | 280 | 63640 |
+| Документы | `Documents` | 54 | 281 | 63964 |
 | Журналы документов | `DocumentJournals` | 2 | 1 | 130 |
 | Перечисления | `Enums` | 100 | 8 | 117 |
 | Отчёты | `Reports` | 71 | 91 | 20843 |
-| Обработки | `DataProcessors` | 28 | 121 | 112204 |
+| Обработки | `DataProcessors` | 28 | 121 | 113117 |
 | Регистры накопления | `AccumulationRegisters` | 22 | 22 | 13917 |
 | Регистры сведений | `InformationRegisters` | 67 | 67 | 5533 |
 | Регистры бухгалтерии | `AccountingRegisters` | 1 | 4 | 465 |
@@ -30,7 +30,7 @@
 | Критерии отбора | `FilterCriteria` | 1 | 2 | 217 |
 | Функциональные опции | `FunctionalOptions` | 29 | 0 | 0 |
 | Параметры функциональных опций | `FunctionalOptionsParameters` | 2 | 0 | 0 |
-| Общие модули | `CommonModules` | 128 | 127 | 111349 |
+| Общие модули | `CommonModules` | 128 | 127 | 112581 |
 | Общие формы | `CommonForms` | 15 | 15 | 3540 |
 | Общие команды | `CommonCommands` | 10 | 10 | 221 |
 | Группы команд | `CommandGroups` | 4 | 0 | 0 |
@@ -44,7 +44,7 @@
 | Роли | `Roles` | 30 | 0 | 0 |
 | Элементы стиля | `StyleItems` | 16 | 0 | 0 |
 | Стили | `Styles` | 1 | 0 | 0 |
-| **Всего** |  | **938** | **915** | **349896** |
+| **Всего** |  | **938** | **916** | **352365** |
 
 ## Подсистемы верхнего уровня
 
@@ -240,7 +240,7 @@
 
 | № | Строк | Файл |
 |---:|---:|---|
-| 1 | 47192 | `src/cf/src/DataProcessors/ТестыДокументов/ManagerModule.bsl` |
+| 1 | 47857 | `src/cf/src/DataProcessors/ТестыДокументов/ManagerModule.bsl` |
 | 2 | 13497 | `src/cf/src/DataProcessors/АРМПроизводство/ManagerModule.bsl` |
 | 3 | 6145 | `src/cf/src/CommonModules/МенеджерОборудованияКлиент/Module.bsl` |
 | 4 | 5533 | `src/cf/src/DataProcessors/АРМЗакупки/ManagerModule.bsl` |
@@ -250,18 +250,18 @@
 | 8 | 4838 | `src/cf/src/CommonModules/ОбновлениеПрограммыОбработчики/Module.bsl` |
 | 9 | 4533 | `src/cf/src/DataProcessors/ТестовыеДанные/ManagerModule.bsl` |
 | 10 | 4043 | `src/cf/src/DataProcessors/ГрупповоеИзменениеРеквизитов/Forms/Форма/Module.bsl` |
-| 11 | 3598 | `src/cf/src/CommonModules/ФирменнаяПечать/Module.bsl` |
-| 12 | 3528 | `src/cf/src/CommonModules/ОрдераСклада/Module.bsl` |
-| 13 | 3504 | `src/cf/src/CommonModules/ОбменМеждуБазами/Module.bsl` |
-| 14 | 3478 | `src/cf/src/CommonModules/Производство/Module.bsl` |
-| 15 | 3477 | `src/cf/src/CommonModules/БухгалтерскиеОтчетыВызовСервера/Module.bsl` |
-| 16 | 3440 | `src/cf/src/CommonModules/СерийныйУчет/Module.bsl` |
-| 17 | 3334 | `src/cf/src/CommonModules/БухгалтерскиеОтчеты/Module.bsl` |
-| 18 | 3274 | `src/cf/src/CommonModules/ПодключаемоеОборудованиеУниверсальныйДрайверАсинхронноКлиент/Module.bsl` |
-| 19 | 3041 | `src/cf/src/CommonModules/ПодключаемоеОборудованиеУниверсальныйДрайверКлиент/Module.bsl` |
-| 20 | 2996 | `src/cf/src/DataProcessors/VentesEnDetail/Forms/Form/Module.bsl` |
-| 21 | 2889 | `src/cf/src/DataProcessors/АРМЗакупки/Forms/Форма/Module.bsl` |
-| 22 | 2744 | `src/cf/src/CommonModules/ЗагрузкаИзФайла/Module.bsl` |
+| 11 | 3976 | `src/cf/src/CommonModules/ЗагрузкаИзФайла/Module.bsl` |
+| 12 | 3598 | `src/cf/src/CommonModules/ФирменнаяПечать/Module.bsl` |
+| 13 | 3528 | `src/cf/src/CommonModules/ОрдераСклада/Module.bsl` |
+| 14 | 3504 | `src/cf/src/CommonModules/ОбменМеждуБазами/Module.bsl` |
+| 15 | 3478 | `src/cf/src/CommonModules/Производство/Module.bsl` |
+| 16 | 3477 | `src/cf/src/CommonModules/БухгалтерскиеОтчетыВызовСервера/Module.bsl` |
+| 17 | 3440 | `src/cf/src/CommonModules/СерийныйУчет/Module.bsl` |
+| 18 | 3334 | `src/cf/src/CommonModules/БухгалтерскиеОтчеты/Module.bsl` |
+| 19 | 3274 | `src/cf/src/CommonModules/ПодключаемоеОборудованиеУниверсальныйДрайверАсинхронноКлиент/Module.bsl` |
+| 20 | 3041 | `src/cf/src/CommonModules/ПодключаемоеОборудованиеУниверсальныйДрайверКлиент/Module.bsl` |
+| 21 | 2996 | `src/cf/src/DataProcessors/VentesEnDetail/Forms/Form/Module.bsl` |
+| 22 | 2889 | `src/cf/src/DataProcessors/АРМЗакупки/Forms/Форма/Module.bsl` |
 | 23 | 2742 | `src/cf/src/AccumulationRegisters/СебестоимостьПродаж/ManagerModule.bsl` |
 | 24 | 2581 | `src/cf/src/CommonModules/ТребованияНакладные/Module.bsl` |
 | 25 | 2575 | `src/cf/src/CommonModules/МенеджерОборудованияКлиентСервер/Module.bsl` |
@@ -309,7 +309,7 @@ privileged, global). Описание — первая строка коммен
 | `ДлительныеОперацииВызовСервера` | server, serverCall | 22 | Copyright (c) 2022, ООО 1С-Софт |
 | `ДлительныеОперацииГлобальный` | clientManagedApplication, global | 162 | Copyright (c) 2022, ООО 1С-Софт |
 | `ДлительныеОперацииКлиент` | clientManagedApplication | 260 | Copyright (c) 2022, ООО 1С-Софт |
-| `ЗагрузкаИзФайла` | server | 2744 | Универсальная загрузка табличных частей документов из файла (docs/plans/excel-import-universal.md). |
+| `ЗагрузкаИзФайла` | server | 3976 | Универсальная загрузка табличных частей документов из файла (docs/plans/excel-import-universal.md). |
 | `ЗагрузкаСтанков` | server | 4929 | Учёт станков: рабочее время по режиму станка и производственному календарю, загрузка станков и проверка |
 | `ИзбранныеОтчетыПолныеПрава` | server, privileged | 445 | Хранение избранных отчётов консоли в «Главном» (регистр ИзбранныеОтчеты). |
 | `КассовыеСменыВызовСервера` | server, serverCall | 355 | — |
