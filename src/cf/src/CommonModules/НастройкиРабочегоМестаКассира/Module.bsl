@@ -35,6 +35,10 @@
 		|en = 'Sale comment'; es = 'Comentario de la venta'"));
 	ДобавитьКнопку(Результат, "Modifier", НСтр("ru = 'Изменить строку (Modifier)'; fr = 'Modifier la ligne'; en = 'Edit the line';
 		|es = 'Editar la línea'"));
+	ДобавитьКнопку(Результат, "ВПотребность", НСтр("ru = 'В потребность (меню строки чека и окно товаров)';
+		|fr = 'Au besoin (menu de la ligne du ticket et fenêtre des articles)';
+		|en = 'To the need (receipt line menu and products window)';
+		|es = 'A la necesidad (menú de la línea del ticket y ventana de artículos)'"));
 	ДобавитьКнопку(Результат, "Suprimer", НСтр("ru = 'Удалить строки'; fr = 'Supprimer les lignes'; en = 'Delete lines';
 		|es = 'Eliminar líneas'"));
 	ДобавитьКнопку(Результат, "Payer", НСтр("ru = 'Оплатить (Payer)'; fr = 'Payer'; en = 'Pay'; es = 'Pagar'"));

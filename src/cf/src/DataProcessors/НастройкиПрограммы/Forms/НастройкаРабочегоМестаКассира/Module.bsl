@@ -82,6 +82,10 @@
 		|fr = ' - visible avec le droit sur le rapport « Historique du client »';
 		|en = ' - visible with the right to the «Customer history» report';
 		|es = ' - visible con el derecho al informe «Historial del cliente»'");
+	ПояснениеРоли = НСтр("ru = ' - видна пользователям с ролью «Потребности торговой точки»';
+		|fr = ' - visible pour les utilisateurs ayant le rôle « Besoins du point de vente »';
+		|en = ' - visible to users with the «Store needs» role';
+		|es = ' - visible para los usuarios con el rol «Necesidades del punto de venta»'");
 	Для Каждого Кнопка Из НастройкиРабочегоМестаКассира.НастраиваемыеКнопки() Цикл
 		Отбор = Новый Структура("Имя", Кнопка.Имя);
 		Строка = Кнопки.НайтиСтроки(Отбор)[0];
@@ -90,6 +94,8 @@
 			Пометка = Пояснение;
 		ИначеЕсли Кнопка.Имя = "ИсторияКлиента" Тогда
 			Пометка = ПояснениеПрава;
+		ИначеЕсли Кнопка.Имя = "ВПотребность" Тогда
+			Пометка = ПояснениеРоли;
 		Иначе
 			Пометка = "";
 		КонецЕсли;

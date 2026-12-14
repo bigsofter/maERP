@@ -418,6 +418,41 @@
         </font>
         <representationInContextMenu>Auto</representationInContextMenu>
       </items>
+      <items xsi:type="form:Button">
+        <name>ВПотребность</name>
+        <id>76</id>
+        <visible>true</visible>
+        <enabled>true</enabled>
+        <userVisible>
+          <common>true</common>
+        </userVisible>
+        <extendedTooltip>
+          <name>ВПотребностьРасширеннаяПодсказка</name>
+          <id>77</id>
+          <type>Label</type>
+          <autoMaxWidth>true</autoMaxWidth>
+          <autoMaxHeight>true</autoMaxHeight>
+          <extInfo xsi:type="form:LabelDecorationExtInfo">
+            <horizontalAlign>Left</horizontalAlign>
+          </extInfo>
+        </extendedTooltip>
+        <type>UsualButton</type>
+        <commandName>Form.Command.ВПотребность</commandName>
+        <buttonImportance>Normal</buttonImportance>
+        <representation>Auto</representation>
+        <height>2</height>
+        <autoMaxHeight>true</autoMaxHeight>
+        <horizontalStretch>true</horizontalStretch>
+        <placementArea>UserCmds</placementArea>
+        <font xsi:type="core:FontRef">
+          <font>Style.NormalTextFont</font>
+          <bold>true</bold>
+          <italic>false</italic>
+          <underline>false</underline>
+          <strikeout>false</strikeout>
+        </font>
+        <representationInContextMenu>Auto</representationInContextMenu>
+      </items>
       <items xsi:type="form:Table">
         <name>VT</name>
         <id>1</id>
@@ -2020,6 +2055,52 @@
       <common>true</common>
     </edit>
   </attributes>
+  <formCommands>
+    <name>ВПотребность</name>
+    <title>
+      <key>ru</key>
+      <value>В потребность</value>
+    </title>
+    <title>
+      <key>en</key>
+      <value>To the need</value>
+    </title>
+    <title>
+      <key>fr</key>
+      <value>Au besoin</value>
+    </title>
+    <title>
+      <key>es</key>
+      <value>A la necesidad</value>
+    </title>
+    <id>4</id>
+    <toolTip>
+      <key>ru</key>
+      <value>Добавить выбранный товар в потребность своей торговой точки (заказ товара на склад точки)</value>
+    </toolTip>
+    <toolTip>
+      <key>en</key>
+      <value>Add the selected item to the need of your store (order the item for the store)</value>
+    </toolTip>
+    <toolTip>
+      <key>fr</key>
+      <value>Ajouter l'article sélectionné au besoin de votre point de vente (commander l'article pour le point)</value>
+    </toolTip>
+    <toolTip>
+      <key>es</key>
+      <value>Añadir el artículo seleccionado a la necesidad de su punto de venta (pedir el artículo para el punto)</value>
+    </toolTip>
+    <use>
+      <common>true</common>
+    </use>
+    <action xsi:type="form:FormCommandHandlerContainer">
+      <handler>
+        <name>ВПотребность</name>
+      </handler>
+    </action>
+    <currentRowUse>DontUse</currentRowUse>
+    <selectedRowsUse>Auto</selectedRowsUse>
+  </formCommands>
   <formCommands>
     <name>Choisir</name>
     <title>

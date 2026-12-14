@@ -6,9 +6,9 @@
   "process": "Approvisionnement des points de vente",
   "audience_hint": "user",
   "lang": "fr",
-  "doc_date": "2026-12-05",
+  "doc_date": "2026-12-12",
   "scope": "template",
-  "summary": "— Le point de vente demande des articles à son entrepôt d'approvisionnement par un « Besoin du point de vente ».\n— Le besoin passe par les statuts Brouillon → Envoyée → Acceptée → Clôturée, uniquement par les boutons du document.\n— L'entrepôt expédie par un transfert créé sur la base du besoin, le point réceptionne d'un clic.\n— Le formulaire montre pour chaque ligne la quantité demandée, acceptée, expédiée et reçue, ainsi que le stock du point et de l'entrepôt.",
+  "summary": "— Le point de vente demande des articles par un « Besoin du point de vente » ; le point de l'utilisateur est son « Magasin ».\n— Le besoin passe par les statuts Brouillon → Envoyée → Acceptée → Clôturée, uniquement par les boutons du document ; l'entrepôt d'approvisionnement est facultatif.\n— Depuis la caisse, le bouton « Au besoin » ajoute un article au besoin du point : un besoin cumulatif, envoyé dès le premier clic.\n— L'entrepôt expédie par un transfert créé sur la base du besoin, le point réceptionne d'un clic ; le formulaire montre par ligne le demandé, l'accepté, l'expédié et le reçu.",
   "service_object_type_code": "maERP"
  },
  "blocks": [
@@ -16,11 +16,11 @@
    "kind": "overview",
    "meta": {
     "lede": "Le besoin du point de vente remplace les commandes internes par téléphone ou messagerie : le magasin demande, l'entrepôt accepte et expédie, le magasin réceptionne, et chacun voit où en est la demande.",
-    "status": "maERP 2.0.19.3",
+    "status": "maERP 2.0.19.12",
     "kv": {
      "qui": "responsable du point de vente, magasinier de l'entrepôt d'approvisionnement",
      "où": "Entrepôt → Besoin du point de vente",
-     "nouveau": "formulaire du document avec onglets « Principal » et « Articles », exécution et stocks par ligne"
+     "nouveau": "point de l'utilisateur = son « Magasin », entrepôt d'approvisionnement facultatif, bouton « Au besoin » dans la caisse"
     }
    },
    "items": [
@@ -31,6 +31,10 @@
     {
      "value": "1",
      "label": "clic pour réceptionner l'expédition au point de vente"
+    },
+    {
+     "value": "1",
+     "label": "clic « Au besoin » en caisse pour ajouter un article au besoin du point"
     }
    ]
   },
@@ -39,16 +43,20 @@
    "title": "Comment cela fonctionne",
    "items": [
     {
-     "body": "Le point de vente saisit un besoin en brouillon : articles et quantités demandées. Le brouillon se modifie librement."
+     "body": "Le point de vente saisit un besoin en brouillon : articles et quantités demandées. Le brouillon se modifie librement. Le point de l'utilisateur est son « Magasin » (entrepôt-magasin)."
     },
     {
-     "body": "« Envoyer » transmet le besoin à l'entrepôt d'approvisionnement. Ensuite, le point de vente, l'entrepôt et les articles ne se modifient plus : seul l'entrepôt saisit la quantité « Accepté »."
+     "body": "« Envoyer » transmet le besoin. L'entrepôt d'approvisionnement est facultatif : vide, le besoin est visible par tous ceux qui approvisionnent et le transfert se fait depuis n'importe quel entrepôt. Après l'envoi, le point peut seulement ajouter des articles ou augmenter les quantités tant que l'entrepôt n'a pas accepté ; seul l'entrepôt saisit la quantité « Accepté »."
     },
     {
      "body": "L'entrepôt clique « Accepter » (sans saisie, toutes les lignes sont acceptées en entier), puis crée un transfert sur la base du besoin. La colonne « Expédié » se remplit à la validation du transfert."
     },
     {
      "body": "Le point de vente clique « Réceptionner l'expédition » : le transfert de réception est créé et validé, la colonne « Reçu » se remplit et l'état passe à « Reçue ».",
+     "tone": "info"
+    },
+    {
+     "body": "Le bouton « Enregistrer » n'apparaît que pour un brouillon ; dans les autres statuts, le besoin se valide avec « Valider ».",
      "tone": "info"
     },
     {
@@ -75,7 +83,7 @@
       },
       {
        "title": "Choisissez l'« Entrepôt d'approvisionnement »",
-       "body": "Par exemple « Atelier ». Les nouveaux besoins de ce magasin reprennent cet entrepôt automatiquement."
+       "body": "Par exemple « Atelier ». Les nouveaux besoins de ce magasin reprennent cet entrepôt automatiquement. Sans entrepôt d'approvisionnement, le besoin s'envoie quand même : l'entrepôt qui livrera est choisi au moment du transfert."
       }
      ]
     },
@@ -89,11 +97,15 @@
      "items": [
       {
        "title": "Ajoutez le rôle « Besoins du point de vente » à l'utilisateur du magasin",
-       "body": "Il pourra créer, envoyer et réceptionner les besoins de son magasin."
+       "body": "Il pourra créer, envoyer et réceptionner les besoins de son magasin, et utiliser le bouton « Au besoin » dans la caisse. Vérifiez que la société est indiquée dans sa fiche d'utilisateur : un nouveau besoin la reprend, et sans elle le bouton « Au besoin » ne crée pas de besoin."
       },
       {
-       "title": "Renseignez le réglage « Point de vente des besoins »",
-       "body": "Le besoin se remplit avec ce magasin ; l'utilisateur ne voit pas les besoins des autres magasins."
+       "title": "Vérifiez le réglage « Magasin » de l'utilisateur",
+       "body": "Le besoin se remplit avec ce magasin et l'utilisateur ne travaille qu'avec ses besoins. Le réglage « Point de vente des besoins » ne sert qu'à commander pour un autre point. Ces réglages ne sont modifiés que par l'administrateur."
+      },
+      {
+       "title": "Masquer le bouton « Au besoin » sur un poste de caisse (facultatif)",
+       "body": "Caisse → réglage du poste de travail : décochez « Au besoin ». Par défaut le bouton est affiché."
       }
      ]
     }
@@ -131,6 +143,32 @@
     },
     {
      "kind": "user_guide",
+     "title": "Depuis la caisse : bouton « Au besoin »",
+     "meta": {
+      "where": "Caisse : menu de la ligne du ticket (clic droit) ; fenêtre « Produits en stock » : bouton « Au besoin »",
+      "lede": "Le vendeur voit le manque en premier : il commande sans quitter la caisse."
+     },
+     "items": [
+      {
+       "title": "Sélectionnez l'article",
+       "body": "Dans la caisse, faites un clic droit sur la ligne du ticket ; dans la fenêtre « Produits en stock » (bouton « Ajouter »), sélectionnez la ligne. Pour un article à caractéristiques, choisissez la caractéristique (si les caractéristiques sont activées dans les paramètres du programme ; sinon l'article est ajouté sans caractéristique)."
+      },
+      {
+       "title": "Choisissez « Au besoin » et saisissez la quantité",
+       "body": "Le premier clic crée le besoin du point et l'envoie aussitôt ; les clics suivants le complètent (même article - la quantité s'additionne)."
+      },
+      {
+       "title": "Lisez le message",
+       "body": "« Ajouté au besoin n° … (lignes : N) » : un clic sur le message ouvre le besoin."
+      },
+      {
+       "title": "Après l'acceptation par l'entrepôt",
+       "body": "Une fois le besoin accepté ou refusé, le clic suivant crée un nouveau besoin. La clôture de la session de caisse ne change rien au besoin."
+      }
+     ]
+    },
+    {
+     "kind": "user_guide",
      "title": "Envoyer le besoin à l'entrepôt",
      "meta": {
       "where": "Formulaire du besoin"
@@ -138,7 +176,7 @@
      "items": [
       {
        "title": "Cliquez sur « Envoyer »",
-       "body": "Le statut passe à « Envoyée » ; l'entrepôt d'approvisionnement reçoit une notification. Le point, l'entrepôt et les articles ne se modifient plus."
+       "body": "« Envoyer » vérifie les champs obligatoires comme « Valider » : société, article et quantité de chaque ligne. Le statut passe à « Envoyée » ; les destinataires des notifications de l'entrepôt d'approvisionnement (de tous, s'il est vide) sont prévenus. Ensuite le point peut seulement ajouter des articles ou augmenter les quantités, tant que l'entrepôt n'a pas accepté."
       }
      ]
     },
@@ -235,11 +273,15 @@
    "items": [
     {
      "title": "Pourquoi ne puis-je plus modifier les articles ?",
-     "body": "Le besoin est déjà envoyé. L'entrepôt peut le refuser ou vous pouvez le remettre en brouillon tant qu'il n'est pas accepté."
+     "body": "Le besoin est déjà envoyé : vous pouvez encore ajouter des articles ou augmenter les quantités tant que l'entrepôt ne l'a pas accepté. Pour réduire une quantité ou supprimer une ligne, remettez-le en brouillon."
     },
     {
      "title": "Peut-on ajouter un article au besoin depuis la caisse ?",
-     "body": "Pas encore : le bouton « Au besoin » dans la fenêtre de choix des produits de la caisse est prévu dans une prochaine version. En attendant, saisissez le besoin depuis Entrepôt → Besoin du point de vente."
+     "body": "Oui, avec le bouton « Au besoin » (rôle « Besoins du point de vente ») : voir « Depuis la caisse » ci-dessus."
+    },
+    {
+     "title": "Le besoin est refusé : « Besoin d'un autre point de vente »",
+     "body": "Le message indique votre point. Il vient du réglage « Magasin » de votre fiche utilisateur (ou de « Point de vente des besoins », s'il est rempli) : demandez à l'administrateur de le corriger."
     }
    ]
   }

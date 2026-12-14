@@ -23,10 +23,10 @@
 	Если Не Отказ И Не Менеджер.ЭтоАдминистраторНастроек() И Менеджер.ИзменяетсяСкладОграниченногоПользователя(ЭтотОбъект, Замещение) Тогда
 		Отказ = Истина;
 		ОбщегоНазначенияКлиентСервер.СообщитьПользователю(НСтр(
-			"ru = 'Склад пользователя, работающего только со своим складом, меняет только администратор.';
-			|fr = 'Seul l''administrateur modifie l''entrepôt d''un utilisateur limité à son entrepôt.';
-			|en = 'Only the administrator can change the warehouse of a user limited to their own warehouse.';
-			|es = 'Solo el administrador puede cambiar el almacén de un usuario limitado a su almacén.'"));
+			"ru = 'Склад пользователя, работающего только со своим складом или с потребностями своей точки, меняет только администратор.';
+			|fr = 'Seul l''administrateur modifie l''entrepôt d''un utilisateur limité à son entrepôt ou aux besoins de son point de vente.';
+			|en = 'Only the administrator can change the warehouse of a user limited to their own warehouse or to the needs of their store.';
+			|es = 'Solo el administrador puede cambiar el almacén de un usuario limitado a su almacén o a las necesidades de su punto de venta.'"));
 	КонецЕсли;
 
 КонецПроцедуры
