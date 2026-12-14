@@ -66,6 +66,12 @@ shoot() {  # shoot <файл-сигнал> <png>
 	[ -x "$WORK/wins" ] || swiftc -O "$ROOT/tests/ui/wins.swift" -o "$WORK/wins" || return 1
 	while [ ! -f "$1" ] && [ "$i" -lt "$TIMEOUT" ]; do sleep 1; i=$((i + 1)); done
 	[ -f "$1" ] || return 1
+	# UITEST_SHOT_QUICK - весь экран сразу, без вывода окна вперёд и смены размера: всплывающее оповещение 8.5 гаснет
+	# за секунды («В потребность» со ссылкой на потребность, сборка 2.0.19.12).
+	if [ -n "${UITEST_SHOT_QUICK:-}" ]; then
+		screencapture -x "$2" && echo "Снимок: $2"
+		return
+	fi
 	pid="$(pgrep -f "MNG_ENTERPRISE /F$IB" | head -1)"
 	[ -n "$pid" ] || pid="$(pgrep -f "TESTCLIENT -TPort $PORT" | head -1)"
 	for i in 1 2; do
@@ -228,7 +234,9 @@ PY
 		sleep 20
 		"$V8C" ENTERPRISE /F "$IB" /N "$SMOKE_USER" /P "$SMOKE_PWD" /TESTMANAGER /Execute "$WORK/ТестыИнтерфейса.epf" \
 			/C "$ROLE_REP|$PORT|$ROLE|$SESSION" /Out "$WORK/tm-$ROLE.log" &
-		[ -n "${UITEST_SHOT:-}" ] && shoot "$ROLE_REP.ready" "$UITEST_SHOT" &
+		# Под ролью снимок - свой файл на набор и сеанс: прогон нескольких наборов не перезаписывает снимок первого.
+		SHOT="${UITEST_SHOT:-}"; [ "$ROLE" != "Администратор" ] && SHOT="${SHOT%.png}-$(basename "$ROLE_REP" .txt).png"
+		[ -n "${UITEST_SHOT:-}" ] && shoot "$ROLE_REP.ready" "$SHOT" &
 		TIMEOUT="$(session_timeout "$SESSION")"
 		if wait_mark "$ROLE_REP" "$TIMEOUT"; then
 			sed -e 's/^\xEF\xBB\xBF//' "$ROLE_REP" | grep -v '^СТАРТ;' >> "$REPORT"; echo >> "$REPORT"
