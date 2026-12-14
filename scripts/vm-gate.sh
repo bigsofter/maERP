@@ -21,32 +21,29 @@ VM_ROOT="${MAERP_VM_ROOT:-/Users/admin/maerp}"
 SSH_KEY="${MAERP_VM_KEY:-$HOME/.ssh/maerp_vm_ed25519}"
 SSH_OPTS=(-i "$SSH_KEY" -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile="$BUILD/vm/known_hosts")
 # Одна ВМ на все рабочие копии (параллельные сессии в git worktree, у каждой своя папка MAERP_VM_ROOT): выгрузка EDT,
-# гейт и прогоны с окнами 1С - по очереди. Блокировка - каталог на хосте (mkdir атомарен) с PID владельца; каталог
-# умершего владельца снимается. Ждущий прогон пишет, чей прогон идёт, и проверяет каждые 30 секунд.
-LOCK_DIR="${MAERP_VM_LOCK:-$HOME/.cache/maerp-vm.lock}"
-mkdir -p "$(dirname "$LOCK_DIR")"
-until mkdir "$LOCK_DIR" 2>/dev/null; do
-	OWNER=$(cat "$LOCK_DIR/pid" 2>/dev/null)
-	if [ -n "$OWNER" ] && ! kill -0 "$OWNER" 2>/dev/null; then
-		rm -rf "$LOCK_DIR"
-		continue
-	fi
+# гейт и прогоны с окнами 1С - по очереди. Блокировка - flock ядра на файле хоста (дескриптор 9 этого процесса):
+# снимается сама, когда процесс завершён или убит, - снятие «умершего» владельца по прочитанному PID удаляло бы и
+# блокировку, которую тем временем взял другой (ревью 2026-12-14). Долгоживущим фоновым процессам дескриптор 9 не
+# передаётся (9>&-), иначе они держали бы ВМ после выхода скрипта. Ждущий прогон пишет, чей прогон идёт, и проверяет
+# каждые 30 секунд.
+LOCK_FILE="${MAERP_VM_LOCK:-$HOME/.cache/maerp-vm.flock}"
+mkdir -p "$(dirname "$LOCK_FILE")"
+exec 9>>"$LOCK_FILE"
+until python3 -c 'import fcntl; fcntl.flock(9, fcntl.LOCK_EX | fcntl.LOCK_NB)' 2>/dev/null; do
 	if [ -z "${LOCK_SAID:-}" ]; then
-		echo "== ВМ занята прогоном PID ${OWNER:-?} ($(cat "$LOCK_DIR/root" 2>/dev/null)) - жду =="
+		echo "== ВМ занята прогоном $(cat "$LOCK_FILE.who" 2>/dev/null) - жду =="
 		LOCK_SAID=1
 	fi
 	sleep 30
 done
-echo $$ > "$LOCK_DIR/pid"
-echo "$ROOT -> ${MAERP_VM_ROOT:-/Users/admin/maerp}" > "$LOCK_DIR/root"
-trap 'rm -rf "$LOCK_DIR"' EXIT
+echo "PID $$: $ROOT -> $VM_ROOT" > "$LOCK_FILE.who"
 command -v tart >/dev/null || { echo "Нет tart (ВМ не подготовлена)" >&2; exit 1; }
 [ -n "${SMOKE_USER:-}" ] && [ -n "${SMOKE_PWD:-}" ] || { echo "SMOKE_USER/SMOKE_PWD не заданы" >&2; exit 1; }
 mkdir -p "$BUILD/vm"
 
 if ! tart exec "$VM" true 2>/dev/null; then
 	echo "== Запуск ВМ $VM без окна =="
-	(nohup tart run "$VM" --no-graphics > "$BUILD/vm/tart-run.log" 2>&1 &)
+	(nohup tart run "$VM" --no-graphics > "$BUILD/vm/tart-run.log" 2>&1 9>&- &)
 	for i in $(seq 1 60); do tart exec "$VM" true 2>/dev/null && break; sleep 5; done
 	tart exec "$VM" true 2>/dev/null || { echo "ВМ не отвечает - $BUILD/vm/tart-run.log" >&2; exit 1; }
 fi
@@ -54,6 +51,8 @@ HOST="admin@$(tart ip "$VM")"
 vmssh() { ssh "${SSH_OPTS[@]}" "$HOST" "$(printf '%q ' "$@")"; }
 RSYNC_SSH="ssh $(printf '%q ' "${SSH_OPTS[@]}")"
 to_vm() { rsync -a --delete -e "$RSYNC_SSH" "$@"; }
+# Часы ВМ - по хосту: после сна хоста ВМ отставала на час (2026-12-14), а файлы проекта приходят rsync с временем хоста.
+vmssh sudo -n date -u "$(date -u +%m%d%H%M%Y.%S)" >/dev/null 2>&1 || echo "== Часы ВМ не выставлены (sudo) =="
 
 # Проект (с .git - отпечаток дерева src/cf считает git) без build/; из build/ - только нужное прогону.
 vmssh mkdir -p "$VM_ROOT/build/gate" "$VM_ROOT/build/vm" "$VM_ROOT/build/uitest"

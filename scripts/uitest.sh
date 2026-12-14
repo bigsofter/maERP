@@ -98,11 +98,14 @@ shoot() {  # shoot <файл-сигнал> <png>
 build_epf() {  # build_epf <имя> <сборщик> <модуль>
 	local stamp="$WORK/$1.built"
 	python3 "$2" "$1" "$3" "$WORK/src-$1" || return 1
+	# Свежесть .epf - по отметке перед сборкой, а не по времени модуля: модуль приходит с хоста с его временем, а часы ВМ
+	# отставали на час (2026-12-14) - собранная обработка выходила «старше» только что правленного модуля.
+	rm -f "$WORK/$1.epf"; touch "$stamp"
 	"$V8" DESIGNER /F "$IB" /N "$SMOKE_USER" /P "$SMOKE_PWD" /LoadExternalDataProcessorOrReportFromFiles \
 		"$WORK/src-$1/$1.xml" "$WORK/$1.epf" "${V8_BATCH[@]}" /Out "$WORK/build-$1.log" || true
 	local i=0
 	while pgrep -f "1cv8.*LoadExternalDataProcessor" >/dev/null && [ "$i" -lt 120 ]; do sleep 2; i=$((i + 2)); done
-	[ "$WORK/$1.epf" -nt "$3" ] || { echo "Обработка $1 не собралась:"; cat "$WORK/build-$1.log"; return 1; }
+	[ -s "$WORK/$1.epf" ] && ! [ "$stamp" -nt "$WORK/$1.epf" ] || { echo "Обработка $1 не собралась:"; cat "$WORK/build-$1.log"; return 1; }
 }
 
 # Сценарии ввода строки исполняются только на разблокированном экране: при заблокированном сеансе клиент не
@@ -234,6 +237,9 @@ PY
 			grep -a 'ИТОГ;' "$ROLE_REP"
 		else
 			echo "ОШИБКА;$ROLE;прогон;нет итога за ${TIMEOUT}с (журналы $WORK/tm-$ROLE.log, $WORK/tc-$ROLE.log)" >> "$REPORT"
+			# Промежуточный отчёт сеанса (tests/ui/core.bsl пишет его перед каждым шагом списка) - на каком шаге встал
+			# прогон. Пометка «ЗАВИС;» - чтобы его строки не считались второй раз в ошибках и проверенных сценариях.
+			[ -f "$ROLE_REP" ] && sed -e 's/^\xEF\xBB\xBF//' "$ROLE_REP" | grep -av '^СТАРТ;' | sed 's/^/ЗАВИС;/' >> "$REPORT"
 		fi
 		sleep 3
 	done
