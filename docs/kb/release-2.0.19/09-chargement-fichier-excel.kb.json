@@ -1,0 +1,149 @@
+{
+  "format": "kb-instruction/v1",
+  "instruction": {
+    "title": "maERP 2.0.19 : remplir un document depuis un fichier Excel (tarification, stock, modèle)",
+    "program": "maERP",
+    "process": "Achats, ventes et stock",
+    "audience_hint": "user",
+    "lang": "fr",
+    "doc_date": "2026-12-15",
+    "scope": "template",
+    "summary": "— Le chargement depuis un fichier fonctionne sur un serveur avec profil de sécurité : plus d'erreur « Access denied by a security profile ».\n— Tarification (et tarification manuelle) : bouton « Remplir à partir de fichier Excel ».\n— Réception, transfert et sortie de marchandises : même bouton, sans enregistrer le document avant.\n— « Télécharger le modèle » dans la fenêtre d'import ; les lignes non chargées sont listées avec leur numéro.",
+    "service_object_type_code": "maERP"
+  },
+  "blocks": [
+    {
+      "kind": "overview",
+      "meta": {
+        "lede": "Remplir le tableau d'un document à partir d'un fichier Excel, ods ou csv : prix, réceptions, transferts, sorties. Le fichier se prépare à partir d'un modèle et les lignes refusées sont listées.",
+        "status": "maERP 2.0.19.13",
+        "kv": {
+          "qui": "acheteurs, gestionnaires des prix, magasiniers, administrateur",
+          "où": "bouton « Remplir à partir de fichier Excel » au-dessus du tableau du document",
+          "formats": "xlsx, ods, csv ; xls sur un serveur sans profil de sécurité"
+        }
+      },
+      "items": [
+        {"value": "11", "label": "documents avec le bouton au-dessus du tableau"},
+        {"value": "1", "label": "modèle Excel par tableau, colonnes associées d'elles-mêmes"}
+      ]
+    },
+    {
+      "kind": "concept",
+      "title": "Ce qui a changé",
+      "items": [
+        {"body": "Sur un serveur avec profil de sécurité, le choix d'un fichier dans la vente ou l'achat donnait « File operation error '\\temp'. Access denied by a security profile ». Maintenant le fichier xlsx est décompressé sur l'ordinateur de l'utilisateur dans l'application 1C, les fichiers ods et csv sont lus en mémoire : le serveur ne crée pas de fichiers temporaires."},
+        {"body": "Un tel serveur refuse encore deux cas et le dit clairement : l'ancien format xls (enregistrez le fichier en xlsx et chargez-le de nouveau) et un fichier xlsx choisi dans le navigateur (client web) — chargez-le dans l'application 1C ou enregistrez-le en ods ou csv.", "tone": "warn"},
+        {"body": "Le bouton n'apparaît qu'aux utilisateurs qui ont accès au chargement depuis un fichier : le caissier et le trésorier ne le voient pas.", "tone": "info"}
+      ]
+    },
+    {
+      "kind": "section",
+      "title": "Préparer le fichier",
+      "blocks": [
+        {
+          "kind": "user_guide",
+          "title": "Partir du modèle",
+          "meta": {
+            "where": "Document → « Remplir à partir de fichier Excel » → fenêtre d'import"
+          },
+          "items": [
+            {"title": "Cliquez « Télécharger le modèle »", "body": "Le bouton est à côté du choix du fichier. Le programme propose d'enregistrer un fichier Excel avec les colonnes du tableau de ce document et une ligne d'exemple."},
+            {"title": "Remplissez une ligne par article", "body": "L'article se reconnaît par sa référence, son code-barres, son code ou sa désignation. Gardez les titres des colonnes du modèle."},
+            {"title": "Choisissez le fichier dans la même fenêtre", "body": "Les colonnes s'associent d'elles-mêmes ; vérifiez l'aperçu et lancez le chargement."}
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "title": "Tarification des articles",
+      "blocks": [
+        {
+          "kind": "user_guide",
+          "title": "Charger les prix d'un type de prix",
+          "meta": {
+            "where": "Tarification → en-tête : type de prix → « Remplir à partir de fichier Excel » au-dessus du tableau des prix"
+          },
+          "items": [
+            {"title": "Choisissez le type de prix dans l'en-tête", "body": "Les prix du fichier sont enregistrés pour ce type de prix."},
+            {"title": "Préparez les colonnes « article », « caractéristique » et « prix »", "body": "La colonne « caractéristique » n'est utile que si les caractéristiques des articles sont utilisées."},
+            {"title": "Chargez le fichier", "body": "Les lignes se remplissent ; les prix d'achat et de détail de référence se remplissent comme à la saisie manuelle."}
+          ]
+        },
+        {
+          "kind": "concept",
+          "title": "Lignes répétées et lignes sans prix",
+          "items": [
+            {"body": "Si l'article avec la même caractéristique est déjà dans le tableau ou se répète dans le fichier, le prix de sa ligne change : pas de seconde ligne. Des caractéristiques différentes d'un même article restent des lignes distinctes."},
+            {"body": "Une ligne sans prix n'est pas chargée ; un fichier sans colonne de prix est refusé.", "tone": "warn"}
+          ]
+        },
+        {
+          "kind": "user_guide",
+          "title": "Tarification manuelle : plusieurs types de prix d'un article",
+          "meta": {
+            "where": "Tarification manuelle → en-tête : article → « Remplir à partir de fichier Excel » au-dessus du tableau des types de prix"
+          },
+          "items": [
+            {"title": "Choisissez l'article dans l'en-tête", "body": "Le fichier donne les prix de cet article."},
+            {"title": "Préparez les colonnes « type de prix » et « prix »", "body": "Le type de prix se reconnaît par sa désignation ou son code. Un type de prix répété change le prix de sa ligne."}
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "title": "Réception, transfert et sortie de marchandises",
+      "blocks": [
+        {
+          "kind": "user_guide",
+          "title": "Remplir un document de stock",
+          "meta": {
+            "where": "Réception / Transfert / Sortie de marchandises → « Remplir à partir de fichier Excel » au-dessus du tableau des articles"
+          },
+          "items": [
+            {"title": "Créez le document", "body": "Il n'est pas nécessaire de l'enregistrer avant le chargement."},
+            {"title": "Chargez le fichier", "body": "Colonnes du modèle : article, caractéristique, quantité et, si le tableau en a une, prix. Par défaut « Remplacer les lignes » est coché : le tableau est remplacé par le fichier ; décochez-le pour ajouter les lignes à celles déjà saisies."},
+            {"title": "Lisez les messages", "body": "Les lignes non chargées sont listées dans la fenêtre du document : « Ligne 5 du fichier non chargée : … »."}
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "title": "Où se trouve le chargement",
+      "blocks": [
+        {
+          "kind": "concept",
+          "title": "Deux boutons selon le document",
+          "items": [
+            {"body": "« Remplir à partir de fichier Excel » au-dessus du tableau : vente, achat, factures fiscales client et fournisseur, commande au fournisseur, offre du fournisseur, tarification et tarification manuelle, réception, transfert et sortie de marchandises."},
+            {"body": "« Charger depuis un fichier » du document enregistré : retours client et fournisseur, avoirs client et fournisseur, commande client, devis, fabrication, transferts et réceptions de sous-traitance, bon de consommation machine, gamme de fabrication, tâche d'inventaire, besoin du point de vente."},
+            {"body": "Dans les factures fiscales de vente et d'achat, le bouton au-dessus du tableau des articles est de nouveau visible.", "tone": "info"}
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "checks",
+      "title": "Vérifier",
+      "items": [
+        {"title": "Serveur avec profil de sécurité", "where": "Vente → « Remplir à partir de fichier Excel » → fichier xlsx", "expect": "les lignes se chargent, sans erreur « Access denied by a security profile »"},
+        {"title": "Prix d'un type de prix", "where": "Tarification → « Remplir à partir de fichier Excel »", "expect": "une ligne par article et caractéristique, prix enregistrés pour le type de l'en-tête"},
+        {"title": "Document de stock", "where": "Transfert de marchandises non enregistré → « Remplir à partir de fichier Excel »", "expect": "les lignes du fichier sont dans le tableau"},
+        {"title": "Modèle", "where": "Fenêtre d'import → « Télécharger le modèle »", "expect": "fichier Excel avec les colonnes du tableau, rechargé sans associer les colonnes à la main"},
+        {"title": "Caissier", "where": "Vente ou transfert sous le rôle caissier", "expect": "pas de bouton « Remplir à partir de fichier Excel »"}
+      ]
+    },
+    {
+      "kind": "faq",
+      "title": "Questions fréquentes",
+      "items": [
+        {"title": "Mon fichier est au format xls, il est refusé", "body": "Sur un serveur avec profil de sécurité, xls ne se lit pas. Ouvrez-le dans Excel, enregistrez-le en xlsx et chargez-le de nouveau."},
+        {"title": "Je travaille dans le navigateur", "body": "Un fichier xlsx choisi dans le client web est décompressé par le serveur ; sous profil de sécurité c'est refusé. Chargez le fichier dans l'application 1C ou enregistrez-le en ods ou csv."},
+        {"title": "Certaines lignes ne se chargent pas", "body": "Après le chargement, la fenêtre du document liste chaque ligne refusée avec son numéro dans le fichier et la raison : article ou type de prix introuvable, prix absent."}
+      ]
+    }
+  ]
+}
