@@ -169,6 +169,32 @@
         <textSize>Normal</textSize>
       </extInfo>
     </items>
+    <items xsi:type="form:Button">
+      <name>СкачатьШаблон</name>
+      <id>101</id>
+      <visible>true</visible>
+      <enabled>true</enabled>
+      <userVisible>
+        <common>true</common>
+      </userVisible>
+      <extendedTooltip>
+        <name>СкачатьШаблонРасширеннаяПодсказка</name>
+        <id>102</id>
+        <type>Label</type>
+        <autoMaxWidth>true</autoMaxWidth>
+        <autoMaxHeight>true</autoMaxHeight>
+        <extInfo xsi:type="form:LabelDecorationExtInfo">
+          <horizontalAlign>Left</horizontalAlign>
+        </extInfo>
+      </extendedTooltip>
+      <commandName>Form.Command.СкачатьШаблон</commandName>
+      <buttonImportance>Normal</buttonImportance>
+      <representation>Auto</representation>
+      <autoMaxWidth>true</autoMaxWidth>
+      <autoMaxHeight>true</autoMaxHeight>
+      <placementArea>UserCmds</placementArea>
+      <representationInContextMenu>Auto</representationInContextMenu>
+    </items>
     <items xsi:type="form:FormField">
       <name>СтрокаЗаголовка</name>
       <id>13</id>
@@ -1408,6 +1434,10 @@
     <event>OnCreateAtServer</event>
     <name>ПриСозданииНаСервере</name>
   </handlers>
+  <handlers>
+    <event>OnOpen</event>
+    <name>ПриОткрытии</name>
+  </handlers>
   <windowOpeningMode>LockOwner</windowOpeningMode>
   <autoTitle>true</autoTitle>
   <autoUrl>true</autoUrl>
@@ -2201,6 +2231,19 @@
       <common>true</common>
     </edit>
   </attributes>
+  <attributes>
+    <name>ИдентификаторВладельца</name>
+    <id>26</id>
+    <valueType>
+      <types>UUID</types>
+    </valueType>
+    <view>
+      <common>true</common>
+    </view>
+    <edit>
+      <common>true</common>
+    </edit>
+  </attributes>
   <formCommands>
     <name>Загрузить</name>
     <title>
@@ -2334,6 +2377,52 @@
     <action xsi:type="form:FormCommandHandlerContainer">
       <handler>
         <name>СохранитьНастройку</name>
+      </handler>
+    </action>
+    <currentRowUse>Auto</currentRowUse>
+    <selectedRowsUse>Auto</selectedRowsUse>
+  </formCommands>
+  <formCommands>
+    <name>СкачатьШаблон</name>
+    <title>
+      <key>ru</key>
+      <value>Скачать шаблон</value>
+    </title>
+    <title>
+      <key>fr</key>
+      <value>Télécharger le modèle</value>
+    </title>
+    <title>
+      <key>en</key>
+      <value>Download template</value>
+    </title>
+    <title>
+      <key>es</key>
+      <value>Descargar plantilla</value>
+    </title>
+    <id>4</id>
+    <toolTip>
+      <key>ru</key>
+      <value>Файл Excel с колонками этой табличной части и строкой-примером</value>
+    </toolTip>
+    <toolTip>
+      <key>fr</key>
+      <value>Fichier Excel avec les colonnes de cette partie tabulaire et une ligne d'exemple</value>
+    </toolTip>
+    <toolTip>
+      <key>en</key>
+      <value>Excel file with the columns of this tabular section and a sample row</value>
+    </toolTip>
+    <toolTip>
+      <key>es</key>
+      <value>Archivo Excel con las columnas de esta sección tabular y una fila de ejemplo</value>
+    </toolTip>
+    <use>
+      <common>true</common>
+    </use>
+    <action xsi:type="form:FormCommandHandlerContainer">
+      <handler>
+        <name>СкачатьШаблон</name>
       </handler>
     </action>
     <currentRowUse>Auto</currentRowUse>

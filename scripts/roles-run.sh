@@ -13,6 +13,10 @@ LOG="$1"; SETS="$2"; SCEN="${3:-}"
 GATE_IB="${GATE_IB:-$ROOT/build/ib-gate}"
 IBR="${ROLES_IB:-$(dirname "$GATE_IB")/ib-roles}"
 [ -n "$SCEN" ] && export UITEST_ROLE_SCENARIOS="$SCEN"
+# Перечень окон для нажатия Enter на диалоге лицензии: в новой папке ВМ (MAERP_VM_ROOT параллельной рабочей копии) его
+# ещё нет - без него диалог не закрывался и обе попытки кончались «нет соединения с тест-клиентом» (2026-12-12).
+mkdir -p build/uitest
+[ -x build/uitest/wins ] || swiftc -O tests/ui/wins.swift -o build/uitest/wins || exit 1
 # Тест-клиент под ролью изредка не подключается («нет соединения с тест-клиентом») - сбой запуска, а не программы:
 # такой прогон повторяется целиком на свежей копии базы, один раз.
 for ATTEMPT in 1 2; do

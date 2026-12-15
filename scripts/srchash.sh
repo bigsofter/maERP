@@ -15,6 +15,17 @@ if [ "${1:-}" = "--staged" ]; then
 fi
 TMP_INDEX="$(mktemp)"
 trap 'rm -f "$TMP_INDEX"' EXIT
-cp "$(git rev-parse --git-dir)/index" "$TMP_INDEX"
+if ! GIT_DIR_PATH="$(git rev-parse --git-dir 2>/dev/null)"; then
+	# Копия рабочей копии git worktree в ВМ (scripts/vm-gate.sh): .git - файл-ссылка на каталог хоста, которого в ВМ
+	# нет. Хэш дерева зависит только от содержимого src/cf, поэтому считается во временном пустом репозитории - тот же,
+	# что на хосте (2026-12-12, параллельная сессия в worktree).
+	TMP_REPO="$(mktemp -d)"
+	trap 'rm -f "$TMP_INDEX"; rm -rf "$TMP_REPO"' EXIT
+	git init -q "$TMP_REPO"
+	git --git-dir="$TMP_REPO/.git" --work-tree="$ROOT" add -A src/cf >/dev/null
+	git --git-dir="$TMP_REPO/.git" --work-tree="$ROOT" write-tree --prefix=src/cf/
+	exit 0
+fi
+cp "$GIT_DIR_PATH/index" "$TMP_INDEX"
 GIT_INDEX_FILE="$TMP_INDEX" git add -A src/cf >/dev/null
 GIT_INDEX_FILE="$TMP_INDEX" git write-tree --prefix=src/cf/
